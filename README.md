@@ -211,7 +211,7 @@ npm run test:all       # 一键运行单元、构建、浏览器、无障碍与�
 
 浏览器类脚本使用 `playwright-core` 驱动本机已安装的 Chrome，找不到时回退到 Edge，不额外下载浏览器二进制。如使用其他 Chromium，可设置 `CHROME_PATH`。运行浏览器测试前需要先执行 `npm run build`。测试产物写入 `evidence/`，该目录不提交到版本库。
 
-## 已知限制
+## 🚧 已知限制
 
 - 示例使用虚构演示数据，未连接真实后端、登录、支付或内容管理系统。
 - 交互与无障碍测试主要在 Chromium 上验证；Firefox、Safari 需要在目标环境中回归验证。
