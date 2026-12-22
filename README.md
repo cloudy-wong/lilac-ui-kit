@@ -30,7 +30,8 @@
 
 **目录**　[亮点](#亮点) · [页面模板](#页面模板) · [快速开始](#快速开始) · [使用组件](#使用组件) · [主题与明暗](#主题与明暗) · [组件与架构](#组件与架构) · [文档导航](#文档导航) · [测试与质量](#测试与质量) · [参与贡献](#参与贡献)
 
-## 亮点
+<a name="亮点"></a>
+## ✨ 亮点
 
 - **40 个原生 Web Components**：22 个基础组件加 18 个业务复合组件，使用 Custom Elements、Shadow DOM 与 CSS Custom Properties 实现，不绑定 React、Vue 或其他框架。
 - **三套主题，明暗皆宜**：`Lavender`、`Playful`、`SaaS Blue` 三套主题各含亮色与暗色，共 6 套语义配色，切换时无需改组件代码。
@@ -41,7 +42,8 @@
 
 > **40** 个组件 · **3** 套主题 · **6** 套语义配色 · **4** 个页面模板 · **0** 运行时依赖
 
-## 页面模板
+<a name="页面模板"></a>
+## 🧩 页面模板
 
 每个示例都内置预览面板，可以直接切换主题、明暗、动效与页面状态。下面四种页面由同一套组件和 Token 搭建：
 
@@ -61,7 +63,8 @@
 
 </details>
 
-## 快速开始
+<a name="快速开始"></a>
+## 🚀 快速开始
 
 需要 Node.js 20+ 与 npm。只有运行 `npm run check:tokens` 时才额外需要 Python 3，且仅使用标准库。
 
@@ -76,7 +79,8 @@ npm run preview    # 预览构建产物：http://127.0.0.1:4173
 
 构建完成后，`dist/` 就是一份可直接部署的静态站点，包含首页和四个页面模板。
 
-## 使用组件
+<a name="使用组件"></a>
+## 💻 使用组件
 
 npm 包尚未发布，目前可通过仓库构建产物或打包器别名接入：
 
@@ -100,7 +104,8 @@ applyTheme('lavender'); // 'lavender' | 'playful' | 'saas-blue'
 
 `package.json` 已声明 `exports`，通过工作区链接或打包器导入 `lilac-ui-kit` 时会解析到 `dist/lib/lilac-ui-kit.js`；主题与基础样式可通过 `theme.css`、`reset.css`、`typography.css`、`motion.css` 引入。组件在模块加载时自动注册，重复导入不会重复定义。
 
-## 主题与明暗
+<a name="主题与明暗"></a>
+## 🎨 主题与明暗
 
 三套主题共享同一套语义键，因此切换主题时组件结构不需要改动：
 
@@ -119,7 +124,8 @@ applyTheme('lavender'); // 'lavender' | 'playful' | 'saas-blue'
 - 辅助 API 包括 `currentMode()`、`resolveMode(mode)`、`isTheme()`、`isMode()`。
 - 三套主题的对比度由 `npm run check:tokens` 和单元测试共同校验，正文对比度均达到 WCAG AA。
 
-## 组件与架构
+<a name="组件与架构"></a>
+## 🧭 组件与架构
 
 从 Token 到页面，各层保持单向依赖，便于替换其中任意一层：
 
@@ -165,7 +171,8 @@ lilac-ui-kit/
 
 </details>
 
-## 文档导航
+<a name="文档导航"></a>
+## 📚 文档导航
 
 | 想了解 | 入口 |
 |---|---|
@@ -178,7 +185,8 @@ lilac-ui-kit/
 | 四个页面的布局、状态与响应式 | `docs/pages/{project-dashboard,learning-home,learning-plan,course-activity}.md` |
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) |
 
-## 测试与质量
+<a name="测试与质量"></a>
+## ✅ 测试与质量
 
 ```bash
 npm run check:tokens   # Token、主题对比度、组件/文档覆盖、无硬编码色值
@@ -211,11 +219,13 @@ npm run test:all       # 一键运行单元、构建、浏览器、无障碍与�
 - 示例页右侧的预览停靠钮是演示外壳控件，在 360px 宽度下可能压住卡片右缘，但不会遮挡可交互元素。
 - 当前版本尚未发布 npm 包，请从仓库构建或通过 Git 依赖使用。
 
-## 参与贡献
+<a name="参与贡献"></a>
+## 🤝 参与贡献
 
 欢迎提交 Issue 和 Pull Request 来完善组件、文档与页面模板。开始之前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；提交改动前建议运行 `npm run test:all`。
 
-## 许可证
+<a name="许可证"></a>
+## 📄 许可证
 
 代码与文档以 [MIT License](LICENSE) 发布。图标与装饰图形均为项目内原创 SVG，不包含第三方品牌素材。
 
