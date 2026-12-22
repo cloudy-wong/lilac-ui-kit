@@ -1,0 +1,86 @@
+/* Lilac motion tokens + keyframes. 所有动效只使用 transform / opacity / 颜色 / stroke-dashoffset。 */
+:root {
+  --lilac-duration-instant: 80ms;
+  --lilac-duration-fast: 140ms;
+  --lilac-duration-normal: 200ms;
+  --lilac-duration-slow: 320ms;
+  --lilac-duration-page: 420ms;
+  --lilac-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --lilac-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --lilac-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --lilac-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.12);
+  --lilac-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lilac-stagger-tight: 40ms;
+  --lilac-stagger-normal: 50ms;
+  --lilac-stagger-relaxed: 60ms;
+  --lilac-distance-xs: 2px;
+  --lilac-distance-sm: 4px;
+  --lilac-distance-md: 8px;
+  --lilac-distance-lg: 16px;
+  --lilac-distance-xl: 24px;
+}
+
+[data-lilac-theme="playful"] {
+  --lilac-motion-theme-ease: var(--lilac-ease-spring);
+  --lilac-motion-theme-duration: var(--lilac-duration-normal);
+  --lilac-motion-lift: 4px;
+}
+[data-lilac-theme="lavender"] {
+  --lilac-motion-theme-ease: var(--lilac-ease-standard);
+  --lilac-motion-theme-duration: var(--lilac-duration-normal);
+  --lilac-motion-lift: 3px;
+}
+[data-lilac-theme="saas-blue"] {
+  --lilac-motion-theme-ease: var(--lilac-ease-standard);
+  --lilac-motion-theme-duration: var(--lilac-duration-fast);
+  --lilac-motion-lift: 2px;
+}
+
+@keyframes lilac-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lilac-fade-up { from { opacity: 0; transform: translateY(var(--lilac-distance-md)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes lilac-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes lilac-slide-in-right { from { opacity: 0.4; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes lilac-slide-in-left { from { opacity: 0.4; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes lilac-slide-in-up { from { opacity: 0.4; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes lilac-slide-in-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes lilac-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes lilac-spin { to { transform: rotate(360deg); } }
+@keyframes lilac-pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.82); } }
+@keyframes lilac-float { 0%, 100% { transform: translateY(0) rotate(var(--lilac-float-rotate, 0deg)); } 50% { transform: translateY(-6px) rotate(var(--lilac-float-rotate, 0deg)); } }
+@keyframes lilac-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes lilac-check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes lilac-ring-breathe { 0%, 100% { box-shadow: 0 0 0 0 var(--lilac-primary-soft); } 50% { box-shadow: 0 0 0 6px transparent; } }
+
+.lilac-animate-enter { animation: lilac-fade-up var(--lilac-duration-normal) var(--lilac-ease-enter) both; }
+.lilac-animate-pop { animation: lilac-pop var(--lilac-duration-normal) var(--lilac-ease-emphasized) both; }
+.lilac-animate-fade { animation: lilac-fade-in var(--lilac-duration-normal) var(--lilac-ease-enter) both; }
+
+/* 主题切换过渡：仅颜色与阴影，由 theme-switch.ts 短暂添加类。 */
+.lilac-theme-transition, .lilac-theme-transition *, .lilac-theme-transition *::before, .lilac-theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: var(--lilac-duration-normal);
+  transition-timing-function: var(--lilac-ease-standard);
+}
+
+/* 降级：系统偏好或页面显式设置。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-lilac-motion="reduced"] *, html[data-lilac-motion="reduced"] *::before, html[data-lilac-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-lilac-motion="reduced"] .lilac-decor-float,
+html[data-lilac-motion="reduced"] .lilac-live-dot {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lilac-decor-float, .lilac-live-dot { animation: none !important; }
+}

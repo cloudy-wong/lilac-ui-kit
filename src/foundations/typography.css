@@ -1,0 +1,37 @@
+/* Lilac typography utilities */
+body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+.lilac-display, .lilac-h1, .lilac-h2, .lilac-h3, .lilac-h4 {
+  font-family: var(--lilac-font-display);
+  color: var(--lilac-color-text);
+  font-weight: var(--lilac-font-display-weight, 700);
+  letter-spacing: -0.02em;
+  line-height: var(--lilac-leading-tight);
+  text-wrap: balance;
+}
+.lilac-display { font-size: clamp(var(--lilac-text-3xl), 3.4vw, var(--lilac-text-5xl)); }
+.lilac-h1 { font-size: clamp(var(--lilac-text-2xl), 2.4vw, var(--lilac-text-3xl)); }
+.lilac-h2 { font-size: var(--lilac-text-2xl); }
+.lilac-h3 { font-size: var(--lilac-text-xl); letter-spacing: -0.01em; }
+.lilac-h4 { font-size: var(--lilac-text-lg); letter-spacing: -0.005em; }
+.lilac-body { font-size: var(--lilac-text-md); line-height: var(--lilac-leading-normal); color: var(--lilac-color-text); }
+.lilac-body-lg { font-size: var(--lilac-text-lg); line-height: var(--lilac-leading-relaxed); }
+.lilac-muted { color: var(--lilac-color-text-muted); }
+.lilac-small { font-size: var(--lilac-text-sm); }
+.lilac-xs { font-size: var(--lilac-text-xs); }
+.lilac-eyebrow {
+  font-size: var(--lilac-text-xs); font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--lilac-color-text-muted);
+}
+.lilac-mono { font-family: var(--lilac-font-mono); font-variant-numeric: tabular-nums; }
+.lilac-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.lilac-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lilac-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lilac-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lilac-wrap-anywhere { overflow-wrap: anywhere; }
+.lilac-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.lilac-stack { display: flex; flex-direction: column; }
+.lilac-row { display: flex; align-items: center; }
+.lilac-gap-1 { gap: 4px; } .lilac-gap-2 { gap: 8px; } .lilac-gap-3 { gap: 12px; } .lilac-gap-4 { gap: 16px; } .lilac-gap-5 { gap: 20px; }

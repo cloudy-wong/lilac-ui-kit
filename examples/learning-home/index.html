@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN" data-lilac-theme="lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lilac 课程学习首页示例：继续学习、本周进度、课程列表与推荐内容。" />
+  <title>课程首页 · Lilac</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <a class="lilac-skip-link" href="#home-content">跳到主要内容</a>
+  <lilac-app-shell id="app" sidebar-width="78">
+    <lilac-sidebar slot="sidebar" id="homeRail" collapsed width="76" label="主导航" active="learning-home"
+      items='[{"id":"project-dashboard","label":"项目看板","icon":"grid","href":"../project-dashboard/index.html"},{"id":"learning-home","label":"课程首页","icon":"book","href":"../learning-home/index.html"},{"id":"learning-plan","label":"学习计划","icon":"calendar","href":"../learning-plan/index.html"},{"id":"course-activity","label":"课程活动","icon":"activity","href":"../course-activity/index.html"},{"id":"team","label":"学习伙伴","icon":"users","href":"#team"}]'>
+      <a slot="brand" class="brand rail-brand" href="../../index.html" aria-label="Lilac 文档首页"><span class="brand-mark"><span data-icon="sparkles" data-size="21"></span></span></a>
+      <div slot="footer" class="rail-foot">
+        <lilac-tooltip content="设置"><button class="icon-btn-plain" type="button" aria-label="设置"><span data-icon="settings" data-size="20"></span></button></lilac-tooltip>
+      </div>
+    </lilac-sidebar>
+
+    <lilac-topbar slot="topbar" sticky>
+      <lilac-input slot="search" id="homeSearch" hide-label label="搜索课程、章节或笔记" placeholder="搜索课程、章节或笔记…" size="sm" clearable>
+        <span slot="prefix" class="icon-wrap" data-icon="search" data-size="17"></span>
+      </lilac-input>
+      <lilac-icon-button slot="actions" id="homeNotif" label="通知，2 条未读" badge="2"><span data-icon="bell" data-size="20"></span></lilac-icon-button>
+      <span slot="actions" class="top-avatar"><lilac-avatar name="林夏" size="sm" status="online"></lilac-avatar></span>
+    </lilac-topbar>
+
+    <div slot="mobile-nav" class="mobile-nav">
+      <a class="mobile-brand" href="../../index.html" aria-label="Lilac 文档首页"><span class="brand-mark"><span data-icon="sparkles" data-size="18"></span></span></a>
+      <a class="mobile-link" href="../project-dashboard/index.html">看板</a>
+      <a class="mobile-link is-active" href="../learning-home/index.html" aria-current="page">课程</a>
+      <a class="mobile-link" href="../learning-plan/index.html">计划</a>
+      <a class="mobile-link" href="../course-activity/index.html">活动</a>
+    </div>
+
+    <div class="home-page" data-default-view>
+      <div class="home-layout">
+        <div class="home-content" id="home-content">
+          <section class="hero-banner" aria-labelledby="heroTitle">
+            <div class="hero-copy">
+              <p class="hero-eyebrow"><span class="he-dot" aria-hidden="true"></span><span id="heroChapter">继续学习 · 第 3 章</span></p>
+              <h1 id="heroTitle">继续学习，林夏</h1>
+              <p class="hero-sub" id="heroSub">把今天的一小步，连成你的学习路径。<span data-only="long" hidden> 即使课程名称、章节说明与学习目标同时很长，也要保持标题清晰、正文可读，并让主操作始终停留在首屏可见区域。</span></p>
+              <div class="hero-meta"><span class="hero-course" id="heroCourse">产品设计冲刺 · 用户洞察</span><span class="hero-next" id="heroNext">下一节：访谈提纲怎么写 · 8 分钟</span></div>
+              <div class="hero-actions">
+                <lilac-button id="continueBtn" variant="secondary" class="hero-cta"><span slot="start" data-icon="play" data-size="16"></span>继续学习</lilac-button>
+                <button class="hero-ghost" type="button" id="syllabusBtn">查看课程大纲</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <svg viewBox="0 0 320 230" fill="none">
+                <circle cx="214" cy="106" r="92" fill="var(--lilac-on-dark)" fill-opacity="0.12"/>
+                <circle cx="214" cy="106" r="66" stroke="var(--lilac-on-dark)" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 8"/>
+                <rect x="132" y="48" width="132" height="146" rx="24" fill="var(--lilac-on-dark)" fill-opacity="0.96" transform="rotate(5 132 48)"/>
+                <rect x="152" y="74" width="54" height="10" rx="5" fill="var(--lilac-color-primary)" opacity="0.86"/>
+                <rect x="152" y="94" width="88" height="7" rx="3.5" fill="var(--lilac-primary-soft)"/>
+                <rect x="152" y="108" width="70" height="7" rx="3.5" fill="var(--lilac-primary-soft)"/>
+                <circle cx="170" cy="144" r="14" fill="var(--lilac-accent-yellow)"/>
+                <path d="M164 144l4.5 4.5 8-8.5" stroke="var(--lilac-accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="192" y="138" width="48" height="6" rx="3" fill="var(--lilac-primary-soft)"/>
+                <rect x="192" y="150" width="32" height="6" rx="3" fill="var(--lilac-primary-soft)"/>
+                <rect x="110" y="96" width="52" height="76" rx="16" fill="var(--lilac-accent-pink)" transform="rotate(-13 110 96)"/>
+                <path d="M126 122h22M126 134h16" stroke="var(--lilac-on-dark)" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+                <circle cx="86" cy="54" r="19" fill="var(--lilac-accent-mint)" fill-opacity="0.9"/>
+                <path d="M79 54h14M86 47v14" stroke="var(--lilac-accent-ink)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M262 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="var(--lilac-accent-yellow)"/>
+                <circle cx="292" cy="134" r="7" fill="var(--lilac-accent-coral)"/>
+                <path d="M50 132c10-12 22-12 32 0" stroke="var(--lilac-on-dark)" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="hero-chip"><span data-icon="clock" data-size="15"></span><span><strong>8 分钟</strong> 即可完成今天的学习</span></div>
+          </section>
+
+          <div class="home-grid">
+            <section class="home-main" aria-label="本周学习与内容推荐">
+              <div class="duo-grid">
+                <lilac-card class="progress-panel" padding="md" label="本周学习进度">
+                  <div class="section-head"><h2 class="section-title">本周学习进度</h2><lilac-badge tone="success" dot>保持节奏</lilac-badge></div>
+                  <div class="wp-main">
+                    <lilac-progress-ring id="homeRing" value="68" max="100" size="lg" tone="accent" sub="本周 6/8 节" label="本周学习进度"></lilac-progress-ring>
+                    <div class="wp-copy">
+                      <div class="wp-title" id="wpTitle">已经完成 6 / 8 节</div>
+                      <p class="lilac-muted" id="wpDesc">再完成 2 节，就能达成本周目标。每天 25 分钟刚刚好。</p>
+                      <div class="wp-chips"><span class="wp-chip"><span data-icon="clock" data-size="14"></span>专注 4h 20m</span><span class="wp-chip warm"><span data-icon="flame" data-size="14"></span>连续 12 天</span></div>
+                    </div>
+                  </div>
+                </lilac-card>
+                <lilac-card class="week-panel" padding="md" label="本周日期">
+                  <div class="section-head"><h2 class="section-title">本周节奏</h2><lilac-badge tone="violet">第 16 周</lilac-badge></div>
+                  <lilac-week-strip id="homeWeek" start="2026-12-21" selected="2026-12-22" today="2026-12-22" label="选择本周日期"></lilac-week-strip>
+                  <p class="week-note" id="homeWeekNote"><span data-icon="calendar" data-size="15"></span><span>周二 · 今晚 20:00 有直播答疑「访谈问题怎么问」</span></p>
+                </lilac-card>
+              </div>
+
+              <div class="section-head home-section-head"><h2 class="section-title">为你准备的阅读</h2><button class="text-link" type="button" id="allArticlesBtn">全部文章 <span data-icon="arrow-right" data-size="14"></span></button></div>
+              <div class="article-grid" id="articleGrid">
+                <lilac-card class="article-card" padding="md" role="article" aria-label="文章：访谈提纲怎么写，从问题到洞察">
+                  <div class="article-top"><span class="article-ico violet" aria-hidden="true"><span data-icon="edit" data-size="19"></span></span><div class="chip-row"><lilac-badge tone="violet">阅读 · 8 分钟</lilac-badge><lilac-badge tone="neutral">用户洞察</lilac-badge></div></div>
+                  <h3 class="article-title">访谈提纲怎么写：从问题到洞察<span data-only="long" hidden>，以及如何在一次 30 分钟的对话里覆盖动机、阻力与真实使用场景的完整清单</span></h3>
+                  <p class="article-desc">把“想问什么”改写成“想验证什么”，用 5 类问题搭出第一版访谈提纲。</p>
+                  <div class="article-foot"><div class="article-author"><lilac-avatar name="林夏" size="xs"></lilac-avatar><span>林夏 · 学习笔记</span></div><button class="text-link article-open" type="button" data-article="访谈提纲怎么写">开始阅读 <span data-icon="arrow-right" data-size="14"></span></button></div>
+                </lilac-card>
+                <lilac-card class="article-card" padding="md" role="article" aria-label="文章：把三页访谈记录压缩成一张洞察卡">
+                  <div class="article-top"><span class="article-ico orange" aria-hidden="true"><span data-icon="layers" data-size="19"></span></span><div class="chip-row"><lilac-badge tone="yellow">练习 · 12 分钟</lilac-badge><lilac-badge tone="neutral">信息架构</lilac-badge></div></div>
+                  <h3 class="article-title">把三页访谈记录压缩成一张洞察卡</h3>
+                  <p class="article-desc">用“观察—解释—机会”三段式整理原始记录，让洞察可以被验证和复用。</p>
+                  <div class="article-foot"><div class="article-author"><lilac-avatar name="周屿" size="xs" tone="2"></lilac-avatar><span>周屿 · 课程助教</span></div><button class="text-link article-open" type="button" data-article="洞察卡片练习">开始练习 <span data-icon="arrow-right" data-size="14"></span></button></div>
+                </lilac-card>
+              </div>
+
+              <div class="recommend-grid">
+                <lilac-course-card id="recommendCard" title="研究的方法：从提问到洞察" category="推荐课程" duration="6 节 · 1.5 小时" tone="blue" status="default" badge="编辑精选" meta="12,480 人正在学习">
+                  <span>用一个真实的学习产品案例，走完访谈、观察、洞察与验证的完整闭环。</span>
+                  <lilac-button slot="action" id="joinCourseBtn" size="sm" variant="primary">加入学习</lilac-button>
+                </lilac-course-card>
+                <lilac-card class="focus-card" variant="tinted" padding="md" label="今日专注">
+                  <div class="focus-top"><lilac-badge tone="pink" dot>今日专注</lilac-badge><span class="lilac-mono focus-time">25:00</span></div>
+                  <h3 class="focus-title">先专注 25 分钟</h3>
+                  <p class="lilac-muted lilac-small">打开下一节课，把手机放远一点。完成后回来勾选今日任务。</p>
+                  <lilac-progress value="40" max="100" tone="primary" label="今日专注目标 2 / 5 个番茄" size="sm"></lilac-progress>
+                  <lilac-button id="startFocusBtn" variant="secondary" size="sm"><span slot="start" data-icon="timer" data-size="16"></span>开始专注</lilac-button>
+                </lilac-card>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <aside class="course-aside" aria-label="继续学习课程列表">
+              <lilac-card class="aside-card" padding="md" label="继续学习课程">
+                <div class="section-head"><div><p class="lilac-eyebrow">KEEP GOING</p><h2 class="aside-title">继续学习</h2></div><lilac-badge tone="info">4 门进行中</lilac-badge></div>
+                <ul class="course-list" id="courseList">
+                  <li><button class="course-row is-active" type="button" data-course="sprint" aria-current="true">
+                    <span class="cr-ico violet" aria-hidden="true"><span data-icon="sparkles" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">产品设计冲刺</span><span class="cr-meta">第 3 章 · 8/12 节</span><span class="cr-bar"><lilac-progress value="72" size="sm" hide-label></lilac-progress><span class="cr-pct">72%</span></span></span>
+                  </button></li>
+                  <li><button class="course-row" type="button" data-course="data">
+                    <span class="cr-ico blue" aria-hidden="true"><span data-icon="chart" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">数据故事</span><span class="cr-meta">第 2 章 · 6/14 节</span><span class="cr-bar"><lilac-progress value="45" size="sm" hide-label tone="primary"></lilac-progress><span class="cr-pct">45%</span></span></span>
+                  </button></li>
+                  <li><button class="course-row" type="button" data-course="research">
+                    <span class="cr-ico coral" aria-hidden="true"><span data-icon="target" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">用户研究实战</span><span class="cr-meta">第 2 章 · 3/8 节</span><span class="cr-bar"><lilac-progress value="30" size="sm" hide-label tone="primary"></lilac-progress><span class="cr-pct">30%</span></span></span>
+                  </button></li>
+                  <li><button class="course-row" type="button" data-course="story">
+                    <span class="cr-ico mint" aria-hidden="true"><span data-icon="book" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">叙事与表达</span><span class="cr-meta">第 1 章 · 2/10 节</span><span class="cr-bar"><lilac-progress value="20" size="sm" hide-label tone="primary"></lilac-progress><span class="cr-pct">20%</span></span></span>
+                  </button></li>
+                  <li><button class="course-row" type="button" data-course="metrics">
+                    <span class="cr-ico yellow" aria-hidden="true"><span data-icon="activity" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">学习指标入门</span><span class="cr-meta">第 1 章 · 1/6 节</span><span class="cr-bar"><lilac-progress value="16" size="sm" hide-label tone="primary"></lilac-progress><span class="cr-pct">16%</span></span></span>
+                  </button></li>
+                  <li data-only="many" hidden><button class="course-row" type="button" data-course="writing">
+                    <span class="cr-ico pink" aria-hidden="true"><span data-icon="edit" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">研究写作工坊</span><span class="cr-meta">第 2 章 · 4/9 节</span><span class="cr-bar"><lilac-progress value="44" size="sm" hide-label></lilac-progress><span class="cr-pct">44%</span></span></span>
+                  </button></li>
+                  <li data-only="many" hidden><button class="course-row" type="button" data-course="facilitation">
+                    <span class="cr-ico violet" aria-hidden="true"><span data-icon="users" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">工作坊引导</span><span class="cr-meta">第 1 章 · 2/8 节</span><span class="cr-bar"><lilac-progress value="25" size="sm" hide-label></lilac-progress><span class="cr-pct">25%</span></span></span>
+                  </button></li>
+                  <li data-only="many" hidden><button class="course-row" type="button" data-course="prototype">
+                    <span class="cr-ico blue" aria-hidden="true"><span data-icon="layers" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">原型与可用性测试</span><span class="cr-meta">第 1 章 · 1/7 节</span><span class="cr-bar"><lilac-progress value="14" size="sm" hide-label></lilac-progress><span class="cr-pct">14%</span></span></span>
+                  </button></li>
+                  <li data-only="long" hidden><button class="course-row" type="button" data-course="longcourse">
+                    <span class="cr-ico violet" aria-hidden="true"><span data-icon="book" data-size="18"></span></span>
+                    <span class="cr-copy"><span class="cr-title">跨学科用户研究、信息架构与数据叙事综合实践专题课程（超长标题压测）</span><span class="cr-meta">第 12 章 · 28/40 节 · 预计还需 6 小时 40 分钟</span><span class="cr-bar"><lilac-progress value="62" size="sm" hide-label></lilac-progress><span class="cr-pct">62%</span></span></span>
+                  </button></li>
+                </ul>
+                <p class="search-empty" id="courseSearchEmpty" hidden>没有找到匹配的课程，试试“研究”或“数据”。</p>
+                <button class="text-link course-all" type="button" id="allCoursesBtn">查看全部 9 门课程 <span data-icon="arrow-right" data-size="14"></span></button>
+              </lilac-card>
+
+              <lilac-card class="streak-card" variant="primary" padding="md" label="学习连续记录">
+                <div class="streak-copy"><span class="streak-eyebrow">LEARNING STREAK</span><strong>12 天</strong><p>连续学习，稳住自己的节奏。</p></div>
+                <div class="streak-art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="52" cy="52" r="38" fill="var(--lilac-on-dark)" fill-opacity="0.14"/><circle cx="52" cy="52" r="27" stroke="var(--lilac-on-dark)" stroke-opacity="0.4" stroke-width="2.5" stroke-dasharray="5 6"/><path d="M52 30c7 8 11 14 11 21a11 11 0 0 1-22 0c0-4 1.5-7 4-10 1 3 2.5 4.5 4 5 1-6 2-11 3-16z" fill="var(--lilac-accent-yellow)"/></svg></div>
+              </lilac-card>
+              <lilac-card class="tip-card" variant="tinted" padding="md" label="今日学习提示">
+                <div class="tip-head"><span class="tip-ico" aria-hidden="true"><span data-icon="target" data-size="18"></span></span><div><p class="lilac-eyebrow">今日提示</p><h3 class="tip-title">先读 8 分钟，再开始画草图</h3></div></div>
+                <p class="lilac-muted lilac-small">把访谈提纲读完后，信息架构草图的分类会更顺手。</p>
+                <a class="text-link" href="../learning-plan/index.html">打开学习计划 <span data-icon="arrow-right" data-size="14"></span></a>
+              </lilac-card>
+        </aside>
+      </div>
+    </div>
+
+    <div class="home-page" data-state-panel="loading" hidden aria-busy="true" aria-label="正在加载课程首页">
+      <div class="home-loading">
+        <div class="home-loading-main">
+          <lilac-skeleton variant="rect" height="220px" label="正在加载课程横幅"></lilac-skeleton>
+          <div class="home-loading-duo"><lilac-skeleton variant="card"></lilac-skeleton><lilac-skeleton variant="card"></lilac-skeleton></div>
+          <div class="home-loading-duo"><lilac-skeleton variant="card"></lilac-skeleton><lilac-skeleton variant="card"></lilac-skeleton></div>
+        </div>
+        <div class="home-loading-aside"><lilac-skeleton variant="card"></lilac-skeleton><lilac-skeleton variant="row" lines="2"></lilac-skeleton><lilac-skeleton variant="row" lines="2"></lilac-skeleton><lilac-skeleton variant="row" lines="2"></lilac-skeleton></div>
+      </div>
+    </div>
+    <div class="home-page" data-state-panel="empty" hidden>
+      <div class="state-panel-wrap"><lilac-empty-state variant="no-data" title="还没有加入课程" description="先从一门感兴趣的课程开始吧，Lilac 会帮你把进度与计划放在一起。" primary-label="浏览课程" secondary-label="返回看板"></lilac-empty-state></div>
+    </div>
+    <div class="home-page" data-state-panel="error" hidden>
+      <div class="state-panel-wrap"><lilac-empty-state variant="error" title="数据没有加载出来" description="可能是网络短暂波动，你的学习记录还在，稍后重试即可。" primary-label="重新加载" secondary-label="返回工作台"></lilac-empty-state></div>
+    </div>
+    <div class="home-page" data-state-panel="no-permission" hidden>
+      <div class="state-panel-wrap"><lilac-empty-state variant="permission" title="暂时无法查看这些课程" description="你当前没有访问这个课程空间的权限，可以返回工作台或联系课程负责人。" primary-label="返回工作台" secondary-label="切换账号"></lilac-empty-state></div>
+    </div>
+  </lilac-app-shell>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

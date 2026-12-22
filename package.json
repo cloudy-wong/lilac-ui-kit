@@ -1,0 +1,71 @@
+{
+  "name": "lilac-ui-kit",
+  "version": "1.0.0",
+  "description": "Lilac UI Kit — 40 framework-agnostic Web Components, three themes with light and dark tokens, motion guidelines, and accessible page templates for learning and project management.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "main": "./dist/lib/lilac-ui-kit.js",
+  "module": "./dist/lib/lilac-ui-kit.js",
+  "types": "./dist/types/index.d.ts",
+  "style": "./src/foundations/theme.css",
+  "exports": {
+    ".": {
+      "import": "./dist/lib/lilac-ui-kit.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./tokens/design-tokens.json": "./tokens/design-tokens.json",
+    "./tokens/motion-tokens.json": "./tokens/motion-tokens.json",
+    "./tokens/themes/*": "./tokens/themes/*",
+    "./reset.css": "./src/foundations/reset.css",
+    "./typography.css": "./src/foundations/typography.css",
+    "./theme.css": "./src/foundations/theme.css",
+    "./motion.css": "./src/motion/motion.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tokens",
+    "docs",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build:app": "vite build",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "build": "tsc --noEmit && npm run build:app && npm run build:lib",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:unit": "vitest run",
+    "test:browser": "node tests/browser/run-tests.mjs",
+    "test:a11y": "node tests/a11y/run-axe.mjs",
+    "test:visual": "node tests/visual/run-screenshots.mjs",
+    "test:dock": "node tests/visual/measure-dock.mjs",
+    "test": "npm run test:unit && npm run build && node tests/browser/run-tests.mjs",
+    "test:all": "npm run test:unit && npm run build && node tests/browser/run-tests.mjs && node tests/a11y/run-axe.mjs && node tests/visual/measure-dock.mjs && node tests/visual/run-screenshots.mjs",
+    "check:tokens": "python scripts/check_local.py",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "axe-core": "^4.10.2",
+    "happy-dom": "^16.7.0",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  },
+  "homepage": "https://cloudy-wong.github.io/lilac-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloudy-wong/lilac-ui-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cloudy-wong/lilac-ui-kit/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

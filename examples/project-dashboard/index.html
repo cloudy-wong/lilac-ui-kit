@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN" data-lilac-theme="lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lilac 项目看板示例：今日任务、项目总览、学习进度、本周节奏与会议。" />
+  <title>项目看板 · Lilac</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <a class="lilac-skip-link" href="#pd-main">跳到主要内容</a>
+  <lilac-app-shell id="app" sidebar-width="236">
+    <lilac-sidebar slot="sidebar" id="sidebar" label="主导航" active="project-dashboard"
+      items='[{"id":"project-dashboard","label":"项目看板","icon":"grid","href":"../project-dashboard/index.html"},{"id":"learning-home","label":"课程首页","icon":"book","href":"../learning-home/index.html"},{"id":"learning-plan","label":"学习计划","icon":"calendar","href":"../learning-plan/index.html"},{"id":"course-activity","label":"课程活动","icon":"activity","href":"../course-activity/index.html"},{"id":"team","label":"学习伙伴","icon":"users","href":"#team","badge":"2"},{"id":"settings","label":"设置","icon":"settings","href":"#settings"}]'>
+      <a slot="brand" class="brand" href="../../index.html" aria-label="Lilac 文档首页">
+        <span class="brand-mark"><span data-icon="sparkles" data-size="21"></span></span><span>Lilac</span>
+      </a>
+      <div slot="footer" class="side-profile">
+        <lilac-avatar name="林夏" size="sm" status="online"></lilac-avatar>
+        <div class="side-profile-copy"><strong>林夏</strong><span>连续学习 12 天</span></div>
+        <button class="icon-btn-plain side-profile-more" type="button" aria-label="账户设置"><span data-icon="more" data-size="18"></span></button>
+      </div>
+    </lilac-sidebar>
+
+    <lilac-topbar slot="topbar" title="项目看板" subtitle="周二 · 12月22日 · 第 16 周" sticky>
+      <lilac-input slot="search" id="globalSearch" hide-label label="搜索项目、任务或笔记" placeholder="搜索任务、课程或笔记…" size="sm" clearable>
+        <span slot="prefix" class="icon-wrap" data-icon="search" data-size="17"></span>
+      </lilac-input>
+      <lilac-icon-button slot="actions" id="notifBtn" label="通知，3 条未读" badge="3"><span data-icon="bell" data-size="20"></span></lilac-icon-button>
+      <span slot="actions" class="top-avatar"><lilac-avatar name="林夏" size="sm" status="online"></lilac-avatar></span>
+    </lilac-topbar>
+
+    <div slot="mobile-nav" class="mobile-nav">
+      <a class="mobile-brand" href="../../index.html" aria-label="Lilac 文档首页"><span class="brand-mark"><span data-icon="sparkles" data-size="18"></span></span></a>
+      <a class="mobile-link is-active" href="../project-dashboard/index.html" aria-current="page">看板</a>
+      <a class="mobile-link" href="../learning-home/index.html">课程</a>
+      <a class="mobile-link" href="../learning-plan/index.html">计划</a>
+      <a class="mobile-link" href="../course-activity/index.html">活动</a>
+    </div>
+
+    <div class="page pd-page" data-default-view>
+      <header class="pd-head">
+        <div class="pd-greeting">
+          <p class="lilac-eyebrow">周二 · 12月22日 · 第 16 周</p>
+          <h1 class="lilac-h1">早上好，林夏</h1>
+          <p class="lilac-muted pd-sub">这是你今天的节奏，先完成最重要的一件。</p>
+        </div>
+        <div class="pd-controls">
+          <lilac-select id="projectSelect" label="当前项目" hide-label size="sm">
+            <option value="sprint" selected>产品设计冲刺</option>
+            <option value="data">数据故事</option>
+            <option value="portfolio">作品集整理</option>
+          </lilac-select>
+          <lilac-button id="newTaskBtn" variant="primary"><span slot="start" data-icon="plus" data-size="17"></span>新建任务</lilac-button>
+        </div>
+      </header>
+
+      <div class="bento">
+        <lilac-card class="span-8 overview-card" padding="lg" label="当前项目总览">
+          <div class="ov-art" aria-hidden="true">
+            <svg viewBox="0 0 220 170" fill="none">
+              <circle cx="162" cy="72" r="62" fill="var(--lilac-primary-soft)"/>
+              <circle cx="162" cy="72" r="42" stroke="var(--lilac-color-primary)" stroke-opacity="0.26" stroke-width="2" stroke-dasharray="5 7"/>
+              <rect x="102" y="28" width="84" height="60" rx="18" fill="var(--lilac-color-surface)" stroke="var(--lilac-color-border)" stroke-width="2" transform="rotate(-6 102 28)"/>
+              <rect x="114" y="42" width="34" height="8" rx="4" fill="var(--lilac-color-primary)" opacity="0.75"/>
+              <rect x="114" y="56" width="54" height="6" rx="3" fill="var(--lilac-primary-soft)"/>
+              <rect x="114" y="68" width="40" height="6" rx="3" fill="var(--lilac-primary-soft)"/>
+              <rect x="150" y="86" width="64" height="50" rx="16" fill="var(--lilac-gradient-primary)" transform="rotate(5 150 86)"/>
+              <path d="M170 112l8 8 16-18" stroke="var(--lilac-color-surface)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36 36l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="var(--lilac-accent-yellow)"/>
+              <circle cx="58" cy="128" r="8" fill="var(--lilac-accent-mint)"/>
+              <circle cx="198" cy="34" r="6" fill="var(--lilac-accent-pink)"/>
+            </svg>
+          </div>
+          <div class="ov-top">
+            <div class="chip-row"><lilac-badge tone="violet" id="stageBadge">当前项目 · 第 3 阶段</lilac-badge><lilac-badge tone="success" dot>进行中</lilac-badge></div>
+            <button class="icon-btn-plain" type="button" aria-label="更多项目操作" id="projectMoreBtn"><span data-icon="more" data-size="19"></span></button>
+          </div>
+          <h2 class="ov-title" id="projectTitle">产品设计冲刺</h2>
+          <p class="ov-desc" id="projectDesc">为求职作品集完成一个从 0 到 1 的移动端学习产品设计，本周聚焦信息架构与可用性验证。</p>
+          <span class="long-text" data-only="long" hidden>超长内容压测：这是一个需要同时兼顾跨课程学习进度、团队协作、用户访谈归档与多轮可用性验证的长期项目，标题与说明在极端长度下也必须保持可读且不撑破卡片布局。</span>
+          <div class="ov-progress">
+            <div class="ov-progress-head"><span>项目总进度</span><strong><span id="projectPct">68</span><small>%</small></strong></div>
+            <lilac-progress id="projectProgress" value="68" max="100" size="lg" hide-label></lilac-progress>
+          </div>
+          <div class="ov-foot">
+            <div class="ov-team">
+              <div class="avatar-stack">
+                <lilac-avatar name="林夏" size="sm" tone="0"></lilac-avatar>
+                <lilac-avatar name="周屿" size="sm" tone="1"></lilac-avatar>
+                <lilac-avatar name="陈默" size="sm" tone="2"></lilac-avatar>
+                <lilac-avatar name="苏禾" size="sm" tone="3"></lilac-avatar>
+                <lilac-avatar name="顾言" size="sm" count="2" tone="4"></lilac-avatar>
+              </div>
+              <span class="team-label">3 人协作 · 5 位学习伙伴</span>
+            </div>
+            <div class="ov-actions">
+              <lilac-button id="continueProjectBtn" variant="primary">继续学习<span slot="end" data-icon="arrow-right" data-size="16"></span></lilac-button>
+              <lilac-button id="viewPlanBtn" variant="secondary">查看项目计划</lilac-button>
+            </div>
+          </div>
+          <div class="ov-milestone"><span class="ms-ico" data-icon="target" data-size="16"></span><span>下一里程碑：<strong>可用性测试</strong> · 12月29日</span><span class="ms-dot"></span><span>还剩 7 天</span></div>
+        </lilac-card>
+
+        <lilac-card class="span-4 ring-card" padding="md" label="学习进度">
+          <div class="section-head">
+            <h2 class="section-title">学习进度</h2>
+            <lilac-badge tone="success" delta>本周 +12%</lilac-badge>
+          </div>
+          <div class="ring-main">
+            <lilac-progress-ring id="studyRing" value="72" max="100" size="lg" tone="accent" sub="本周 6/8 项" label="本周学习完成度"></lilac-progress-ring>
+            <div class="ring-copy">
+              <div class="ring-title" id="ringTitle">节奏正合适</div>
+              <p class="lilac-muted" id="ringDesc">再完成 2 项，就能达成本周目标。</p>
+              <div class="ring-streak"><span class="streak-ico" data-icon="flame" data-size="16"></span>连续学习 <strong>12</strong> 天</div>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div><span>已完成</span><strong id="statDone">18</strong></div>
+            <div><span>进行中</span><strong id="statActive">3</strong></div>
+            <div><span>已逾期</span><strong class="danger" id="statOverdue">2</strong></div>
+          </div>
+        </lilac-card>
+
+        <lilac-card class="span-5 tasks-card" padding="md" label="今日任务">
+          <div class="section-head">
+            <h2 class="section-title"><span class="ico" data-icon="check-circle" data-size="19"></span>今日任务</h2>
+            <div class="task-head-right"><lilac-badge tone="info" id="taskCount">2/5 完成</lilac-badge><button class="icon-btn-plain" type="button" aria-label="任务列表操作" id="taskMoreBtn"><span data-icon="more" data-size="18"></span></button></div>
+          </div>
+          <div class="task-list" id="taskList">
+            <lilac-task-item title="整理竞品访谈要点" meta="25 分钟 · 用户洞察" due="今天" status="done" priority="medium" tag="学习" checked></lilac-task-item>
+            <lilac-task-item title="完成信息架构草图" meta="45 分钟 · 结构设计" due="今天" status="in-progress" priority="high" tag="项目"></lilac-task-item>
+            <lilac-task-item title="撰写可用性测试脚本" meta="30 分钟 · 验证准备" due="今天" status="pending" priority="medium" tag="项目"></lilac-task-item>
+            <lilac-task-item title="阅读《访谈提纲怎么写》" meta="15 分钟 · 课程阅读" due="今天" status="done" priority="low" tag="学习" checked></lilac-task-item>
+            <lilac-task-item title="提交第 2 周学习复盘" meta="10 分钟 · 周复盘" due="昨天" status="overdue" priority="high" tag="复盘"></lilac-task-item>
+            <lilac-task-item data-only="many" hidden title="回看用户访谈录像并标注关键片段" meta="20 分钟 · 用户洞察" due="今天" status="pending" priority="medium" tag="学习"></lilac-task-item>
+            <lilac-task-item data-only="many" hidden title="更新项目风险清单与负责人" meta="15 分钟 · 项目协作" due="今天" status="pending" priority="low" tag="项目"></lilac-task-item>
+            <lilac-task-item data-only="many" hidden title="整理卡片分类测试的招募文案" meta="15 分钟 · 验证准备" due="明天" status="pending" priority="medium" tag="项目"></lilac-task-item>
+            <lilac-task-item data-only="many" hidden title="完成《数据故事》第 2 章练习" meta="25 分钟 · 数据故事" due="周四" status="pending" priority="low" tag="学习"></lilac-task-item>
+            <lilac-task-item data-only="many" hidden title="预约周五的小组复盘会议" meta="10 分钟 · 协作" due="周五" status="pending" priority="low" tag="复盘"></lilac-task-item>
+            <lilac-task-item data-only="many" hidden title="同步作品集首页的项目摘要" meta="20 分钟 · 作品集" due="周五" status="pending" priority="medium" tag="项目"></lilac-task-item>
+            <lilac-task-item data-only="long" hidden title="整理跨课程用户访谈记录并补充信息架构验证假设、风险说明与后续可用性测试安排（超长标题压测）" meta="35 分钟 · 用户洞察 · 跨课程协作" due="今天" status="in-progress" priority="high" tag="项目"></lilac-task-item>
+          </div>
+          <p class="search-empty" id="searchEmpty" hidden>没有找到匹配的任务，试试更短的关键词。</p>
+          <button class="text-link tasks-foot" type="button" id="allTasksBtn">查看全部 12 项 <span data-icon="arrow-right" data-size="14"></span></button>
+        </lilac-card>
+
+        <lilac-card class="span-4 week-card" padding="md" label="本周节奏">
+          <div class="section-head">
+            <h2 class="section-title"><span class="ico" data-icon="calendar" data-size="19"></span>本周节奏</h2>
+            <lilac-badge tone="violet" dot>第 16 周</lilac-badge>
+          </div>
+          <lilac-week-strip id="weekStrip" start="2026-12-21" selected="2026-12-22" today="2026-12-22" label="选择本周日期"></lilac-week-strip>
+          <div class="week-focus">
+            <div><span class="lilac-eyebrow">周三 · 12月23日</span><strong id="weekFocus">信息架构草图 · 45 分钟</strong></div>
+            <lilac-progress-ring value="86" max="100" size="sm" tone="success" hide-value sub="" label="本周节奏稳定度"></lilac-progress-ring>
+          </div>
+          <div class="week-dots">
+            <span class="wd-label">本周已学习 5 / 7 天</span>
+            <span class="wd-row" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+          </div>
+        </lilac-card>
+
+        <div class="span-3 meet-col">
+          <lilac-meeting-card title="信息架构评审" time="今天 14:00–14:45" duration="45 分钟" location="线上 · 会议室 A" status="soon" attendees='["周屿","林夏","陈默","苏禾","顾言"]'>
+            <lilac-button slot="action" id="joinMeeting" size="sm" variant="soft">加入日历</lilac-button>
+          </lilac-meeting-card>
+          <lilac-card variant="tinted" padding="sm" class="next-card">
+            <div class="next-top"><lilac-badge tone="pink">下一场</lilac-badge><span class="lilac-mono lilac-xs">16:30</span></div>
+            <strong>可用性测试脚本评审</strong>
+            <span class="lilac-muted lilac-xs">线上 · 30 分钟 · 3 人</span>
+          </lilac-card>
+        </div>
+
+        <div class="float-note" id="floatNote" role="status">
+          <span class="fn-ico" aria-hidden="true"><span data-icon="check-circle" data-size="18"></span></span>
+          <div class="fn-copy"><strong>作业已评阅</strong><span>《用户洞察》92 分 · 刚刚</span></div>
+          <button class="fn-close" type="button" id="closeFloatNote" aria-label="收起作业评阅提醒"><span data-icon="x" data-size="14"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page pd-page" data-state-panel="loading" hidden aria-busy="true" aria-label="正在加载项目看板">
+      <div class="pd-head">
+        <div class="pd-greeting"><lilac-skeleton variant="title" width="130px" label="正在加载标题"></lilac-skeleton><lilac-skeleton variant="title" width="280px"></lilac-skeleton><lilac-skeleton variant="text" lines="1" width="320px"></lilac-skeleton></div>
+      </div>
+      <div class="skeleton-grid">
+        <lilac-skeleton class="wide" variant="card" label="正在加载项目总览"></lilac-skeleton>
+        <lilac-skeleton variant="card"></lilac-skeleton>
+        <lilac-skeleton variant="card"></lilac-skeleton>
+        <lilac-skeleton variant="card"></lilac-skeleton>
+        <lilac-skeleton variant="card"></lilac-skeleton>
+      </div>
+    </div>
+
+    <div class="page pd-page" data-state-panel="empty" hidden>
+      <div class="state-panel-wrap">
+        <lilac-empty-state variant="no-data" title="这里还很安静" description="先创建一个学习项目，把想完成的事拆成今天的一小步。" primary-label="新建任务" secondary-label="浏览课程"></lilac-empty-state>
+      </div>
+    </div>
+    <div class="page pd-page" data-state-panel="error" hidden>
+      <div class="state-panel-wrap">
+        <lilac-empty-state variant="error" title="数据没有加载出来" description="可能是网络短暂波动，你的任务与进度都还在。" primary-label="重新加载" secondary-label="返回工作台"></lilac-empty-state>
+      </div>
+    </div>
+    <div class="page pd-page" data-state-panel="no-permission" hidden>
+      <div class="state-panel-wrap">
+        <lilac-empty-state variant="permission" title="暂时无法查看这个项目" description="你当前是访客身份，可以返回工作台，或切换到有权限的项目。" primary-label="返回工作台" secondary-label="切换项目"></lilac-empty-state>
+      </div>
+    </div>
+  </lilac-app-shell>
+
+  <lilac-modal id="taskModal" title="新建学习任务" size="md" close-label="关闭新建任务对话框">
+    <form class="form-grid" id="taskForm" novalidate>
+      <lilac-input id="taskTitle" label="任务标题" placeholder="例如：整理用户访谈要点" helper="用一句话描述可完成的动作" maxlength="60" required clearable></lilac-input>
+      <lilac-textarea id="taskNote" label="任务说明（可选）" placeholder="补充验收标准或参考链接" helper="最多 200 字" maxlength="200" counter></lilac-textarea>
+      <div class="form-grid two">
+        <lilac-select id="taskPriority" label="优先级">
+          <option value="low">低优先级</option>
+          <option value="medium" selected>中优先级</option>
+          <option value="high">高优先级</option>
+        </lilac-select>
+        <lilac-select id="taskProject" label="所属项目">
+          <option value="sprint" selected>产品设计冲刺</option>
+          <option value="data">数据故事</option>
+          <option value="portfolio">作品集整理</option>
+        </lilac-select>
+      </div>
+      <lilac-input id="taskDue" label="计划日期" type="date" value="2026-12-22" helper="用于周计划与时间线排序"></lilac-input>
+      <p class="form-note">保存后会立即出现在“今日任务”中，并同步更新本周进度。</p>
+    </form>
+    <lilac-button slot="footer" variant="ghost" id="cancelTask">取消</lilac-button>
+    <lilac-button slot="footer" variant="primary" id="saveTask">添加任务</lilac-button>
+  </lilac-modal>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

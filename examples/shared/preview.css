@@ -1,0 +1,43 @@
+/* 预览面板：示例页共享的主题/状态/动效切换入口。 */
+/* 预览入口停靠在右边缘中下部，只占页面右侧留白，避免压住卡片文字与顶栏控件。 */
+.lilac-preview { position: fixed; right: 0; bottom: 84px; z-index: 110; font-family: var(--lilac-font-sans); }
+.lilac-preview-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 46px; padding: 0; border: 0; border-radius: 14px 0 0 14px; background: var(--lilac-header-dark-bg); color: var(--lilac-header-dark-text); font: inherit; font-size: var(--lilac-text-sm); font-weight: 700; cursor: pointer; box-shadow: -8px 12px 26px -16px color-mix(in srgb, var(--lilac-color-text) 62%, transparent); transition: transform var(--lilac-duration-fast) var(--lilac-ease-standard), box-shadow var(--lilac-duration-fast) var(--lilac-ease-standard); }
+.lilac-preview-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.lilac-preview-toggle:hover { transform: translateX(-2px); box-shadow: -10px 14px 28px -16px color-mix(in srgb, var(--lilac-color-text) 68%, transparent); }
+.lilac-preview-toggle:focus-visible { outline: 3px solid var(--lilac-color-primary); outline-offset: 2px; }
+.lilac-preview-toggle-ico { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--lilac-gradient-primary); color: var(--lilac-color-on-primary); }
+.lilac-preview-panel { position: absolute; right: 0; bottom: 54px; width: 308px; max-height: min(76vh, 660px); overflow: auto; padding: 18px; border-radius: 24px; background: var(--lilac-color-surface); color: var(--lilac-color-text); border: 1px solid var(--lilac-color-border); box-shadow: var(--lilac-shadow-overlay); animation: lilac-preview-panel-in var(--lilac-duration-normal) var(--lilac-ease-enter) both; }
+.lilac-preview-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.lilac-preview-eyebrow { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--lilac-color-primary); }
+.lilac-preview-title { margin: 3px 0 0; font-family: var(--lilac-font-display); font-size: var(--lilac-text-lg); font-weight: 700; line-height: 1.3; }
+.lilac-preview-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--lilac-color-text-muted); cursor: pointer; flex: none; }
+.lilac-preview-close:hover { background: var(--lilac-primary-soft); color: var(--lilac-color-primary); }
+.lilac-preview-block { margin-top: 13px; }
+.lilac-preview-label { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--lilac-color-text-muted); }
+.lilac-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.lilac-preview-states { display: flex; flex-wrap: wrap; gap: 6px; }
+.lilac-preview-btn { min-height: 34px; padding: 5px 9px; border: 1px solid var(--lilac-color-border); border-radius: 10px; background: var(--lilac-color-surface); color: var(--lilac-color-text-muted); font: inherit; font-size: var(--lilac-text-xs); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--lilac-duration-fast) var(--lilac-ease-standard), color var(--lilac-duration-fast) var(--lilac-ease-standard), border-color var(--lilac-duration-fast) var(--lilac-ease-standard); }
+.lilac-preview-btn:hover { border-color: var(--lilac-color-primary); color: var(--lilac-color-primary); }
+.lilac-preview-btn[aria-pressed="true"] { background: var(--lilac-color-primary); border-color: var(--lilac-color-primary); color: var(--lilac-color-on-primary); }
+.lilac-preview-motion { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--lilac-color-border); border-radius: 12px; background: var(--lilac-color-surface); color: var(--lilac-color-text); font: inherit; font-size: var(--lilac-text-xs); font-weight: 600; cursor: pointer; }
+.lilac-preview-motion[aria-pressed="true"] { border-color: var(--lilac-color-primary); background: var(--lilac-primary-soft); }
+.lilac-preview-motion-val { color: var(--lilac-color-text-muted); font-weight: 600; }
+.lilac-preview-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.lilac-preview-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border-radius: 10px; background: var(--lilac-color-surface-alt); color: var(--lilac-color-text-muted); font-size: var(--lilac-text-xs); font-weight: 600; }
+.lilac-preview-link:hover { color: var(--lilac-color-primary); }
+.lilac-preview-link.is-current { background: var(--lilac-primary-soft); color: var(--lilac-color-primary); }
+.lilac-preview-home { display: inline-flex; margin-top: 14px; font-size: var(--lilac-text-xs); font-weight: 700; color: var(--lilac-color-primary); }
+.lilac-preview-home:hover { text-decoration: underline; text-underline-offset: 3px; }
+@keyframes lilac-preview-panel-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 760px) {
+  .lilac-preview { top: auto; bottom: 78px; right: 0; }
+  .lilac-preview-toggle { width: 26px; height: 44px; border-radius: 12px 0 0 12px; }
+  .lilac-preview-toggle-ico { width: 20px; height: 20px; }
+  .lilac-preview-panel { top: auto; bottom: 52px; right: 0; width: min(308px, calc(100vw - 16px)); max-height: 66vh; }
+  .lilac-preview-hit { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lilac-preview-toggle, .lilac-preview-btn { transition: none; }
+  .lilac-preview-toggle:hover { transform: none; }
+  .lilac-preview-panel { animation: none; }
+}

@@ -1,0 +1,31 @@
+/* Lilac reset — 仅使用语义变量，不写裸色值。 */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:focus-within { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--lilac-color-background);
+  color: var(--lilac-color-text);
+  font-family: var(--lilac-font-sans);
+  font-size: var(--lilac-text-md);
+  line-height: var(--lilac-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+::selection { background: var(--lilac-primary-soft); color: var(--lilac-color-text); }
+:focus-visible { outline: 3px solid var(--lilac-focus-color, var(--lilac-color-primary)); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.lilac-skip-link {
+  position: fixed; left: 16px; top: -80px; z-index: 200;
+  padding: 10px 16px; border-radius: var(--lilac-radius-pill);
+  background: var(--lilac-color-primary); color: var(--lilac-color-on-primary);
+  font-weight: 600; transition: transform var(--lilac-duration-fast) var(--lilac-ease-enter);
+}
+.lilac-skip-link:focus { transform: translateY(96px); }

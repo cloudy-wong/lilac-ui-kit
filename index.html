@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN" data-lilac-theme="lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lilac UI Kit：面向学习与项目管理产品的 UX、设计系统、动效与框架无关 Web Components 套件。" />
+  <title>Lilac UI Kit · 学习与项目管理工作台</title>
+  <link rel="icon" href="data:," />
+</head>
+<body class="site-body">
+  <a class="lilac-skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./index.html" aria-label="Lilac UI Kit 首页"><span class="brand-mark"><span data-site-icon="sparkles" data-size="21"></span></span><span>Lilac <em>UI Kit</em></span></a>
+      <nav class="site-nav" aria-label="站内导航">
+        <a href="#pages">页面示例</a>
+        <a href="#foundations">设计基础</a>
+        <a href="#components">组件库</a>
+        <a href="#quality">开发与质量</a>
+      </nav>
+      <div class="site-theme" role="group" aria-label="切换预览主题">
+        <button type="button" data-theme-btn="lavender">Lavender</button>
+        <button type="button" data-theme-btn="playful">Playful</button>
+        <button type="button" data-theme-btn="saas-blue">SaaS Blue</button>
+      </div>
+      <div class="site-mode" role="group" aria-label="切换明暗模式">
+        <button type="button" data-mode-btn="light">亮</button>
+        <button type="button" data-mode-btn="dark">暗</button>
+        <button type="button" data-mode-btn="auto">跟随系统</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>UI KIT · v1.0.0 · 学习与项目管理</p>
+          <h1 class="hero-title">把今天的一小步，<br />连成你的<span class="grad-text">学习节奏</span>。</h1>
+          <p class="hero-desc">Lilac UI Kit 提供三主题 × 明暗 6 套语义 Token、40 个原生 Web Components、动效规范，以及四个可运行、可切换状态与主题的页面示例。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pages">浏览四个页面示例 <span data-site-icon="arrow-right" data-size="16"></span></a>
+            <a class="btn btn-secondary" href="#components">查看组件库</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>40</dt><dd>Web Components<br /><span>22 基础 + 18 复合</span></dd></div>
+            <div><dt>3</dt><dd>语义主题<br /><span>Lavender / Playful / SaaS Blue</span></dd></div>
+            <div><dt>4</dt><dd>页面模板<br /><span>看板 / 课程 / 计划 / 活动</span></dd></div>
+            <div><dt>0</dt><dd>强制运行时依赖<br /><span>Shadow DOM + CSS 变量</span></dd></div>
+          </dl>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="stage-card stage-a">
+            <span class="sc-ico">72%</span>
+            <div class="sc-lines"><i class="w70"></i><i class="w45"></i></div>
+            <div class="sc-ring"></div>
+          </div>
+          <div class="stage-card stage-b">
+            <div class="sc-row"><span class="sc-dot green"></span><span class="sc-line"></span></div>
+            <div class="sc-row"><span class="sc-dot"></span><span class="sc-line short"></span></div>
+            <div class="sc-row"><span class="sc-dot"></span><span class="sc-line"></span></div>
+            <div class="sc-chips"><i></i><i></i><i></i></div>
+          </div>
+          <div class="stage-card stage-c">
+            <span class="sc-pill">今天 14:00</span>
+            <strong>信息架构评审</strong>
+            <span class="sc-avatars"><i></i><i></i><i></i><i>+2</i></span>
+          </div>
+          <div class="stage-sticker">+20 XP</div>
+          <div class="stage-badge"><span data-site-icon="check-circle" data-size="14"></span> 可访问性 AA</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pages">
+      <div class="section-head">
+        <div><p class="eyebrow">PAGE TEMPLATES</p><h2 class="section-title">四个可运行的页面模板</h2></div>
+        <p class="section-lead">每个示例都内置预览面板：可切换主题、7 种页面状态与“减少动态效果”，并可跳转到其他页面。</p>
+      </div>
+      <div class="page-grid">
+        <a class="page-card" href="./examples/project-dashboard/index.html">
+          <div class="page-thumb thumb-dashboard" aria-hidden="true">
+            <div class="pt-side"><i></i><i></i><i></i><i></i></div>
+            <div class="pt-main">
+              <div class="pt-bar wide"></div>
+              <div class="pt-row"><div class="pt-block big"></div><div class="pt-block ring"></div></div>
+              <div class="pt-row three"><div class="pt-block"></div><div class="pt-block"></div><div class="pt-block"></div></div>
+            </div>
+            <span class="pt-tag">看板</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">默认 Lavender</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>项目看板</h3>
+            <p>Bento 卡片组合、今日任务勾选、学习进度环、周日期条、会议与作业浮卡通知。</p>
+            <div class="tag-row"><span>Bento</span><span>进度环</span><span>周节奏</span><span>任务勾选</span></div>
+          </div>
+        </a>
+        <a class="page-card" href="./examples/learning-home/index.html">
+          <div class="page-thumb thumb-home" aria-hidden="true">
+            <div class="pt-rail"><i></i><i></i><i></i><i></i></div>
+            <div class="pt-main">
+              <div class="pt-bar"></div>
+              <div class="pt-banner"><i></i><i></i><b></b></div>
+              <div class="pt-row three"><div class="pt-block"></div><div class="pt-block"></div><div class="pt-block"></div></div>
+            </div>
+            <div class="pt-aside"><i></i><i></i><i></i><i></i></div>
+            <span class="pt-tag">课程</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">默认 Lavender</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>课程学习首页</h3>
+            <p>图标侧栏、搜索、渐变学习横幅、本周进度、文章与推荐课程、右侧课程列表与周日期条。</p>
+            <div class="tag-row"><span>课程横幅</span><span>继续学习</span><span>课程列表</span><span>周条</span></div>
+          </div>
+        </a>
+        <a class="page-card" href="./examples/learning-plan/index.html">
+          <div class="page-thumb thumb-plan" aria-hidden="true">
+            <div class="pt-dark"></div>
+            <div class="pt-frame">
+              <div class="pt-side"><i></i><i></i><i></i></div>
+              <div class="pt-timeline"><span class="tl-dot done"></span><div class="pt-block"></div><span class="tl-dot now"></span><div class="pt-block highlight"></div><span class="tl-dot"></span><div class="pt-block"></div></div>
+              <div class="pt-aside-col"><i></i><i></i><i></i></div>
+            </div>
+            <div class="pt-toolbar"><i></i><i></i><i></i></div>
+            <span class="pt-tag">计划</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">默认 Playful</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>学习计划时间线</h3>
+            <p>黑色顶栏、居中学习路径节点、贴纸与连接线、统计卡、右侧事件流、底部悬浮工具条与添加计划抽屉。</p>
+            <div class="tag-row"><span>时间线</span><span>贴纸</span><span>事件流</span><span>悬浮工具条</span></div>
+          </div>
+        </a>
+        <a class="page-card" href="./examples/course-activity/index.html">
+          <div class="page-thumb thumb-activity" aria-hidden="true">
+            <div class="pt-side light"><i></i><i></i><i></i><i></i></div>
+            <div class="pt-main">
+              <div class="pt-bar wide"></div>
+              <div class="pt-row"><div class="pt-block grad v"></div><div class="pt-block grad b"></div><div class="pt-block grad c"></div></div>
+              <div class="pt-row"><div class="pt-block grid"></div><div class="pt-block"></div></div>
+            </div>
+            <span class="pt-tag">活动</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">默认 SaaS Blue</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>课程活动与排期</h3>
+            <p>渐变课程卡、整体进度环、周/日排期时间网格、活动列表数据表、筛选条与右侧即将开始。</p>
+            <div class="tag-row"><span>课程卡</span><span>时间网格</span><span>数据表</span><span>筛选</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="foundations">
+      <div class="section-head">
+        <div><p class="eyebrow">FOUNDATIONS</p><h2 class="section-title">一套语义层，三套视觉气质</h2></div>
+        <p class="section-lead">切换页面主题只更新 CSS Custom Properties，不重建组件、不丢失焦点与表单状态。</p>
+      </div>
+      <div class="foundation-grid">
+        <article class="theme-card" data-theme-card="lavender">
+          <div class="tc-head"><span class="tc-dot"></span><div><h3>Lavender</h3><p>默认主题</p></div><span class="tc-badge">默认</span></div>
+          <div class="swatches"><span style="background: var(--lilac-color-background)"></span><span style="background: var(--lilac-color-primary)"></span><span style="background: var(--lilac-accent-pink)"></span><span style="background: var(--lilac-accent-mint)"></span><span style="background: var(--lilac-accent-yellow)"></span></div>
+          <p class="tc-desc">浅紫画布、白色 26px 大圆角卡片、柔和冷紫阴影；紫色主操作，粉/薄荷/黄只做点缀。</p>
+          <ul><li>画布 <code>#EEEAFB</code></li><li>主色 <code>#5B4AD6</code></li><li>卡片圆角 26px</li></ul>
+        </article>
+        <article class="theme-card" data-theme-card="playful">
+          <div class="tc-head"><span class="tc-dot"></span><div><h3>Playful</h3><p>学习计划与激励</p></div></div>
+          <div class="swatches"><span style="background: var(--lilac-color-background)"></span><span style="background: var(--lilac-header-dark-bg)"></span><span style="background: var(--lilac-accent-pink)"></span><span style="background: var(--lilac-accent-yellow)"></span><span style="background: var(--lilac-accent-cyan)"></span></div>
+          <p class="tc-desc">明亮浅紫、黑色顶栏、30px 圆角、贴纸与连接线；动效允许轻量 spring 与 60ms stagger。</p>
+          <ul><li>画布 <code>#F6F1FF</code></li><li>主色 <code>#5546E0</code></li><li>卡片圆角 30px</li></ul>
+        </article>
+        <article class="theme-card" data-theme-card="saas-blue">
+          <div class="tc-head"><span class="tc-dot"></span><div><h3>SaaS Blue</h3><p>课程运营与排期</p></div></div>
+          <div class="swatches"><span style="background: var(--lilac-color-background)"></span><span style="background: var(--lilac-color-primary)"></span><span style="background: var(--lilac-accent-violet)"></span><span style="background: var(--lilac-accent-coral)"></span><span style="background: var(--lilac-accent-yellow)"></span></div>
+          <p class="tc-desc">蓝白为主、20px 圆角、极轻阴影、更高信息密度；渐变只用于课程封面与强调卡。</p>
+          <ul><li>画布 <code>#F4F7FC</code></li><li>主色 <code>#1A5FE0</code></li><li>卡片圆角 20px</li></ul>
+        </article>
+      </div>
+      <div class="token-strip">
+        <div><span class="ts-sample ts-type">Aa</span><div><strong>字体</strong><p>系统无衬线优先，标题 700，正文 14–16px，行高 1.5–1.65，数字等宽。</p></div></div>
+        <div><span class="ts-sample ts-space"></span><div><strong>间距与圆角</strong><p>4px 基准阶梯，20px 卡片间距；控件 12–16px、卡片 20/26/30px、胶囊全圆角。</p></div></div>
+        <div><span class="ts-sample ts-shadow"></span><div><strong>阴影与层级</strong><p>冷色大扩散轻阴影；浮层用 <code>--lilac-shadow-overlay</code>，层级 z-index 20/40/60/70/80/90。</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="section-head">
+        <div><p class="eyebrow">WEB COMPONENTS</p><h2 class="section-title">40 个框架无关组件，真实的交互状态</h2></div>
+        <p class="section-lead">原生 Custom Elements + TypeScript + Shadow DOM。下面是可以直接操作的实时组件。</p>
+      </div>
+
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="demo-head"><span>按钮与反馈</span><code>&lt;lilac-button&gt;</code></div>
+          <div class="demo-row">
+            <lilac-button variant="primary">继续学习 <span slot="end" data-site-icon="arrow-right" data-size="16"></span></lilac-button>
+            <lilac-button variant="secondary">查看计划</lilac-button>
+            <lilac-button variant="soft">加入学习</lilac-button>
+          </div>
+          <div class="demo-row">
+            <lilac-button id="demoLoadingBtn" variant="primary" loading>保存中…</lilac-button>
+            <lilac-button variant="ghost">稍后再说</lilac-button>
+            <lilac-button variant="danger" size="sm">删除任务</lilac-button>
+            <lilac-icon-button label="收藏" variant="soft"><span data-site-icon="star" data-size="18"></span></lilac-icon-button>
+          </div>
+          <p class="demo-note" id="demoStatus" role="status">按钮点击会在这里给出反馈；loading 状态会阻止重复点击。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>表单与选择</span><code>&lt;lilac-input&gt; &lt;lilac-switch&gt;</code></div>
+          <lilac-input id="demoInput" label="任务标题" placeholder="例如：整理用户访谈要点" helper="最多 60 个字，带清除按钮" clearable maxlength="60"></lilac-input>
+          <div class="demo-row demo-gap">
+            <lilac-checkbox label="今天完成" checked></lilac-checkbox>
+            <lilac-switch id="demoSwitch" label="减少动态效果" checked></lilac-switch>
+          </div>
+          <div class="demo-row">
+            <lilac-radio name="demo-plan" value="week" label="本周" checked></lilac-radio>
+            <lilac-radio name="demo-plan" value="month" label="本月"></lilac-radio>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>进度与头像</span><code>&lt;lilac-progress-ring&gt;</code></div>
+          <div class="demo-row demo-progress-row">
+            <lilac-progress-ring id="demoRing" value="72" max="100" size="lg" tone="accent" sub="本周 6/8 项" label="示例进度"></lilac-progress-ring>
+            <div class="demo-stack">
+              <lilac-progress value="72" max="100" label="产品设计冲刺" size="md"></lilac-progress>
+              <lilac-progress value="45" max="100" tone="success" label="数据故事" size="md"></lilac-progress>
+              <div class="demo-row">
+                <lilac-badge tone="violet">进行中</lilac-badge><lilac-badge tone="success" dot>已完成</lilac-badge><lilac-badge tone="yellow">待复习</lilac-badge>
+              </div>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="avatar-stack"><lilac-avatar name="林夏" size="sm"></lilac-avatar><lilac-avatar name="周屿" size="sm" tone="1"></lilac-avatar><lilac-avatar name="陈默" size="sm" tone="2"></lilac-avatar><lilac-avatar name="苏禾" size="sm" tone="3"></lilac-avatar><lilac-avatar name="顾言" size="sm" count="2" tone="4"></lilac-avatar></div>
+            <span class="demo-muted">点击下方按钮推进示例进度</span>
+            <lilac-button id="demoAdvance" size="sm" variant="soft">+12%</lilac-button>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>标签页与菜单</span><code>&lt;lilac-tabs&gt; &lt;lilac-dropdown&gt;</code></div>
+          <lilac-tabs id="demoTabs" selected="0" label="学习概览">
+            <div data-tab-label="概览"><p class="demo-p">今天完成了 2 项任务，再完成 1 项就能达成本周目标。</p></div>
+            <div data-tab-label="任务"><p class="demo-p">今日任务：信息架构草图、可用性测试脚本、周复盘。</p></div>
+            <div data-tab-label="笔记"><p class="demo-p">用“观察—解释—机会”整理访谈记录，洞察会更容易验证。</p></div>
+          </lilac-tabs>
+          <div class="demo-row">
+            <lilac-dropdown id="demoDropdown" label="更多操作">
+              <lilac-button slot="trigger" variant="secondary" size="sm">更多操作 <span slot="end" data-site-icon="chevron-down" data-size="15"></span></lilac-button>
+              <button type="button" role="menuitem" data-value="edit"><span data-site-icon="edit" data-size="16"></span>重命名项目</button>
+              <button type="button" role="menuitem" data-value="export"><span data-site-icon="download" data-size="16"></span>导出进度</button>
+              <span role="separator"></span>
+              <button type="button" role="menuitem" data-value="archive"><span data-site-icon="folder" data-size="16"></span>归档项目</button>
+            </lilac-dropdown>
+            <lilac-tooltip content="提示：也可以用键盘方向键操作菜单"><lilac-button variant="ghost" size="sm">键盘也可用</lilac-button></lilac-tooltip>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>任务与通知</span><code>&lt;lilac-task-item&gt;</code></div>
+          <div class="demo-tasks">
+            <lilac-task-item title="完成信息架构草图" meta="45 分钟 · 结构设计" due="今天" status="in-progress" priority="high" tag="项目"></lilac-task-item>
+            <lilac-task-item title="整理竞品访谈要点" meta="25 分钟 · 用户洞察" due="今天" status="done" checked tag="学习"></lilac-task-item>
+            <lilac-task-item title="提交第 2 周复盘" meta="10 分钟" due="昨天" status="overdue" priority="high" tag="复盘"></lilac-task-item>
+          </div>
+          <p class="demo-note">勾选任务会触发可取消的 <code>lilac-task-toggle</code> 事件，并更新状态文本。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>空状态与骨架</span><code>&lt;lilac-empty-state&gt;</code></div>
+          <lilac-empty-state id="demoEmpty" compact variant="no-results" title="没有找到匹配内容" description="换一个关键词，或清除筛选后再试。" primary-label="清除筛选" secondary-label="返回全部"></lilac-empty-state>
+          <lilac-skeleton variant="row" label="加载中的列表项"></lilac-skeleton>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>路径与活动</span><code>&lt;lilac-breadcrumb&gt; &lt;lilac-event-card&gt;</code></div>
+          <lilac-breadcrumb id="demoCrumb" label="示例路径"></lilac-breadcrumb>
+          <lilac-event-card title="信息架构工作坊" time="今天 19:00–20:30" location="线上 · 会议室 A" type="live" status="live" tone="coral">带上卡片分类草稿，一起复盘信息架构。</lilac-event-card>
+          <lilac-event-card title="第 3 章测验：信息架构" time="12月25日 23:59 截止" location="在线" type="task" status="default" tone="yellow"></lilac-event-card>
+          <p class="demo-note">面包屑通过 <code>items</code> 属性传入路径，点击非当前项会派发可取消的 <code>lilac-navigate</code> 事件。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>分页与翻页</span><code>&lt;lilac-pagination&gt;</code></div>
+          <lilac-pagination id="demoPager" page="2" total-pages="6" label="示例分页"></lilac-pagination>
+          <lilac-pagination compact page="1" total-pages="12" label="紧凑分页"></lilac-pagination>
+          <p class="demo-note">当前页为 <code>aria-current="page"</code>；翻页事件 <code>lilac-page-change</code> 可取消，取消后页码保持不变。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>统计卡与课程卡</span><code>&lt;lilac-stat-card&gt; &lt;lilac-course-card&gt;</code></div>
+          <lilac-stat-card label="连续学习" value="12" suffix="天" delta="+3 天" trend="up" tone="warning" icon="flame" hint="本周保持 5 天"></lilac-stat-card>
+          <lilac-course-card title="产品设计冲刺" category="进行中" duration="24 节 · 8 周" tone="violet" status="enrolled" progress="72" meta="已学 17 / 24 节 · 下周直播" aria-label="产品设计冲刺"></lilac-course-card>
+        </article>
+      </div>
+
+      <div class="component-index">
+        <div class="ci-col">
+          <h3><span>22</span> 基础组件 Primitives</h3>
+          <div class="ci-tags">
+            <code>lilac-button</code><code>lilac-icon-button</code><code>lilac-input</code><code>lilac-textarea</code><code>lilac-select</code><code>lilac-checkbox</code><code>lilac-radio</code><code>lilac-switch</code><code>lilac-badge</code><code>lilac-avatar</code><code>lilac-progress</code><code>lilac-progress-ring</code><code>lilac-tooltip</code><code>lilac-dropdown</code><code>lilac-tabs</code><code>lilac-segmented-control</code><code>lilac-breadcrumb</code><code>lilac-pagination</code><code>lilac-skeleton</code><code>lilac-toast</code><code>lilac-modal</code><code>lilac-drawer</code>
+          </div>
+        </div>
+        <div class="ci-col">
+          <h3><span>18</span> 复合组件 Composites</h3>
+          <div class="ci-tags">
+            <code>lilac-app-shell</code><code>lilac-sidebar</code><code>lilac-topbar</code><code>lilac-card</code><code>lilac-stat-card</code><code>lilac-progress-card</code><code>lilac-course-card</code><code>lilac-task-item</code><code>lilac-notification-item</code><code>lilac-week-strip</code><code>lilac-schedule-timeline</code><code>lilac-event-card</code><code>lilac-assignment-card</code><code>lilac-meeting-card</code><code>lilac-upgrade-card</code><code>lilac-data-table</code><code>lilac-filter-bar</code><code>lilac-empty-state</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quality">
+      <div class="section-head">
+        <div><p class="eyebrow">DESIGN SYSTEM &amp; DEVELOPMENT</p><h2 class="section-title">从 Token 到页面，一套可复用的系统</h2></div>
+        <p class="section-lead">组件只消费语义 Token，主题与明暗通过变量切换；源码、规格与示例在同一仓库内，便于阅读、修改和二次开发。</p>
+      </div>
+      <div class="quality-grid">
+        <article class="quality-card"><span class="q-num">01</span><h3>主题与设计 Token</h3><p>13 个语义色键、三套主题 × 明暗共 6 套配色，以及字体、间距、圆角、阴影与动效 Token。</p><code>tokens/ · docs/design-system/</code></article>
+        <article class="quality-card"><span class="q-num">02</span><h3>40 个原生组件</h3><p>22 个基础组件与 18 个复合组件，基于 Custom Elements 与 Shadow DOM，不依赖 UI 框架。</p><code>src/components/ · docs/components/</code></article>
+        <article class="quality-card"><span class="q-num">03</span><h3>动效与无障碍</h3><p>统一的时长、缓动与编排规范，支持 reduced-motion；组件遵循键盘操作与 ARIA 约定。</p><code>src/motion/ · docs/motion/</code></article>
+        <article class="quality-card quality-cta">
+          <span class="q-num">START HERE</span>
+          <h3>阅读文档，开始二次开发</h3>
+          <p>从 README 了解安装、构建与部署；从架构文档了解目录结构与扩展方式。</p>
+          <div class="qc-actions"><a class="btn btn-primary btn-sm" href="https://github.com/cloudy-wong/lilac-ui-kit#readme">阅读 README</a><a class="btn btn-secondary btn-sm" href="https://github.com/cloudy-wong/lilac-ui-kit/blob/main/docs/architecture.md">查看架构文档</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="brand"><span class="brand-mark"><span data-site-icon="sparkles" data-size="19"></span></span><span>Lilac UI Kit</span></div>
+      <p>MIT License · 原创图标与插画，无外部素材 · 零强制运行时依赖。版本 v1.0.0。</p>
+      <div class="footer-links"><a href="https://github.com/cloudy-wong/lilac-ui-kit">GitHub</a><a href="https://github.com/cloudy-wong/lilac-ui-kit/blob/main/CHANGELOG.md">变更记录</a><a href="https://github.com/cloudy-wong/lilac-ui-kit/blob/main/LICENSE">许可证</a></div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="siteToast" aria-live="polite"></div>
+  <script type="module" src="./site/main.ts"></script>
+</body>
+</html>

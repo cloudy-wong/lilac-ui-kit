@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "lavender",
+  "name": "Lavender",
+  "default": true,
+  "intent": "浅紫画布、白色大圆角卡片、深墨文字与紫色主色，安静友好，用于项目看板与课程首页。",
+  "color": {
+    "semantic": {
+      "background": "#EEEAFB",
+      "surface": "#FFFFFF",
+      "surface-alt": "#F7F5FE",
+      "text": "#17152B",
+      "text-muted": "#5F5B78",
+      "primary": "#5B4AD6",
+      "on-primary": "#FFFFFF",
+      "border": "#E1DBF5",
+      "border-strong": "#776F96",
+      "success": "#157A52",
+      "warning": "#8A5100",
+      "danger": "#B9382B",
+      "info": "#2F5FD0",
+      "on-danger": "#FFFFFF",
+      "on-success": "#FFFFFF",
+      "on-warning": "#FFFFFF",
+      "on-info": "#FFFFFF"
+    }
+  },
+  "accents": {
+    "pink": "#FF8FD8",
+    "mint": "#9EE7C3",
+    "peach": "#FFB27A",
+    "yellow": "#FFD166",
+    "blue": "#8AB8FF",
+    "violet": "#8C7BFF",
+    "coral": "#FF8A7A",
+    "cyan": "#6FD6E8"
+  },
+  "shape": {
+    "card_radius": 26,
+    "control_radius": 14
+  },
+  "density": "comfortable",
+  "motion_tone": "gentle",
+  "modes": {
+    "dark": {
+      "semantic": {
+        "background": "#12101F",
+        "surface": "#1C1832",
+        "surface-alt": "#262146",
+        "text": "#F4F1FF",
+        "text-muted": "#C3BCE0",
+        "primary": "#A99BFF",
+        "on-primary": "#17112E",
+        "border": "#3A3459",
+        "border-strong": "#8F87B8",
+        "success": "#6FD8A8",
+        "warning": "#F5BE6A",
+        "danger": "#FF938B",
+        "info": "#9CB9FF",
+        "on-danger": "#17112E",
+        "on-success": "#17112E",
+        "on-warning": "#17112E",
+        "on-info": "#17112E"
+      }
+    }
+  }
+}
