@@ -17,7 +17,7 @@
 
 [设计规范](DESIGN.md) · [令牌手册](TOKENS.md) · [组件手册](COMPONENTS.md) · [更新日志](CHANGELOG.md)
 
-<img src="docs/screenshots/preview-overview.png" alt="Lilac UI Kit 预览站总览" width="100%">
+<img src="docs/screenshots/preview-overview.jpg" alt="Lilac UI Kit 预览站总览" width="100%">
 
 </div>
 
@@ -95,9 +95,20 @@
 - **脚本切换**：`UIK.setTheme("azure")`、`UIK.setMode("dark")`、`UIK.toggleMode()`，偏好自动存入 `localStorage`（`uik:theme`、`uik:mode`），并派发 `uik:themechange`。
 - **组件无感**：组件只消费语义令牌，换主题不改任何一行组件代码；深色模式不是简单反色，而是单独校准过的深底与提亮主色。
 
-| Lilac · Dark | Azure · Dark | Cream · Light |
-|:---:|:---:|:---:|
-| ![Lilac 深色](docs/screenshots/theme-lilac-dark.png) | ![Azure 深色](docs/screenshots/theme-azure-dark.png) | ![Cream 浅色](docs/screenshots/theme-cream.png) |
+<p align="center">
+  <img src="docs/screenshots/theme-lilac-dark.jpg" alt="Lilac 深色主题界面" width="100%" loading="lazy">
+</p>
+<p align="center"><strong>Lilac · Dark</strong> — 柔和薰衣草紫 × 深色画布，主色提亮为 #9C90FF</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-azure-dark.jpg" alt="Azure 深色主题界面" width="100%" loading="lazy">
+</p>
+<p align="center"><strong>Azure · Dark</strong> — 清爽电光蓝 × 深海蓝底，适合课程活动与数据工作台</p>
+
+<p align="center">
+  <img src="docs/screenshots/theme-cream.jpg" alt="Cream 浅色主题界面" width="100%" loading="lazy">
+</p>
+<p align="center"><strong>Cream · Light</strong> — 黑框米白画布 × 高饱和糖果色，适合学习计划与内容型应用</p>
 
 ## 🧩 组件一览
 
@@ -116,15 +127,29 @@
 
 ## 🖼️ 页面模板
 
-| 项目仪表盘 · 参考图 1 | 学习平台首页 · 参考图 2 |
-|:---:|:---:|
-| [![项目仪表盘](docs/screenshots/template-project-dashboard.png)](templates/project-dashboard.html) | [![学习平台首页](docs/screenshots/template-learning-home.png)](templates/learning-home.html) |
-| 紫调多栏看板：通知、任务分配、周日历、待办进度、进度环、升级卡、会议卡；阶段按钮真实切换 6 个面板 | 图标侧轨 + 搜索顶栏：Banner、三色进度卡、文章卡、选课日历、课程购买卡 |
-| **学习计划 · 参考图 3** | **课程活动 · 参考图 4** |
-| [![学习计划](docs/screenshots/template-learning-plan.png)](templates/learning-plan.html) | [![课程活动](docs/screenshots/template-course-activity.png)](templates/course-activity.html) |
-| 黑框米白画布：统计胶囊、虚线连接时间线、糖果色 My Events、底部 Palette 工具条 | 三段式蓝色工作台：渐变课程卡、环形进度列表、Planning 周时间块（4 个周面板） |
+点击任意截图可打开对应模板源码。
 
-另附 [starter.html](templates/starter.html)：标准 AppShell + 指标卡 + 表格 + 活动流，复制后替换内容即可开始新页面（预览见 `docs/screenshots/template-starter.png`）。
+<p align="center">
+  <a href="templates/project-dashboard.html"><img src="docs/screenshots/template-project-dashboard.jpg" alt="项目仪表盘模板" width="100%" loading="lazy"></a>
+</p>
+<p align="center"><strong>项目仪表盘</strong> · 参考图 1<br>紫调多栏看板：通知、任务分配、周日历、待办进度、进度环、升级卡、会议卡；阶段按钮真实切换 6 个面板</p>
+
+<p align="center">
+  <a href="templates/learning-home.html"><img src="docs/screenshots/template-learning-home.jpg" alt="学习平台首页模板" width="100%" loading="lazy"></a>
+</p>
+<p align="center"><strong>学习平台首页</strong> · 参考图 2<br>图标侧轨 + 搜索顶栏：Banner、三色进度卡、文章卡、选课日历、课程购买卡</p>
+
+<p align="center">
+  <a href="templates/learning-plan.html"><img src="docs/screenshots/template-learning-plan.jpg" alt="学习计划模板" width="100%" loading="lazy"></a>
+</p>
+<p align="center"><strong>学习计划</strong> · 参考图 3<br>黑框米白画布：统计胶囊、虚线连接时间线、糖果色 My Events、底部 Palette 工具条</p>
+
+<p align="center">
+  <a href="templates/course-activity.html"><img src="docs/screenshots/template-course-activity.jpg" alt="课程活动工作台模板" width="100%" loading="lazy"></a>
+</p>
+<p align="center"><strong>课程活动</strong> · 参考图 4<br>三段式蓝色工作台：渐变课程卡、环形进度列表、Planning 周时间块（4 个周面板）</p>
+
+另附 [starter.html](templates/starter.html)：标准 AppShell + 指标卡 + 表格 + 活动流，复制后替换内容即可开始新页面（预览见 `docs/screenshots/template-starter.jpg`）。
 
 ## 🎛️ 预览站与设计工具
 
@@ -137,9 +162,15 @@
 | [`preview/components.html`](preview/components.html) | 组件图鉴：全部基础与复合组件示例，可直接点击、切换、弹窗、Toast |
 | [`preview/theme-lab.html`](preview/theme-lab.html) | **主题工作台**：实时覆盖主色 / 画布 / 卡片 / 文字 / 圆角 → 预览区即时生效 → 复制 CSS 覆盖片段；内置 WCAG 2.1 对比度检查器（AA / AAA） |
 
-| 组件图鉴 | 主题工作台 |
-|:---:|:---:|
-| ![组件图鉴](docs/screenshots/preview-components.png) | ![主题工作台](docs/screenshots/preview-theme-lab.png) |
+<p align="center">
+  <img src="docs/screenshots/preview-components.jpg" alt="组件图鉴页面" width="100%" loading="lazy">
+</p>
+<p align="center"><strong>组件图鉴</strong> — 全部基础与复合组件的可交互示例</p>
+
+<p align="center">
+  <img src="docs/screenshots/preview-theme-lab.jpg" alt="主题工作台页面" width="100%" loading="lazy">
+</p>
+<p align="center"><strong>主题工作台</strong> — 实时调色、导出 CSS 覆盖片段与 WCAG 对比度检查</p>
 
 ## 🔧 设计令牌与定制
 
