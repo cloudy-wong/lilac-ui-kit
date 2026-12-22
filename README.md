@@ -15,7 +15,7 @@
 [![WCAG](https://img.shields.io/badge/WCAG-2.1%20AA-12A67A?style=flat-square)](#-质量与可访问性)
 [![Runtime](https://img.shields.io/badge/core%20runtime-97.7%20KB-155CCB?style=flat-square)](#-质量与可访问性)
 
-[设计规范](DESIGN.md) · [令牌手册](TOKENS.md) · [组件手册](COMPONENTS.md) · [更新日志](CHANGELOG.md)
+[🌐 在线预览](https://cloudy-wong.github.io/lilac-ui-kit/preview/) · [设计规范](DESIGN.md) · [令牌手册](TOKENS.md) · [组件手册](COMPONENTS.md) · [更新日志](CHANGELOG.md)
 
 <img src="docs/screenshots/preview-overview.jpg" alt="Lilac UI Kit 预览站总览" width="100%">
 
@@ -46,7 +46,7 @@
 
 ## 🚀 5 分钟上手
 
-**1）先逛预览站**：双击 `preview/index.html`（无需服务器、无需安装）。右上角 Theme Dock 可随时切换主题与深浅模式；主题工作台可实时调色并复制 CSS 覆盖片段。
+**1）先逛预览站**：直接打开[在线预览](https://cloudy-wong.github.io/lilac-ui-kit/preview/)，或双击本地 `preview/index.html`（无需服务器、无需安装）。右上角 Theme Dock 可随时切换主题与深浅模式；主题工作台可实时调色并复制 CSS 覆盖片段。
 
 **2）复制到你的项目**：把 `tokens/`、`css/`、`js/` 复制进工程，按固定顺序引入：
 
