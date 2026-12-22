@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 设计规范：色彩、字体、间距、圆角、阴影、动效、图标与使用原则">
+  <title>设计规范 · Lilac UI Kit</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <link rel="stylesheet" href="preview.css">
+  <style>
+    .pv-palette { display: grid; gap: 16px; }
+    .pv-family__title { margin-bottom: 6px; font-size: var(--uik-text-xs); font-weight: var(--uik-weight-extrabold); letter-spacing: 0.05em; text-transform: uppercase; color: var(--uik-text-muted); }
+    .pv-pal__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+    .pv-swatch { display: grid; gap: 4px; font-size: 10.5px; color: var(--uik-text-muted); }
+    .pv-swatch__chip { height: 42px; border: 1px solid var(--uik-border-subtle); border-radius: 12px; }
+    .pv-swatch b { font-size: var(--uik-text-2xs); font-weight: var(--uik-weight-bold); color: var(--uik-text); }
+    .pv-swatch span { font-family: var(--uik-font-mono); font-size: 10px; color: var(--uik-text-subtle); }
+    .pv-semantic { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+    .pv-token { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--uik-border-subtle); border-radius: 12px; background: var(--uik-surface-2); font-size: 11px; }
+    .pv-token i { width: 22px; height: 22px; border: 1px solid var(--uik-border-subtle); border-radius: 7px; flex: none; }
+    .pv-token code { background: transparent; padding: 0; font-size: 11px; }
+    .pv-token span { margin-left: auto; font-family: var(--uik-font-mono); font-size: 10px; color: var(--uik-text-subtle); }
+    .pv-space-row { display: flex; align-items: center; gap: 12px; font-family: var(--uik-font-mono); font-size: 10.5px; color: var(--uik-text-muted); }
+    .pv-space-row > span:first-child { width: 74px; flex: none; }
+    .pv-space-bar { height: 10px; border-radius: 999px; background: var(--uik-primary); }
+    .pv-radius-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+    .pv-radius-box { display: grid; place-items: end center; height: 72px; padding-bottom: 8px; border: 1px solid var(--uik-border-subtle); background: var(--uik-primary-soft); font-size: 10.5px; color: var(--uik-text-muted); }
+    .pv-shadow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .pv-shadow-box { display: grid; place-items: center; height: 84px; border-radius: 16px; background: var(--uik-surface); font-family: var(--uik-font-mono); font-size: var(--uik-text-2xs); color: var(--uik-text-muted); }
+    .pv-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+    .pv-icon-cell { display: grid; justify-items: center; gap: 6px; padding: 12px 6px; border: 1px solid var(--uik-border-subtle); border-radius: 12px; background: var(--uik-surface-2); font-size: 10px; color: var(--uik-text-muted); text-align: center; }
+    .pv-icon-cell .uik-icon { width: 22px; height: 22px; color: var(--uik-text); }
+    .pv-list { display: grid; gap: 8px; font-size: var(--uik-text-xs); line-height: var(--uik-leading-relaxed); color: var(--uik-text-muted); }
+    .pv-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .pv-list .uik-icon { margin-top: 2px; flex: none; }
+    .pv-type-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--uik-border); flex-wrap: wrap; }
+    .pv-type-row:last-child { border-bottom: 0; }
+    .pv-type-row span { font-family: var(--uik-font-mono); font-size: 10.5px; color: var(--uik-text-subtle); white-space: nowrap; }
+    @media (max-width: 720px) { .pv-shadow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body class="pv">
+  <header class="pv-header">
+    <div class="pv-header__inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand__mark" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        Lilac UI Kit
+      </a>
+      <nav class="pv-nav" aria-label="文档导航">
+        <a href="index.html">总览</a>
+        <a class="is-active" href="foundations.html" aria-current="page">设计规范</a>
+        <a href="components.html">组件</a>
+        <a href="theme-lab.html">主题工作台</a>
+      </nav>
+      <div class="uik-dock pv-dock" role="group" aria-label="主题与显示模式切换">
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+        <span class="uik-dock__sep" aria-hidden="true"></span>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pv-main">
+    <section class="pv-hero pv-hero--compact" aria-labelledby="fd-title">
+      <span class="pv-hero__eyebrow">Foundations</span>
+      <h1 class="pv-hero__title" id="fd-title" style="font-size: clamp(var(--uik-text-3xl), 4vw, var(--uik-text-4xl));">设计规范</h1>
+      <p class="pv-hero__text">所有视觉决策都收敛到 <code>tokens/tokens.json</code>，再生成 <code>tokens.css</code>。切换右上角主题与深浅模式，本页色板、语义令牌与组件会自动联动。</p>
+    </section>
+
+    <section class="pv-section" id="colors" aria-labelledby="fd-colors-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-colors-title">色彩</h2>
+          <p class="pv-section__sub">原始色板负责"有哪些颜色"，语义令牌负责"用在哪里"；组件只允许引用语义令牌（或明确需要固定糖果色的场景引用原始色）。语义令牌已按 WCAG AA 校准：正文与状态文字在其底色上对比度 ≥ 4.5:1，控件边框在卡片底上 ≥ 3:1。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-label">Semantic tokens · 当前主题实时取值</div>
+        <div class="pv-semantic" id="pv-semantic"></div>
+      </div>
+      <div class="pv-demo pv-demo--tint">
+        <div class="pv-label">Primitives · 原始色板</div>
+        <div class="pv-palette" id="pv-palette"></div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="typography" aria-labelledby="fd-type-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-type-title">字体与层级</h2>
+          <p class="pv-section__sub">无外部字体依赖：系统字体栈优先 Geometric / 无衬线，中文回退 PingFang SC / Microsoft YaHei。标题粗黑紧字距，说明文字小号灰字。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-type-row"><span class="uik-display">Display · 3.5rem</span><span>--uik-text-6xl / 800 / -0.02em</span></div>
+        <div class="pv-type-row"><span class="uik-title-xl">Title XL · 2.25rem</span><span>--uik-text-4xl / 800</span></div>
+        <div class="pv-type-row"><span class="uik-title-lg">Title LG · 1.875rem</span><span>--uik-text-3xl / 800</span></div>
+        <div class="pv-type-row"><span class="uik-title">Title · 1.5rem</span><span>--uik-text-2xl / 700</span></div>
+        <div class="pv-type-row"><span class="uik-subtitle">Subtitle · 1.0625rem</span><span>--uik-text-lg / 600</span></div>
+        <div class="pv-type-row"><span>Body · 0.9375rem — 正文使用 --uik-text-base，搭配 --uik-leading-normal</span><span>--uik-text-base / 400</span></div>
+        <div class="pv-type-row"><span class="uik-small uik-muted">Small · 0.8125rem — 卡片说明与次要信息</span><span>--uik-text-sm</span></div>
+        <div class="pv-type-row"><span class="uik-caption">Caption · 0.75rem — 时间、元信息</span><span>--uik-text-xs</span></div>
+        <div class="pv-type-row"><span class="uik-eyebrow">Eyebrow · uppercase label</span><span>--uik-text-xs / 700 / 0.06em</span></div>
+        <div class="pv-type-row"><span><code>--uik-font-mono</code> · 代码与 token 名</span><span>monospace</span></div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="layout-tokens" aria-labelledby="fd-layout-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-layout-title">间距 / 圆角 / 阴影</h2>
+          <p class="pv-section__sub">4px 基准间距；圆角从 8px 到 36px 与全圆角，卡片默认 24px（<code>--uik-radius-xl</code>）。</p>
+        </div>
+      </div>
+      <div class="pv-grid-2">
+        <div class="pv-demo">
+          <div class="pv-label">Spacing</div>
+          <div class="pv-col" style="gap: 8px;">
+            <div class="pv-space-row"><span>space-1 · 4</span><span class="pv-space-bar" style="width: var(--uik-space-1);"></span></div>
+            <div class="pv-space-row"><span>space-2 · 8</span><span class="pv-space-bar" style="width: var(--uik-space-2);"></span></div>
+            <div class="pv-space-row"><span>space-3 · 12</span><span class="pv-space-bar" style="width: var(--uik-space-3);"></span></div>
+            <div class="pv-space-row"><span>space-4 · 16</span><span class="pv-space-bar" style="width: var(--uik-space-4);"></span></div>
+            <div class="pv-space-row"><span>space-5 · 20</span><span class="pv-space-bar" style="width: var(--uik-space-5);"></span></div>
+            <div class="pv-space-row"><span>space-6 · 24</span><span class="pv-space-bar" style="width: var(--uik-space-6);"></span></div>
+            <div class="pv-space-row"><span>space-7 · 32</span><span class="pv-space-bar" style="width: var(--uik-space-7);"></span></div>
+            <div class="pv-space-row"><span>space-8 · 40</span><span class="pv-space-bar" style="width: var(--uik-space-8);"></span></div>
+            <div class="pv-space-row"><span>space-9 · 48</span><span class="pv-space-bar" style="width: var(--uik-space-9);"></span></div>
+            <div class="pv-space-row"><span>space-10 · 64</span><span class="pv-space-bar" style="width: var(--uik-space-10);"></span></div>
+          </div>
+        </div>
+        <div class="pv-col">
+          <div class="pv-demo">
+            <div class="pv-label">Radius</div>
+            <div class="pv-radius-grid">
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-xs);">xs · 8</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-sm);">sm · 12</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-md);">md · 16</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-lg);">lg · 20</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-xl);">xl · 24</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-2xl);">2xl · 28</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-3xl);">3xl · 36</div>
+              <div class="pv-radius-box" style="border-radius: var(--uik-radius-pill);">pill</div>
+            </div>
+          </div>
+          <div class="pv-demo pv-demo--tint">
+            <div class="pv-label">Shadow</div>
+            <div class="pv-shadow-grid">
+              <div class="pv-shadow-box" style="box-shadow: var(--uik-shadow-sm);">shadow-sm</div>
+              <div class="pv-shadow-box" style="box-shadow: var(--uik-shadow-md);">shadow-md</div>
+              <div class="pv-shadow-box" style="box-shadow: var(--uik-shadow-lg);">shadow-lg</div>
+              <div class="pv-shadow-box" style="box-shadow: var(--uik-shadow-card);">shadow-card</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="motion" aria-labelledby="fd-motion-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-motion-title">动效</h2>
+          <p class="pv-section__sub">只动 <code>transform</code> / <code>opacity</code> / 颜色，时长 120–320ms；所有交互都尊重 <code>prefers-reduced-motion</code>。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-row">
+          <span class="uik-chip uik-chip--primary">--uik-dur-fast · 120ms · 悬停 / 聚焦</span>
+          <span class="uik-chip uik-chip--mint">--uik-dur · 200ms · 展开 / 弹层</span>
+          <span class="uik-chip uik-chip--orange">--uik-dur-slow · 320ms · 进度 / 页面切换</span>
+          <span class="uik-chip uik-chip--pink">--uik-ease-spring · 回弹入场</span>
+        </div>
+        <p class="pv-note">示例：卡片悬停上浮 3px（<code>.uik-card--interactive</code>）、菜单 120ms 缩放淡入、Modal 200ms 回弹、进度条 320ms 宽度过渡、Toast 自动消失前淡出。</p>
+        <div class="pv-row">
+          <button type="button" class="uik-btn uik-btn--soft" data-uik-toast="这是一条自动消失的 Toast，可悬停暂停计时" data-uik-toast-tone="info" data-uik-toast-title="Motion">触发 Toast</button>
+          <button type="button" class="uik-btn uik-btn--secondary" data-uik-modal-open="#fd-demo-modal">打开 Modal</button>
+          <span class="uik-card uik-card--interactive" style="padding: 10px 16px; font-size: var(--uik-text-xs); font-weight: 600;">悬停我（card--interactive）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="icons" aria-labelledby="fd-icons-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-icons-title">图标</h2>
+          <p class="pv-section__sub">47 个原创线性 SVG 图标，统一 24×24 视窗、1.8 描边、圆角端点；颜色跟随 <code>currentColor</code>。用法：<code>&lt;svg class="uik-icon"&gt;&lt;use href="#i-home"&gt;&lt;/use&gt;&lt;/svg&gt;</code>。</p>
+        </div>
+      </div>
+      <div class="pv-demo pv-demo--tint">
+        <div class="pv-icon-grid" id="pv-icon-grid"></div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="principles" aria-labelledby="fd-principles-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-principles-title">使用原则</h2>
+          <p class="pv-section__sub">保持视觉语言统一，比多加一个颜色更重要。</p>
+        </div>
+      </div>
+      <div class="pv-grid-2">
+        <div class="pv-demo">
+          <div class="pv-label" style="color: var(--uik-mint);">Do</div>
+          <ul class="pv-list">
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-mint);" aria-hidden="true"><use href="#i-check"></use></svg><span>页面画布用 <code>--uik-bg</code>，内容承载用 <code>--uik-surface</code> 大圆角卡片 + <code>--uik-shadow-card</code>。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-mint);" aria-hidden="true"><use href="#i-check"></use></svg><span>每个页面最多一个主按钮（primary），其余用 secondary / soft / ghost 降级。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-mint);" aria-hidden="true"><use href="#i-check"></use></svg><span>糖果色只做点缀：标签、图标底、进度、活动卡，单屏不超过 3 种辅色。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-mint);" aria-hidden="true"><use href="#i-check"></use></svg><span>自定义样式只引用 <code>--uik-*</code> 变量；需要新颜色先加进 <code>tokens.json</code>。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-mint);" aria-hidden="true"><use href="#i-check"></use></svg><span>文字对比度至少 4.5:1；主操作触控区不小于 40×40px。</span></li>
+          </ul>
+        </div>
+        <div class="pv-demo">
+          <div class="pv-label" style="color: var(--uik-red);">Don't</div>
+          <ul class="pv-list">
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-red);" aria-hidden="true"><use href="#i-x"></use></svg><span>不要在组件里写死 <code>#hex</code> / <code>rgb()</code>，会导致换肤与深色模式失效。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-red);" aria-hidden="true"><use href="#i-x"></use></svg><span>不要混合多种圆角语言：按钮保持胶囊或统一圆角，卡片保持 20–28px 大圆角。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-red);" aria-hidden="true"><use href="#i-x"></use></svg><span>不要叠加多层重阴影；同屏只保留卡片与浮层两级高度。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-red);" aria-hidden="true"><use href="#i-x"></use></svg><span>不要用颜色单独传达状态，配合文字或图标（如 On track / High）。</span></li>
+            <li><svg class="uik-icon uik-icon--sm" style="color: var(--uik-red);" aria-hidden="true"><use href="#i-x"></use></svg><span>不要复制参考图中的受版权保护插画或 Logo；用本套件的几何插画或你自己的素材。</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="references" aria-labelledby="fd-ref-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="fd-ref-title">参考图到主题的映射</h2>
+          <p class="pv-section__sub">四张参考图被抽象为同一套组件语言，再通过主题令牌还原各自的色彩气质。</p>
+        </div>
+      </div>
+      <div class="uik-table-wrap">
+        <table class="uik-table">
+          <thead><tr><th scope="col">参考图</th><th scope="col">气质</th><th scope="col">主题预设</th><th scope="col">关键组件</th></tr></thead>
+          <tbody>
+            <tr><td>图 1 · 项目管理仪表盘</td><td>紫调、柔和投影、胶囊 Tabs</td><td><span class="uik-chip uik-chip--primary">lilac</span></td><td>通知卡、任务分配卡、周历条、待办列表、进度环、升级卡</td></tr>
+            <tr><td>图 2 · 学习平台首页</td><td>粉紫、三色进度卡、圆角画框</td><td><span class="uik-chip uik-chip--primary">lilac</span></td><td>图标侧轨、Banner、进度卡、文章卡、选课日历、课程卡</td></tr>
+            <tr><td>图 3 · 学习计划</td><td>黑框米白 + 糖果色、时间线</td><td><span class="uik-chip uik-chip--orange">cream</span></td><td>深色外框、时间线计划卡、糖果色事件卡、底部 Palette</td></tr>
+            <tr><td>图 4 · 课程活动</td><td>电光蓝、三段式工作台、时间块</td><td><span class="uik-chip uik-chip--blue">azure</span></td><td>三段式侧栏、渐变课程卡、环形进度、周计划网格</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="pv-footer">Lilac UI Kit · 设计规范 · 所有规范值来自 tokens/tokens.json</p>
+  </main>
+
+  <!-- 演示用 Modal -->
+  <div class="uik-modal" id="fd-demo-modal" role="dialog" aria-modal="true" aria-labelledby="fd-demo-modal-title" hidden>
+    <div class="uik-modal__backdrop" data-uik-modal-close></div>
+    <div class="uik-modal__dialog">
+      <div class="uik-modal__head">
+        <h2 class="uik-modal__title" id="fd-demo-modal-title">Modal 演示</h2>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-modal-close aria-label="关闭弹窗"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <p class="uik-modal__text">支持遮罩点击、Esc 关闭、焦点限制与关闭后焦点归还。按 Tab 可在弹窗内循环聚焦。</p>
+      <div class="uik-modal__foot">
+        <button type="button" class="uik-btn uik-btn--secondary" data-uik-modal-close>取消</button>
+        <button type="button" class="uik-btn" data-uik-modal-close data-uik-autofocus>知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      var FAMILIES = {
+        ink: ["950", "900", "800", "700", "600", "500", "400", "300", "200", "100", "50", "0"],
+        violet: ["700", "600", "500", "400", "300", "200", "100", "50"],
+        blue: ["700", "600", "500", "400", "300", "200", "100", "50"],
+        mint: ["700", "600", "500", "400", "300", "200", "100", "50"],
+        orange: ["700", "600", "500", "400", "300", "200", "100", "50"],
+        pink: ["700", "600", "500", "400", "300", "200", "100", "50"],
+        yellow: ["700", "600", "500", "400", "300", "200", "100", "50"],
+        red: ["700", "600", "500", "400", "300", "200", "100", "50"]
+      };
+      var SEMANTIC = ["bg", "bg-subtle", "surface", "surface-2", "surface-3", "surface-inverse", "text", "text-muted", "text-subtle", "text-inverse", "text-on-primary", "border", "border-strong", "border-subtle", "border-control", "primary", "primary-hover", "primary-active", "primary-soft", "primary-contrast", "accent", "accent-soft", "focus", "overlay", "blue", "blue-soft", "mint", "mint-soft", "orange", "orange-soft", "pink", "pink-soft", "yellow", "yellow-soft", "red", "red-soft", "violet", "violet-soft"];
+
+      function valueOf(name) {
+        return window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      var palette = document.getElementById("pv-palette");
+      Object.keys(FAMILIES).forEach(function (family) {
+        var block = document.createElement("div");
+        var title = document.createElement("div");
+        title.className = "pv-family__title";
+        title.textContent = family;
+        block.appendChild(title);
+        var row = document.createElement("div");
+        row.className = "pv-pal__row";
+        FAMILIES[family].forEach(function (step) {
+          var name = "--uik-" + family + "-" + step;
+          var sw = document.createElement("div");
+          sw.className = "pv-swatch";
+          var chip = document.createElement("div");
+          chip.className = "pv-swatch__chip";
+          chip.style.background = "var(" + name + ")";
+          var b = document.createElement("b");
+          b.textContent = family + "-" + step;
+          var span = document.createElement("span");
+          span.setAttribute("data-val", name);
+          span.textContent = valueOf(name);
+          sw.appendChild(chip); sw.appendChild(b); sw.appendChild(span);
+          row.appendChild(sw);
+        });
+        block.appendChild(row);
+        palette.appendChild(block);
+      });
+
+      var semantic = document.getElementById("pv-semantic");
+      SEMANTIC.forEach(function (key) {
+        var name = "--uik-" + key;
+        var item = document.createElement("div");
+        item.className = "pv-token";
+        var swatch = document.createElement("i");
+        swatch.style.background = "var(" + name + ")";
+        var code = document.createElement("code");
+        code.textContent = name;
+        var val = document.createElement("span");
+        val.setAttribute("data-val", name);
+        val.textContent = valueOf(name);
+        item.appendChild(swatch); item.appendChild(code); item.appendChild(val);
+        semantic.appendChild(item);
+      });
+
+      var grid = document.getElementById("pv-icon-grid");
+      (window.UIK && UIK.icons ? UIK.icons : []).forEach(function (name) {
+        var cell = document.createElement("div");
+        cell.className = "pv-icon-cell";
+        cell.innerHTML = UIK.icon(name) + "<span>" + name + "</span>";
+        grid.appendChild(cell);
+      });
+
+      document.addEventListener("uik:themechange", function () {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-val]"), function (el) {
+          el.textContent = valueOf(el.getAttribute("data-val"));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

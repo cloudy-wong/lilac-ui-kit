@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 整页模板：黑框米白 + 糖果色学习计划（对应参考图 3）">
+  <title>学习计划 · Lilac UI 模板</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <style>
+    .tpl-plan {
+      padding: 78px 24px 56px;
+      background: linear-gradient(165deg,
+        color-mix(in srgb, var(--uik-primary) 14%, var(--uik-bg)) 0%,
+        var(--uik-bg) 52%,
+        color-mix(in srgb, var(--uik-accent) 12%, var(--uik-bg)) 100%);
+    }
+    .lp-shell { max-width: 1160px; margin: 0 auto; }
+    .lp-screen { display: flex; flex-direction: column; background: var(--uik-bg); }
+    .lp-topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 14px 22px; background: var(--uik-ink-950); color: var(--uik-ink-0); }
+    .lp-logo { font-size: var(--uik-text-xl); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.03em; }
+    .lp-nav { display: flex; align-items: center; gap: 6px; margin: 0 auto; }
+    .lp-navbtn { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--uik-ink-300); }
+    .lp-navbtn:hover { background: color-mix(in srgb, var(--uik-ink-0) 12%, transparent); color: var(--uik-ink-0); }
+    .lp-user { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .lp-user__name { font-size: var(--uik-text-2xs); font-weight: var(--uik-weight-bold); line-height: 1.2; }
+    .lp-user__mail { font-size: 10px; color: var(--uik-ink-400); }
+    .lp-body { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; padding: 22px 24px 8px; }
+    .lp-tools { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .lp-main { min-width: 0; display: grid; gap: 14px; }
+    .lp-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .lp-head h1 { display: flex; align-items: center; gap: 8px; font-size: 26px; }
+    .lp-head .uik-search { width: min(280px, 100%); }
+    .lp-content { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.85fr); gap: 20px; align-items: start; }
+    .lp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .lp-stat { display: grid; justify-items: center; gap: 2px; padding: 10px 12px; border-radius: 16px; background: var(--uik-surface); box-shadow: var(--uik-shadow-sm); }
+    .lp-stat b { font-size: var(--uik-text-2xl); font-weight: var(--uik-weight-extrabold); line-height: 1.1; }
+    .lp-stat span { font-size: 10.5px; font-weight: var(--uik-weight-semibold); color: var(--uik-text-muted); }
+    .lp-stat--blue { background: var(--uik-blue-soft); }
+    .lp-stat--mint { background: var(--uik-mint-soft); }
+    .lp-stat--dashed { background: transparent; border: 1.5px dashed var(--uik-border-strong); box-shadow: none; }
+    .lp-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .lp-play { display: inline-grid; place-items: center; width: 58px; height: 58px; border: 0; border-radius: 50%; background: var(--uik-surface); color: var(--uik-primary); box-shadow: var(--uik-shadow-md); flex: none; }
+    .lp-play .uik-icon { width: 24px; height: 24px; margin-left: 3px; }
+    .lp-events { display: grid; gap: 12px; align-content: start; }
+    .lp-events h2 { font-size: var(--uik-text-2xl); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.02em; }
+    .lp-palette-wrap { display: flex; justify-content: center; padding: 8px 0 20px; }
+    @media (max-width: 980px) {
+      .lp-content { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .tpl-plan { padding: 60px 12px 32px; }
+      .lp-body { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 8px; }
+      .lp-tools { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      .lp-nav { display: none; }
+    }
+  </style>
+</head>
+<body class="tpl-plan">
+  <div class="uik-dock" role="group" aria-label="主题与显示模式切换">
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+    <span class="uik-dock__sep" aria-hidden="true"></span>
+    <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+  </div>
+
+  <div class="lp-shell uik-frame">
+    <div class="uik-frame__screen lp-screen">
+      <!-- 深色顶栏 -->
+      <header class="lp-topbar">
+        <span class="lp-logo">Lilac</span>
+        <nav class="lp-nav" aria-label="主导航">
+          <button type="button" class="lp-navbtn" aria-label="学习计划" aria-current="page"><svg class="uik-icon" aria-hidden="true"><use href="#i-graduation"></use></svg></button>
+          <button type="button" class="lp-navbtn" aria-label="学习伙伴"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg></button>
+          <button type="button" class="lp-navbtn" aria-label="发现"><svg class="uik-icon" aria-hidden="true"><use href="#i-compass"></use></svg></button>
+          <button type="button" class="lp-navbtn" aria-label="资料库"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></button>
+          <button type="button" class="lp-navbtn" aria-label="全部应用"><svg class="uik-icon" aria-hidden="true"><use href="#i-grid"></use></svg></button>
+        </nav>
+        <div class="lp-user">
+          <span class="uik-avatar uik-avatar--sm" role="img" aria-label="当前用户：Elliot Hart">EH</span>
+          <span>
+            <span class="lp-user__name" style="display:block;">Elliot Hart</span>
+            <span class="lp-user__mail">elliot@lilac.study</span>
+          </span>
+          <svg class="uik-icon uik-icon--sm" aria-hidden="true" style="color: var(--uik-ink-400);"><use href="#i-chevron-down"></use></svg>
+        </div>
+      </header>
+
+      <div class="lp-body">
+        <!-- 左侧工具轨 -->
+        <aside class="lp-tools" aria-label="快捷工具">
+          <button type="button" class="uik-iconbtn uik-iconbtn--dark" aria-label="添加内容" data-uik-tip="添加内容"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="列表视图" data-uik-tip="列表视图"><svg class="uik-icon" aria-hidden="true"><use href="#i-list"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="网格视图" data-uik-tip="网格视图"><svg class="uik-icon" aria-hidden="true"><use href="#i-grid"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="筛选" data-uik-tip="筛选"><svg class="uik-icon" aria-hidden="true"><use href="#i-filter"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" style="margin-top: 28px;" aria-label="通知（29 条未读）" data-uik-tip="29 条未读"><svg class="uik-icon" aria-hidden="true"><use href="#i-bell"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="添加单元" data-uik-toast="已添加新的学习单元（演示）" data-uik-toast-tone="success" data-uik-toast-title="My Learning Plan"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="收起" data-uik-tip="收起"><svg class="uik-icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+        </aside>
+
+        <main class="lp-main">
+          <div class="lp-head">
+            <h1>My Learning Plan <span class="uik-tile uik-tile--sm uik-tile--violet" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-graduation"></use></svg></span></h1>
+            <label class="uik-search uik-search--sm uik-search--plain">
+              <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input class="uik-search__input" type="search" placeholder="Search" aria-label="搜索学习计划">
+            </label>
+          </div>
+
+          <div class="lp-content">
+            <!-- 时间线计划 -->
+            <section aria-label="学习计划时间线">
+              <div class="lp-stats">
+                <div class="lp-stat lp-stat--blue"><b>26</b><span>Total</span></div>
+                <div class="lp-stat lp-stat--mint"><b>2</b><span>Completed</span></div>
+                <div class="lp-stat lp-stat--dashed"><b>23</b><span>Upcoming</span></div>
+              </div>
+
+              <div class="uik-plan">
+                <div class="uik-plan__item">
+                  <div class="uik-plan__rail" aria-hidden="true"></div>
+                  <article class="uik-plan__card" aria-labelledby="plan-1">
+                    <div class="lp-card-top">
+                      <h2 class="uik-plan__title" id="plan-1">Medical Terminology</h2>
+                      <button type="button" class="uik-tile uik-tile--sm uik-tile--circle uik-tile--mint" aria-label="为 Medical Terminology 添加单元" data-uik-tip="添加单元" data-uik-toast="已为 Medical Terminology 添加单元（演示）" data-uik-toast-tone="success" data-uik-toast-title="Add unit"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                    </div>
+                    <p class="uik-plan__text">Build the word roots and prefixes you need to read charts with confidence.</p>
+                    <div class="uik-plan__foot">
+                      <span class="uik-chip uik-chip--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check"></use></svg>Completed</span>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="移除单元"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--dark" aria-label="标记为已完成" aria-pressed="true"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="uik-plan__item">
+                  <div class="uik-plan__rail" aria-hidden="true"></div>
+                  <article class="uik-plan__card uik-plan__card--accent" aria-labelledby="plan-2">
+                    <div class="lp-card-top">
+                      <div>
+                        <h2 class="uik-plan__title" id="plan-2">Pharmacology Basics</h2>
+                        <p class="uik-plan__text">Understand how common drug classes work and why dosage matters.</p>
+                      </div>
+                      <button type="button" class="lp-play" aria-label="继续播放 Pharmacology Basics" data-uik-tip="继续播放" data-uik-toast="继续播放：Pharmacology Basics（00:30）" data-uik-toast-title="Watching"><svg class="uik-icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                    </div>
+                    <div class="uik-plan__foot">
+                      <span class="uik-chip uik-chip--outline" style="background: var(--uik-surface);"><svg class="uik-icon" aria-hidden="true"><use href="#i-clock"></use></svg>Watching 00:30</span>
+                      <div class="uik-avatar-group" style="margin-left: auto;" role="img" aria-label="学习者：JL、MK、AN">
+                        <span class="uik-avatar uik-avatar--xs">JL</span>
+                        <span class="uik-avatar uik-avatar--xs">MK</span>
+                        <span class="uik-avatar uik-avatar--xs">AN</span>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="uik-plan__item">
+                  <div class="uik-plan__rail" aria-hidden="true"></div>
+                  <article class="uik-plan__card" aria-labelledby="plan-3">
+                    <div class="lp-card-top">
+                      <h2 class="uik-plan__title" id="plan-3">Anatomy and Physiology</h2>
+                      <button type="button" class="uik-tile uik-tile--sm uik-tile--circle uik-tile--mint" aria-label="为 Anatomy and Physiology 添加单元" data-uik-tip="添加单元" data-uik-toast="已为 Anatomy and Physiology 添加单元（演示）" data-uik-toast-tone="success" data-uik-toast-title="Add unit"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                    </div>
+                    <p class="uik-plan__text">Trace how organs and systems work together day to day.</p>
+                    <div class="uik-plan__foot">
+                      <span class="uik-chip uik-chip--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check"></use></svg>Completed</span>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="移除单元"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--dark" aria-label="标记为已完成" aria-pressed="true"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="uik-plan__item">
+                  <div class="uik-plan__rail" aria-hidden="true"></div>
+                  <article class="uik-plan__card" aria-labelledby="plan-4">
+                    <div class="lp-card-top">
+                      <h2 class="uik-plan__title" id="plan-4">Medical Ethics and Professionalism</h2>
+                      <span class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-hidden="true"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+                    </div>
+                    <p class="uik-plan__text">Work through consent, privacy and professional conduct scenarios.</p>
+                    <div class="uik-plan__foot">
+                      <span class="uik-chip uik-chip--outline"><svg class="uik-icon" aria-hidden="true"><use href="#i-clock"></use></svg>Upcoming</span>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="uik-plan__item">
+                  <div class="uik-plan__rail" aria-hidden="true"></div>
+                  <article class="uik-plan__card" aria-labelledby="plan-5">
+                    <div class="lp-card-top">
+                      <h2 class="uik-plan__title" id="plan-5">Disease Pathophysiology</h2>
+                      <span class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-hidden="true"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+                    </div>
+                    <p class="uik-plan__text">See how cellular changes show up as common conditions.</p>
+                    <div class="uik-plan__foot">
+                      <span class="uik-chip uik-chip--outline"><svg class="uik-icon" aria-hidden="true"><use href="#i-clock"></use></svg>Upcoming</span>
+                      <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <!-- 右侧我的活动 -->
+            <aside class="lp-events" aria-labelledby="lp-events-title">
+              <h2 id="lp-events-title">My Events</h2>
+
+              <article class="uik-event">
+                <div class="uik-event__head">
+                  <span class="uik-event__type"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg>Webinar</span>
+                  <span class="uik-event__date">Tu, 25.03</span>
+                </div>
+                <p class="uik-event__text">How to read a clinical paper critically and bring evidence into daily practice.</p>
+                <button type="button" class="uik-event__btn" data-uik-toast="Webinar 将于 12:30 开始" data-uik-toast-title="My Events"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>Start at 12:30</button>
+              </article>
+
+              <article class="uik-event uik-event--violet">
+                <div class="uik-event__head">
+                  <span class="uik-event__type"><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg>Lesson</span>
+                  <span class="uik-event__date">We, 26.03</span>
+                </div>
+                <p class="uik-event__text">How care is delivered, funded and measured, and what it means for patients.</p>
+              </article>
+
+              <article class="uik-event uik-event--yellow">
+                <div class="uik-event__head">
+                  <span class="uik-event__type"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg>Task</span>
+                  <span class="uik-event__date">Th, 27.03</span>
+                </div>
+                <p class="uik-event__text">Compare leading global health challenges: infectious disease, chronic illness and access to care.</p>
+              </article>
+
+              <article class="uik-event uik-event--mint">
+                <div class="uik-event__head">
+                  <span class="uik-event__type"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg>Task</span>
+                  <span class="uik-event__date">Fr, 28.03</span>
+                </div>
+                <p class="uik-event__text">Why clear handovers and shared notes improve patient outcomes.</p>
+              </article>
+            </aside>
+          </div>
+        </main>
+      </div>
+
+      <!-- 底部彩色工具条 -->
+      <div class="lp-palette-wrap" role="group" aria-label="快捷工具栏">
+        <div class="uik-palette">
+          <button type="button" class="uik-palette__btn" aria-label="文字工具" data-uik-toast="文字工具（演示）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+          <button type="button" class="uik-palette__btn uik-palette__btn--pink" aria-label="高亮工具" data-uik-toast="高亮工具（演示）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          <button type="button" class="uik-palette__btn uik-palette__btn--blue" aria-label="书签工具" data-uik-toast="书签工具（演示）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-book"></use></svg></button>
+          <button type="button" class="uik-palette__btn uik-palette__btn--yellow" aria-label="评论工具" data-uik-toast="评论工具（演示）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-message"></use></svg></button>
+          <button type="button" class="uik-palette__btn uik-palette__btn--mint" aria-label="完成工具" data-uik-toast="完成工具（演示）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></button>
+          <button type="button" class="uik-palette__btn uik-palette__btn--add" aria-label="更多工具" data-uik-toast="更多工具（演示）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="uik-caption" style="text-align: center; margin-top: 16px;">Lilac UI Kit · 学习计划模板（参考图 3）· 黑框内为套件组件实时渲染</p>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 整页模板：紫调项目仪表盘（对应参考图 1）">
+  <title>项目仪表盘 · Lilac UI 模板</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <style>
+    .tpl-dashboard {
+      padding: 76px 24px 56px;
+      background:
+        radial-gradient(58% 46% at 12% 0%, color-mix(in srgb, var(--uik-violet-400) 30%, transparent), transparent 70%),
+        radial-gradient(50% 44% at 92% 100%, color-mix(in srgb, var(--uik-pink-400) 24%, transparent), transparent 70%),
+        var(--uik-bg);
+    }
+    .tpl-board { max-width: 1140px; margin: 0 auto; display: grid; gap: 18px; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .tpl-span-12 { grid-column: span 12; }
+    .tpl-span-5 { grid-column: span 5; }
+    .tpl-span-4 { grid-column: span 4; }
+    .tpl-span-3 { grid-column: span 3; }
+    .tpl-span-2 { grid-column: span 2; }
+    .tpl-hero { padding: 24px 28px; border-radius: var(--uik-radius-2xl); }
+    .tpl-hero__row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .tpl-hero__search { flex: 1 1 220px; max-width: 320px; }
+    .tpl-hero__tabs { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .tpl-project-btn { height: auto; padding: 4px 10px; font-size: var(--uik-text-lg); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.02em; gap: 6px; }
+    .tpl-share { display: grid; gap: 10px; align-content: start; }
+    .tpl-share__art { height: 78px; display: grid; place-items: center; color: var(--uik-primary); }
+    .tpl-share__stats { display: flex; gap: 16px; }
+    .tpl-mini { display: grid; gap: 2px; }
+    .tpl-mini b { font-size: var(--uik-text-xl); font-weight: var(--uik-weight-extrabold); line-height: 1.1; }
+    .tpl-mini span { font-size: var(--uik-text-2xs); color: var(--uik-text-muted); }
+    .tpl-stack { display: grid; gap: 16px; align-content: start; }
+    .tpl-agenda-label { margin: 4px 0 6px; font-size: var(--uik-text-2xs); font-weight: var(--uik-weight-bold); letter-spacing: 0.02em; color: var(--uik-text-muted); }
+    .tpl-task { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--uik-border); }
+    .tpl-task:last-child { border-bottom: 0; padding-bottom: 0; }
+    .tpl-task__title { font-size: var(--uik-text-sm); font-weight: var(--uik-weight-bold); }
+    .tpl-task__progress { display: flex; align-items: center; gap: 10px; }
+    .tpl-task__progress .uik-progress { flex: 1; }
+    .tpl-task__pct { width: 34px; text-align: right; font-size: var(--uik-text-2xs); font-weight: var(--uik-weight-bold); color: var(--uik-text-muted); }
+    .tpl-ringstat { padding: 12px; gap: 10px; border-radius: var(--uik-radius-lg); }
+    .tpl-ringstat .uik-ringstat__label { font-size: var(--uik-text-2xs); }
+    @media (max-width: 1024px) {
+      .tpl-span-5, .tpl-span-4, .tpl-span-3, .tpl-span-2 { grid-column: span 6; }
+    }
+    @media (max-width: 720px) {
+      .tpl-dashboard { padding: 64px 14px 40px; }
+      .tpl-span-5, .tpl-span-4, .tpl-span-3, .tpl-span-2 { grid-column: span 12; }
+      .tpl-task { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    }
+  </style>
+</head>
+<body class="tpl-dashboard">
+  <div class="uik-dock" role="group" aria-label="主题与显示模式切换">
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+    <span class="uik-dock__sep" aria-hidden="true"></span>
+    <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+  </div>
+
+  <main class="tpl-board">
+    <!-- 顶部项目头卡 -->
+    <section class="uik-card tpl-hero" aria-labelledby="dash-title">
+      <div class="tpl-hero__row">
+        <h1 class="uik-title-lg" id="dash-title">My projects</h1>
+        <button type="button" class="uik-chip uik-chip--outline" data-uik-toast="日期选择器（演示）" data-uik-toast-title="Date">
+          <svg class="uik-icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+          23 April, 2022
+          <svg class="uik-icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        </button>
+        <label class="uik-search uik-search--sm uik-search--plain tpl-hero__search">
+          <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input class="uik-search__input" type="search" placeholder="Search or type command" aria-label="搜索项目">
+          <span class="uik-search__kbd">⌘K</span>
+        </label>
+      </div>
+
+      <div class="uik-divider"></div>
+
+      <div class="tpl-hero__row uik-between">
+        <div class="uik-row uik-row--wrap">
+          <div class="uik-dropdown">
+            <button type="button" class="uik-btn uik-btn--ghost tpl-project-btn" data-uik-dropdown-toggle aria-haspopup="menu" aria-expanded="false">
+              Landing page design
+              <svg class="uik-icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </button>
+            <div class="uik-menu uik-menu--left" role="menu">
+              <div class="uik-menu__label">Projects</div>
+              <button type="button" class="uik-menu__item" role="menuitem"><svg class="uik-icon" aria-hidden="true"><use href="#i-check"></use></svg>Landing page design</button>
+              <button type="button" class="uik-menu__item" role="menuitem"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg>Mobile onboarding</button>
+              <button type="button" class="uik-menu__item" role="menuitem"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg>Design system v1.0</button>
+            </div>
+          </div>
+          <span class="uik-chip uik-chip--mint"><span class="uik-chip__dot"></span>On track</span>
+          <span class="uik-caption">Last updated on 23 March, 2022</span>
+        </div>
+        <div class="uik-row uik-row--wrap">
+          <span class="uik-caption">Assigned to project</span>
+          <div class="uik-avatar-group" role="img" aria-label="项目成员：Ava Kim、Mia Jones、Rachel Lee，另有 2 人">
+            <span class="uik-avatar uik-avatar--sm">AK</span>
+            <span class="uik-avatar uik-avatar--sm">MJ</span>
+            <span class="uik-avatar uik-avatar--sm">RL</span>
+            <span class="uik-avatar-group__more">+2</span>
+          </div>
+          <button type="button" class="uik-btn uik-btn--dark uik-btn--sm" data-uik-toast="邀请链接已复制" data-uik-toast-tone="success" data-uik-toast-title="Invite">
+            <svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Invite
+          </button>
+        </div>
+      </div>
+
+      <div class="tpl-hero__tabs">
+        <div class="uik-tabs" role="group" aria-label="项目阶段筛选" data-uik-tabs="#dash-panels">
+          <button type="button" class="uik-tab is-active" aria-pressed="true" data-uik-tab="overview">Overview</button>
+          <button type="button" class="uik-tab" aria-pressed="false" data-uik-tab="branding">Branding</button>
+          <button type="button" class="uik-tab" aria-pressed="false" data-uik-tab="illustration">Illustration</button>
+          <button type="button" class="uik-tab" aria-pressed="false" data-uik-tab="motion">Motion design</button>
+          <button type="button" class="uik-tab" aria-pressed="false" data-uik-tab="ui">UI design</button>
+          <button type="button" class="uik-tab" aria-pressed="false" data-uik-tab="ux">UX design</button>
+        </div>
+        <div class="uik-row" role="group" aria-label="视图切换">
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--primary" aria-label="卡片视图" aria-pressed="true"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-grid"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="列表视图" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-list"></use></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="tpl-grid" id="dash-panels">
+      <!-- 通知 -->
+      <section class="uik-card tpl-span-3" aria-labelledby="ntf-title" data-uik-panel="overview">
+        <div class="uik-card__head">
+          <h2 class="uik-card__title" id="ntf-title">Notifications</h2>
+          <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm">Clear</button>
+        </div>
+        <div class="tpl-stack" style="gap: 6px;">
+          <div class="uik-notif uik-notif--active">
+            <span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+            <div class="uik-grow">
+              <div class="uik-notif__title">Upcoming event</div>
+              <div class="uik-notif__text">Design critique · 120 min</div>
+            </div>
+            <span class="uik-notif__time">Sat, 10 May</span>
+          </div>
+          <div class="uik-notif">
+            <span class="uik-tile uik-tile--sm uik-tile--orange"><svg class="uik-icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+            <div class="uik-grow">
+              <div class="uik-notif__title">Message · Product design</div>
+              <div class="uik-notif__text">Eric: 新版界面稿已更新，麻烦有空看一下。</div>
+            </div>
+            <span class="uik-notif__time">09:20</span>
+          </div>
+          <div class="uik-notif">
+            <span class="uik-tile uik-tile--sm uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+            <div class="uik-grow">
+              <div class="uik-notif__title">Design review passed</div>
+              <div class="uik-notif__text">Overview 页面通过评审，可以进入开发。</div>
+            </div>
+            <span class="uik-notif__time">昨天</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 任务分配 -->
+      <section class="uik-card tpl-span-4" aria-labelledby="asg-title" data-uik-panel="overview">
+        <div class="uik-card__head">
+          <h2 class="uik-card__title" id="asg-title">Assignments</h2>
+          <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-edit"></use></svg>Edit</button>
+        </div>
+        <div class="uik-stack" style="--uik-stack-gap: var(--uik-space-3);">
+          <div class="uik-row">
+            <span class="uik-chip uik-chip--primary">Motion design</span>
+            <span class="uik-chip uik-chip--outline">Logo</span>
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="更多操作" style="margin-left: auto;" data-uik-tip="更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          </div>
+          <h3 class="uik-subtitle" style="font-size: var(--uik-text-xl); font-weight: var(--uik-weight-extrabold);">Draft a packaging concept for the summer launch</h3>
+          <div class="uik-row">
+            <span class="uik-badge uik-badge--pink">High</span>
+            <span class="uik-grow"></span>
+            <span class="uik-avatar uik-avatar--sm">RL</span>
+            <span class="uik-caption">Rachel Lee</span>
+          </div>
+          <div class="uik-row uik-between">
+            <span class="uik-chip uik-chip--mint">Package design</span>
+            <span class="uik-caption">Due 28 May</span>
+          </div>
+          <button type="button" class="uik-addzone" data-uik-toast="已创建新的任务草稿" data-uik-toast-tone="success" data-uik-toast-title="Assignment">
+            <span class="uik-addzone__plus"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+            Add new assignment
+          </button>
+        </div>
+      </section>
+
+      <!-- 日历与日程 -->
+      <section class="uik-card tpl-span-3" aria-labelledby="cal-title" data-uik-panel="overview">
+        <div class="uik-calstrip__head">
+          <h2 class="uik-card__title" id="cal-title">May 2021</h2>
+          <div class="uik-calstrip__nav">
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="上一周"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="下一周"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="uik-calstrip__days" role="group" aria-label="本周日期">
+          <a class="uik-calstrip__day" href="#cal-title"><span>Mon</span><b>14</b></a>
+          <a class="uik-calstrip__day" href="#cal-title"><span>Tue</span><b>15</b></a>
+          <a class="uik-calstrip__day" href="#cal-title"><span>Wed</span><b>16</b></a>
+          <a class="uik-calstrip__day is-active" href="#cal-title" aria-current="date"><span>Thu</span><b>17</b></a>
+          <a class="uik-calstrip__day" href="#cal-title"><span>Fri</span><b>18</b></a>
+          <a class="uik-calstrip__day" href="#cal-title"><span>Sat</span><b>19</b></a>
+          <a class="uik-calstrip__day" href="#cal-title"><span>Sun</span><b>20</b></a>
+        </div>
+        <div class="uik-divider"></div>
+        <div class="tpl-agenda-label">04:30–05:00 PM</div>
+        <div class="uik-listitem">
+          <span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <div class="uik-listitem__main">
+            <span class="uik-listitem__title">Team meeting</span>
+            <span class="uik-listitem__meta">12:00 – 12:30 · UI/UX design</span>
+          </div>
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="团队会议更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+        </div>
+        <div class="tpl-agenda-label" style="margin-top: 12px;">11:30–12:30 PM</div>
+        <div class="uik-listitem">
+          <span class="uik-tile uik-tile--sm uik-tile--blue"><svg class="uik-icon" aria-hidden="true"><use href="#i-graduation"></use></svg></span>
+          <div class="uik-listitem__main">
+            <span class="uik-listitem__title">Meeting with new client</span>
+            <span class="uik-listitem__meta">12:30 – 01:30 PM · Job interview</span>
+          </div>
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="客户会议更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+        </div>
+      </section>
+
+      <!-- 协作统计 -->
+      <section class="uik-card tpl-span-2 tpl-share" aria-labelledby="share-title" data-uik-panel="overview">
+        <div>
+          <h2 class="uik-card__title" id="share-title" style="font-size: var(--uik-text-base);">Collaborate &amp; share</h2>
+          <p class="uik-caption uik-mt-1">Keep teammates in sync</p>
+        </div>
+        <div class="tpl-share__art" aria-hidden="true">
+          <svg viewBox="0 0 110 76" width="104" height="72">
+            <rect x="28" y="18" width="56" height="42" rx="10" class="uik-art-fill"/>
+            <rect x="36" y="10" width="56" height="42" rx="10" class="uik-art-surface uik-art-line"/>
+            <circle cx="82" cy="21" r="9" class="uik-art-strong"/>
+            <path d="M36 42h24M36 34h16" class="uik-art-line"/>
+          </svg>
+        </div>
+        <div class="tpl-share__stats">
+          <div class="tpl-mini"><b>14</b><span>Done</span></div>
+          <div class="tpl-mini"><b>45</b><span>In progress</span></div>
+        </div>
+      </section>
+
+      <!-- 今日任务 -->
+      <section class="uik-card tpl-span-5" aria-labelledby="tasks-title" data-uik-panel="overview">
+        <div class="uik-card__head">
+          <div class="uik-row">
+            <h2 class="uik-card__title" id="tasks-title">Today tasks</h2>
+            <div class="uik-avatar-group" aria-hidden="true">
+              <span class="uik-avatar uik-avatar--xs">JL</span>
+              <span class="uik-avatar uik-avatar--xs">MK</span>
+              <span class="uik-avatar uik-avatar--xs">AN</span>
+            </div>
+          </div>
+          <div class="uik-row">
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="评论"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-message"></use></svg></button>
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="编辑任务"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+            <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>Share</button>
+          </div>
+        </div>
+        <div>
+          <div class="tpl-task">
+            <div>
+              <div class="tpl-task__title">Conduct research</div>
+              <div class="uik-caption">4 May, 09–20 AM</div>
+            </div>
+            <div>
+              <div class="uik-caption">Duration</div>
+              <div class="tpl-task__title">02 h 45 m</div>
+            </div>
+            <div class="tpl-task__progress">
+              <div class="uik-progress" role="progressbar" aria-label="Conduct research 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" style="--uik-progress-value: 90%;"><div class="uik-progress__bar"></div></div>
+              <span class="tpl-task__pct">90%</span>
+            </div>
+            <div class="uik-row">
+              <div class="uik-avatar-group" aria-hidden="true"><span class="uik-avatar uik-avatar--xs">JL</span><span class="uik-avatar uik-avatar--xs">+4</span></div>
+              <span class="uik-caption">3 June</span>
+            </div>
+          </div>
+          <div class="tpl-task">
+            <div>
+              <div class="tpl-task__title">Schedule a meeting</div>
+              <div class="uik-caption">12 May, 10–45 AM</div>
+            </div>
+            <div>
+              <div class="uik-caption">Duration</div>
+              <div class="tpl-task__title">06 h 55 m</div>
+            </div>
+            <div class="tpl-task__progress">
+              <div class="uik-progress uik-progress--blue" role="progressbar" aria-label="Schedule a meeting 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--uik-progress-value: 50%;"><div class="uik-progress__bar"></div></div>
+              <span class="tpl-task__pct">50%</span>
+            </div>
+            <div class="uik-row">
+              <div class="uik-avatar-group" aria-hidden="true"><span class="uik-avatar uik-avatar--xs">MK</span><span class="uik-avatar uik-avatar--xs">+2</span></div>
+              <span class="uik-caption">3 June</span>
+            </div>
+          </div>
+          <div class="tpl-task">
+            <div>
+              <div class="tpl-task__title">Send out reminders</div>
+              <div class="uik-caption">18 May, 11–00 AM</div>
+            </div>
+            <div>
+              <div class="uik-caption">Duration</div>
+              <div class="tpl-task__title">01 h 30 m</div>
+            </div>
+            <div class="tpl-task__progress">
+              <div class="uik-progress uik-progress--pink" role="progressbar" aria-label="Send out reminders 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" style="--uik-progress-value: 10%;"><div class="uik-progress__bar"></div></div>
+              <span class="tpl-task__pct">10%</span>
+            </div>
+            <div class="uik-row">
+              <div class="uik-avatar-group" aria-hidden="true"><span class="uik-avatar uik-avatar--xs">AN</span><span class="uik-avatar uik-avatar--xs">+1</span></div>
+              <span class="uik-caption">3 June</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 高级版推广 -->
+      <section class="uik-upgrade tpl-span-2" aria-labelledby="upg-title" data-uik-panel="overview">
+        <svg class="uik-upgrade__art" viewBox="0 0 96 72" role="img" aria-label="礼盒插画">
+          <rect x="18" y="28" width="60" height="34" rx="8" class="uik-art-soft"/>
+          <rect x="42" y="28" width="12" height="34" class="uik-art-strong"/>
+          <rect x="14" y="20" width="68" height="12" rx="6" class="uik-art-strong"/>
+          <path d="M48 20c-6-14-22-12-18-2 2 5 10 4 18 2Zm0 0c6-14 22-12 18-2-2 5-10 4-18 2Z" class="uik-art-line"/>
+          <path d="M18 58l6-6M80 10l-4 6M86 40l-6 1" class="uik-art-line"/>
+        </svg>
+        <h2 class="uik-upgrade__title" id="upg-title">Go premium!</h2>
+        <p class="uik-upgrade__text">Unlock more templates, advanced checks and priority support</p>
+        <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已打开高级版权益预览" data-uik-toast-tone="success" data-uik-toast-title="Go premium">Find out more</button>
+      </section>
+
+      <!-- 进度环统计 -->
+      <div class="tpl-span-2 tpl-stack" data-uik-panel="overview">
+        <div class="uik-ringstat tpl-ringstat">
+          <div class="uik-ring uik-ring--sm uik-ring--mint" style="--uik-ring-value: 90;" role="img" aria-label="Data research 完成度 90%"><span class="uik-ring__value">90%</span></div>
+          <div>
+            <div class="uik-ringstat__label">User research<br>Marketing</div>
+            <div class="uik-ringstat__caption">5/5 done</div>
+          </div>
+        </div>
+        <div class="uik-ringstat tpl-ringstat">
+          <div class="uik-ring uik-ring--sm uik-ring--red" style="--uik-ring-value: 65;" role="img" aria-label="UX/UI design 完成度 65%"><span class="uik-ring__value">65%</span></div>
+          <div>
+            <div class="uik-ringstat__label">Interface design<br>Typography</div>
+            <div class="uik-ringstat__caption">2 left · <a class="uik-link" href="#dash-title">Check</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 会议卡 -->
+      <section class="uik-card tpl-span-3" aria-labelledby="bm-title" data-uik-panel="overview">
+        <div class="uik-card__head">
+          <h2 class="uik-card__title" id="bm-title">Weekly sync</h2>
+          <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-edit"></use></svg>Edit</button>
+        </div>
+        <div class="uik-stack" style="--uik-stack-gap: var(--uik-space-2);">
+          <div class="uik-row uik-caption">
+            <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span>March 26 at 6:00 PM</span>
+          </div>
+          <p class="uik-small uik-muted">Walk through the roadmap with the core team, room 4B</p>
+          <div class="uik-row uik-row--wrap" style="margin-top: 6px;">
+            <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm">Reschedule</button>
+            <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="参会邀请已发送给 3 位成员" data-uik-toast-tone="success" data-uik-toast-title="Weekly sync">Accept invite</button>
+          </div>
+        </div>
+      </section>
+      <div class="uik-card tpl-span-12" data-uik-panel="branding" hidden>
+        <div class="uik-empty">
+          <span class="uik-empty__art" aria-hidden="true"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-palette"></use></svg></span>
+          <div class="uik-empty__title">Branding</div>
+          <p class="uik-empty__text">这个阶段还没有卡片：把品牌视觉规范、Logo 与配色探索放进来，或切回 Overview 查看完整看板。</p>
+          <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建 Branding 任务草稿" data-uik-toast-tone="success" data-uik-toast-title="Branding"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add first item</button>
+        </div>
+      </div>
+      <div class="uik-card tpl-span-12" data-uik-panel="illustration" hidden>
+        <div class="uik-empty">
+          <span class="uik-empty__art" aria-hidden="true"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-edit"></use></svg></span>
+          <div class="uik-empty__title">Illustration</div>
+          <p class="uik-empty__text">这个阶段还没有卡片：整理插画风格、图标与图形素材，或切回 Overview。</p>
+          <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建 Illustration 任务草稿" data-uik-toast-tone="success" data-uik-toast-title="Illustration"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add first item</button>
+        </div>
+      </div>
+      <div class="uik-card tpl-span-12" data-uik-panel="motion" hidden>
+        <div class="uik-empty">
+          <span class="uik-empty__art" aria-hidden="true"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          <div class="uik-empty__title">Motion design</div>
+          <p class="uik-empty__text">这个阶段还没有卡片：记录转场、微交互与动效规范，或切回 Overview。</p>
+          <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建 Motion design 任务草稿" data-uik-toast-tone="success" data-uik-toast-title="Motion design"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add first item</button>
+        </div>
+      </div>
+      <div class="uik-card tpl-span-12" data-uik-panel="ui" hidden>
+        <div class="uik-empty">
+          <span class="uik-empty__art" aria-hidden="true"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+          <div class="uik-empty__title">UI design</div>
+          <p class="uik-empty__text">这个阶段还没有卡片：放界面组件与页面稿，或切回 Overview 查看完整看板。</p>
+          <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建 UI design 任务草稿" data-uik-toast-tone="success" data-uik-toast-title="UI design"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add first item</button>
+        </div>
+      </div>
+      <div class="uik-card tpl-span-12" data-uik-panel="ux" hidden>
+        <div class="uik-empty">
+          <span class="uik-empty__art" aria-hidden="true"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-compass"></use></svg></span>
+          <div class="uik-empty__title">UX design</div>
+          <p class="uik-empty__text">这个阶段还没有卡片：放用户流程与可用性测试结论，或切回 Overview。</p>
+          <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建 UX design 任务草稿" data-uik-toast-tone="success" data-uik-toast-title="UX design"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add first item</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="uik-caption" style="text-align: center;">Lilac UI Kit · 项目仪表盘模板（参考图 1）· 主题与深浅模式可在右上角切换</p>
+  </main>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>

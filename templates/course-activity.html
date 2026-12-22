@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="azure" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 整页模板：蓝调课程活动工作台（对应参考图 4）">
+  <title>课程活动 · Lilac UI 模板</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <style>
+    .tpl-course {
+      padding: 78px 24px 56px;
+      background: linear-gradient(160deg,
+        color-mix(in srgb, var(--uik-blue-100) 72%, var(--uik-bg)) 0%,
+        var(--uik-bg) 58%,
+        color-mix(in srgb, var(--uik-blue-200) 46%, var(--uik-bg)) 100%);
+    }
+    .ca-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1.02fr) minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--uik-border-subtle);
+      border-radius: 34px;
+      background: var(--uik-surface);
+      box-shadow: var(--uik-shadow-xl);
+    }
+    .ca-side { position: static; height: auto; border-right: 0; padding: 28px 18px 22px; gap: 26px; }
+    .ca-upgrade { display: grid; gap: 8px; padding: 16px; border-radius: 20px; }
+    .ca-center {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      margin: 16px 0;
+      padding: 24px 20px;
+      border-radius: 28px;
+      background: color-mix(in srgb, var(--uik-blue-100) 55%, var(--uik-surface));
+    }
+    .ca-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .ca-title { font-size: 26px; font-weight: var(--uik-weight-extrabold); letter-spacing: -0.03em; line-height: 1.15; }
+    .ca-date { margin-top: 3px; font-size: var(--uik-text-xs); font-weight: var(--uik-weight-bold); color: var(--uik-primary); }
+    .ca-subhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ca-subhead h2 { font-size: var(--uik-text-lg); font-weight: var(--uik-weight-bold); letter-spacing: -0.01em; color: var(--uik-text-muted); }
+    .ca-courses { display: grid; gap: 12px; }
+    .ca-courses .uik-course { min-height: 0; gap: 8px; padding: 16px; border-radius: 20px; box-shadow: none; }
+    .ca-course-main { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }
+    .ca-course-main .uik-course__art { width: 46px; height: 46px; }
+    .ca-course-main .uik-course__title { font-size: var(--uik-text-base); }
+    .ca-course-foot { display: flex; align-items: center; gap: 12px; }
+    .ca-course-foot .uik-progress { flex: 1; height: 5px; }
+    .ca-enroll { border: 0; background: transparent; padding: 0; }
+    .ca-right { display: grid; gap: 18px; align-content: start; min-width: 0; padding: 26px 22px 26px 18px; }
+    .ca-bell { position: relative; }
+    .ca-bell::after { content: ""; position: absolute; top: 8px; right: 9px; width: 7px; height: 7px; border: 1.5px solid var(--uik-surface); border-radius: 50%; background: var(--uik-red); }
+    .ca-user { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .ca-user__name { display: block; font-size: var(--uik-text-xs); font-weight: var(--uik-weight-bold); line-height: 1.2; text-align: right; }
+    .ca-user__role { display: block; font-size: 10.5px; font-weight: var(--uik-weight-semibold); color: var(--uik-primary); text-align: right; }
+    .ca-section-title { font-size: var(--uik-text-lg); font-weight: var(--uik-weight-bold); letter-spacing: -0.01em; color: var(--uik-text-muted); }
+    .ca-learn { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+    .ca-learn__title { font-size: var(--uik-text-sm); font-weight: var(--uik-weight-bold); line-height: 1.3; }
+    .ca-learn__text { margin-top: 2px; font-size: var(--uik-text-2xs); line-height: 1.45; color: var(--uik-text-muted); }
+    .ca-planning-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ca-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--uik-border); }
+    .ca-tab { position: relative; border: 0; background: transparent; padding: 0 0 10px; font-size: var(--uik-text-sm); font-weight: var(--uik-weight-semibold); color: var(--uik-text-subtle); white-space: nowrap; }
+    .ca-tab.is-active { color: var(--uik-text); }
+    .ca-tab.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--uik-blue); }
+    @media (max-width: 1080px) {
+      .ca-shell { grid-template-columns: 200px minmax(0, 1fr); }
+      .ca-right { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding: 22px 24px; border-top: 1px solid var(--uik-border-subtle); }
+      .ca-right > .ca-topbar { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .tpl-course { padding: 60px 12px 32px; }
+      .ca-shell { grid-template-columns: minmax(0, 1fr); border-radius: 26px; }
+      .ca-side { flex-direction: column; padding: 22px 18px 16px; border-bottom: 1px solid var(--uik-border-subtle); }
+      .ca-side .uik-nav { display: grid; }
+      .ca-center { margin: 14px; }
+      .ca-right { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 22px; }
+    }
+  </style>
+</head>
+<body class="tpl-course">
+  <div class="uik-dock" role="group" aria-label="主题与显示模式切换">
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="false"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="true"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+    <span class="uik-dock__sep" aria-hidden="true"></span>
+    <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+  </div>
+
+  <div class="ca-shell">
+    <!-- 左侧导航栏 -->
+    <aside class="uik-sidebar ca-side" aria-label="课程导航">
+      <a class="uik-brand" href="#ca-title">
+        <span class="uik-brand__mark" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+        Course
+      </a>
+      <nav class="uik-nav" aria-label="功能导航">
+        <a class="uik-nav__item is-active" href="#ca-title" aria-current="page"><svg class="uik-icon" aria-hidden="true"><use href="#i-chart"></use></svg>Performance</a>
+        <a class="uik-nav__item" href="#ca-courses-title"><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg>Courses</a>
+        <a class="uik-nav__item" href="#ca-right-title"><svg class="uik-icon" aria-hidden="true"><use href="#i-message"></use></svg>Comment</a>
+        <a class="uik-nav__item" href="#ca-planning-title"><svg class="uik-icon" aria-hidden="true"><use href="#i-edit"></use></svg>Tools</a>
+        <a class="uik-nav__item" href="#ca-planning-title"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg>Resources</a>
+      </nav>
+      <div class="uik-card uik-card--dark ca-upgrade uik-sidebar__foot">
+        <div>
+          <p class="uik-small" style="font-weight: var(--uik-weight-bold);">Upgrade your plan</p>
+          <p class="uik-caption" style="color: color-mix(in srgb, var(--uik-text-inverse) 68%, transparent);">Pro plan</p>
+        </div>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm" style="justify-self: start; background: var(--uik-blue-500); border-color: transparent; color: var(--uik-ink-0);" aria-label="升级到 Pro 方案" data-uik-toast="Pro 方案升级页（演示）" data-uik-toast-tone="success" data-uik-toast-title="Upgrade"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </div>
+    </aside>
+
+    <!-- 中间课程面板 -->
+    <section class="ca-center" aria-labelledby="ca-title">
+      <div class="ca-head">
+        <div>
+          <h1 class="ca-title" id="ca-title">Course Activity</h1>
+          <div class="ca-date">June 28th, 2020</div>
+        </div>
+        <button type="button" class="uik-iconbtn uik-iconbtn--primary uik-iconbtn--lg" aria-label="新建课程" data-uik-tip="新建课程" data-uik-toast="已打开新建课程面板（演示）" data-uik-toast-tone="success" data-uik-toast-title="New course"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+      </div>
+
+      <div class="ca-subhead">
+        <h2 id="ca-courses-title">Courses</h2>
+        <div class="uik-row" style="gap: 8px;">
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="上一组课程"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="下一组课程"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          <div class="uik-segmented" role="group" aria-label="课程视图">
+            <button type="button" class="uik-segmented__item is-active" aria-pressed="true">List</button>
+            <button type="button" class="uik-segmented__item" aria-pressed="false">Grid</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ca-courses">
+        <article class="uik-course uik-course--blue" aria-labelledby="course-1">
+          <div class="ca-course-main">
+            <svg class="uik-course__art" viewBox="0 0 56 56" aria-hidden="true">
+              <rect x="8" y="10" width="24" height="32" rx="7" class="uik-art-soft"/>
+              <path d="M18 30l6 6 12-14" class="uik-art-line"/>
+              <circle cx="42" cy="16" r="6" class="uik-art-strong"/>
+            </svg>
+            <div class="uik-grow">
+              <h3 class="uik-course__title" id="course-1" style="font-size: var(--uik-text-base);">Launch a standout community page</h3>
+              <p class="uik-course__desc">A short, practical starter guide</p>
+            </div>
+            <div class="uik-course__count"><b>12</b><span>Enrolled</span></div>
+          </div>
+          <div class="ca-course-foot">
+            <div class="uik-progress" role="progressbar" aria-label="Launch a standout community page 完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--uik-progress-value: 72%;"><div class="uik-progress__bar"></div></div>
+            <button type="button" class="uik-course__link ca-enroll" data-uik-toast="已报名：Launch a standout community page（演示）" data-uik-toast-tone="success" data-uik-toast-title="Enroll">Enroll <svg class="uik-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </article>
+
+        <article class="uik-course uik-course--violet" aria-labelledby="course-2">
+          <div class="ca-course-main">
+            <svg class="uik-course__art" viewBox="0 0 56 56" aria-hidden="true">
+              <path d="M10 24l18-8v24l-18-8v-8Z" class="uik-art-strong"/>
+              <path d="M34 20c4 3 4 13 0 16M42 14c8 6 8 22 0 28" class="uik-art-line"/>
+            </svg>
+            <div class="uik-grow">
+              <h3 class="uik-course__title" id="course-2" style="font-size: var(--uik-text-base);">Grow a loyal community</h3>
+              <p class="uik-course__desc">A short, practical starter guide</p>
+            </div>
+            <div class="uik-course__count"><b>7</b><span>Enrolled</span></div>
+          </div>
+          <div class="ca-course-foot">
+            <div class="uik-progress" role="progressbar" aria-label="Grow a loyal community 完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" style="--uik-progress-value: 45%;"><div class="uik-progress__bar"></div></div>
+            <button type="button" class="uik-course__link ca-enroll" data-uik-toast="已报名：Grow a loyal community（演示）" data-uik-toast-tone="success" data-uik-toast-title="Enroll">Enroll <svg class="uik-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </article>
+
+        <article class="uik-course uik-course--yellow" aria-labelledby="course-3">
+          <div class="ca-course-main">
+            <svg class="uik-course__art" viewBox="0 0 56 56" aria-hidden="true">
+              <rect x="8" y="12" width="36" height="24" rx="6" class="uik-art-soft"/>
+              <path d="M20 44h12M26 36v8M15 28l6-6 5 4 7-8" class="uik-art-line"/>
+            </svg>
+            <div class="uik-grow">
+              <h3 class="uik-course__title" id="course-3" style="font-size: var(--uik-text-base);">Data Science Kickstart</h3>
+              <p class="uik-course__desc">A short, practical starter guide</p>
+            </div>
+            <div class="uik-course__count"><b>17</b><span>Full</span></div>
+          </div>
+          <div class="ca-course-foot">
+            <div class="uik-progress" role="progressbar" aria-label="Data Science Kickstart 完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="--uik-progress-value: 30%;"><div class="uik-progress__bar"></div></div>
+            <button type="button" class="uik-course__link ca-enroll" data-uik-toast="Data Science Kickstart 名额已满，已加入候补（演示）" data-uik-toast-tone="info" data-uik-toast-title="Waitlist">Enroll <svg class="uik-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </article>
+
+        <article class="uik-course uik-course--coral" aria-labelledby="course-4">
+          <div class="ca-course-main">
+            <svg class="uik-course__art" viewBox="0 0 56 56" aria-hidden="true">
+              <circle cx="25" cy="28" r="15" class="uik-art-soft"/>
+              <circle cx="25" cy="28" r="8" class="uik-art-line"/>
+              <circle cx="25" cy="28" r="2.5" class="uik-art-strong"/>
+              <path d="M38 15l9-8M42 7h5v5" class="uik-art-line"/>
+            </svg>
+            <div class="uik-grow">
+              <h3 class="uik-course__title" id="course-4" style="font-size: var(--uik-text-base);">Audience Insights Workshop</h3>
+              <p class="uik-course__desc">A short, practical starter guide</p>
+            </div>
+            <div class="uik-course__count"><b>21</b><span>Full</span></div>
+          </div>
+          <div class="ca-course-foot">
+            <div class="uik-progress" role="progressbar" aria-label="Audience Insights Workshop 完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--uik-progress-value: 60%;"><div class="uik-progress__bar"></div></div>
+            <button type="button" class="uik-course__link ca-enroll" data-uik-toast="Audience Insights Workshop 名额已满，已加入候补（演示）" data-uik-toast-tone="info" data-uik-toast-title="Waitlist">Enroll <svg class="uik-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 右侧我的学习与计划 -->
+    <aside class="ca-right" aria-label="我的学习与计划">
+      <div class="ca-topbar" style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="返回"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft ca-bell" aria-label="通知（有未读）"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-bell"></use></svg></button>
+        <div class="ca-user">
+          <div>
+            <span class="ca-user__name">Wren Miles</span>
+            <span class="ca-user__role">Student</span>
+          </div>
+          <span class="uik-avatar uik-avatar--sm" role="img" aria-label="Wren Miles">WM</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="ca-section-title" id="ca-right-title" style="margin-bottom: 6px;">My learning</h2>
+        <div class="ca-learn">
+          <span class="uik-tile uik-tile--red" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+          <div class="uik-grow">
+            <div class="ca-learn__title">Audience Insights Workshop</div>
+            <div class="ca-learn__text">Reach the right people with a clearer, sharper message…</div>
+          </div>
+          <div class="uik-ring uik-ring--sm uik-ring--red" style="--uik-ring-value: 53; --uik-ring-size: 44px; --uik-ring-thickness: 4px;" role="img" aria-label="Audience Insights Workshop 进度 53%"><span class="uik-ring__value">53%</span></div>
+        </div>
+        <div class="ca-learn">
+          <span class="uik-tile uik-tile--blue" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+          <div class="uik-grow">
+            <div class="ca-learn__title">The Complete Web…</div>
+            <div class="ca-learn__text">Learn modern web development by shipping small sites…</div>
+          </div>
+          <div class="uik-ring uik-ring--sm uik-ring--blue" style="--uik-ring-value: 75; --uik-ring-size: 44px; --uik-ring-thickness: 4px;" role="img" aria-label="The Complete Web 进度 75%"><span class="uik-ring__value">75%</span></div>
+        </div>
+        <div class="ca-learn">
+          <span class="uik-tile uik-tile--pink" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <div class="uik-grow">
+            <div class="ca-learn__title">Grow a loyal community</div>
+            <div class="ca-learn__text">A short, practical starter guide</div>
+          </div>
+          <div class="uik-ring uik-ring--sm uik-ring--pink" style="--uik-ring-value: 14; --uik-ring-size: 44px; --uik-ring-thickness: 4px;" role="img" aria-label="Grow a loyal community 进度 14%"><span class="uik-ring__value">14%</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ca-planning-head">
+          <h2 class="ca-section-title" id="ca-planning-title">Planning</h2>
+          <div class="uik-row" style="gap: 6px;">
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="上一周"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+            <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--soft" aria-label="下一周"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </div>
+
+        <div class="ca-tabs" role="group" aria-label="计划视图筛选" data-uik-tabs="#ca-plan-panels" style="margin-top: 10px;">
+          <button type="button" class="ca-tab is-active" aria-pressed="true" data-uik-tab="week">This week</button>
+          <button type="button" class="ca-tab" aria-pressed="false" data-uik-tab="next">Next week</button>
+          <button type="button" class="ca-tab" aria-pressed="false" data-uik-tab="month">This Month</button>
+          <button type="button" class="ca-tab" aria-pressed="false" data-uik-tab="year">This Year</button>
+        </div>
+
+        <div id="ca-plan-panels">
+        <div class="uik-week" data-uik-panel="week" style="margin-top: 14px;" role="img" aria-label="本周日程：周三站会、周四回电跟进、周二到周五设计工作坊、周五内容评审、周三导师同步">
+          <div class="uik-week__head" aria-hidden="true">
+            <span></span><span>M</span><span>T</span><span>W</span><span>Th</span><span>F</span><span>Sa</span>
+          </div>
+          <div class="uik-week__body" aria-hidden="true">
+            <div class="uik-week__times"><span>07:00</span><span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div>
+            <div class="uik-week__canvas">
+              <div class="uik-week__block uik-week__block--mint" style="grid-column: 3 / 5; grid-row: 2 / 3;">Standup</div>
+              <div class="uik-week__block uik-week__block--yellow" style="grid-column: 5 / 7; grid-row: 2 / 3;">Follow-up call</div>
+              <div class="uik-week__block uik-week__block--violet" style="grid-column: 2 / 6; grid-row: 3 / 4;">Design workshop</div>
+              <div class="uik-week__block uik-week__block--blue" style="grid-column: 5 / 7; grid-row: 4 / 5;">Content review</div>
+              <div class="uik-week__block uik-week__block--red" style="grid-column: 3 / 5; grid-row: 5 / 6;">Mentor sync</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="uik-week" data-uik-panel="next" hidden style="margin-top: 14px;" role="img" aria-label="下周日程：客户评审、文案截稿、一对一沟通">
+          <div class="uik-week__head" aria-hidden="true"><span></span><span>M</span><span>T</span><span>W</span><span>Th</span><span>F</span><span>Sa</span></div>
+          <div class="uik-week__body" aria-hidden="true">
+            <div class="uik-week__times"><span>07:00</span><span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div>
+            <div class="uik-week__canvas">
+                <div class="uik-week__block uik-week__block--violet" style="grid-column: 2 / 4; grid-row: 2 / 3;">Client review</div>
+                <div class="uik-week__block uik-week__block--yellow" style="grid-column: 4 / 6; grid-row: 3 / 4;">Copy deadline</div>
+                <div class="uik-week__block uik-week__block--mint" style="grid-column: 5 / 7; grid-row: 5 / 6;">1:1 catch-up</div>
+            </div>
+          </div>
+        </div>
+        <div class="uik-week" data-uik-panel="month" hidden style="margin-top: 14px;" role="img" aria-label="本月日程：冲刺规划、演示日、回顾会">
+          <div class="uik-week__head" aria-hidden="true"><span></span><span>M</span><span>T</span><span>W</span><span>Th</span><span>F</span><span>Sa</span></div>
+          <div class="uik-week__body" aria-hidden="true">
+            <div class="uik-week__times"><span>07:00</span><span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div>
+            <div class="uik-week__canvas">
+                <div class="uik-week__block uik-week__block--blue" style="grid-column: 2 / 5; grid-row: 2 / 3;">Sprint planning</div>
+                <div class="uik-week__block uik-week__block--red" style="grid-column: 4 / 7; grid-row: 4 / 5;">Demo day</div>
+                <div class="uik-week__block uik-week__block--mint" style="grid-column: 2 / 4; grid-row: 5 / 6;">Retro</div>
+            </div>
+          </div>
+        </div>
+        <div class="uik-week" data-uik-panel="year" hidden style="margin-top: 14px;" role="img" aria-label="年度日程：季度复盘、路线图刷新">
+          <div class="uik-week__head" aria-hidden="true"><span></span><span>M</span><span>T</span><span>W</span><span>Th</span><span>F</span><span>Sa</span></div>
+          <div class="uik-week__body" aria-hidden="true">
+            <div class="uik-week__times"><span>07:00</span><span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span></div>
+            <div class="uik-week__canvas">
+                <div class="uik-week__block uik-week__block--violet" style="grid-column: 3 / 6; grid-row: 2 / 3;">Q3 review</div>
+                <div class="uik-week__block uik-week__block--mint" style="grid-column: 4 / 7; grid-row: 4 / 5;">Roadmap refresh</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <p class="uik-caption" style="text-align: center; margin-top: 16px;">Lilac UI Kit · 课程活动模板（参考图 4）</p>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>

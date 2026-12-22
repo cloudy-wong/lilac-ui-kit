@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 组件图鉴：基础组件、复合组件、交互行为与状态示例">
+  <title>组件 · Lilac UI Kit</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <link rel="stylesheet" href="preview.css">
+  <style>
+    .cg-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .cg-full { grid-column: 1 / -1; }
+    .cg-panel-copy { font-size: var(--uik-text-sm); color: var(--uik-text-muted); }
+    @media (max-width: 720px) { .cg-form-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="pv">
+  <header class="pv-header">
+    <div class="pv-header__inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand__mark" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        Lilac UI Kit
+      </a>
+      <nav class="pv-nav" aria-label="文档导航">
+        <a href="index.html">总览</a>
+        <a href="foundations.html">设计规范</a>
+        <a class="is-active" href="components.html" aria-current="page">组件</a>
+        <a href="theme-lab.html">主题工作台</a>
+      </nav>
+      <div class="uik-dock pv-dock" role="group" aria-label="主题与显示模式切换">
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+        <span class="uik-dock__sep" aria-hidden="true"></span>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pv-main">
+    <section class="pv-hero pv-hero--compact" aria-labelledby="cg-title">
+      <span class="pv-hero__eyebrow">Components</span>
+      <h1 class="pv-hero__title" id="cg-title" style="font-size: clamp(var(--uik-text-3xl), 4vw, var(--uik-text-4xl));">组件图鉴</h1>
+      <p class="pv-hero__text">所有示例都是真实可交互的：点击按钮、切换标签、打开弹窗或菜单、触发 Toast，再切换主题 / 深浅模式观察令牌联动。完整类名与 API 见 <code>COMPONENTS.md</code>。</p>
+    </section>
+
+    <!-- ============ 1. 按钮与操作 ============ -->
+    <section class="pv-section" id="actions" aria-labelledby="cg-actions-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-actions-title">按钮与操作</h2>
+          <p class="pv-section__sub"><code>.uik-btn</code> 默认即主按钮（胶囊）；搭配 <code>--soft</code> / <code>--secondary</code> / <code>--ghost</code> / <code>--dark</code> / <code>--danger</code> 与 <code>--sm</code> / <code>--lg</code> 使用。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-label">变体</div>
+        <div class="pv-row">
+          <button type="button" class="uik-btn" data-uik-toast="主按钮被点击" data-uik-toast-tone="success">主要按钮</button>
+          <button type="button" class="uik-btn uik-btn--soft">Soft</button>
+          <button type="button" class="uik-btn uik-btn--secondary">Secondary</button>
+          <button type="button" class="uik-btn uik-btn--ghost">Ghost</button>
+          <button type="button" class="uik-btn uik-btn--dark">Dark</button>
+          <button type="button" class="uik-btn uik-btn--danger">Danger</button>
+          <button type="button" class="uik-btn" disabled>Disabled</button>
+        </div>
+        <div class="pv-label">尺寸与图标</div>
+        <div class="pv-row">
+          <button type="button" class="uik-btn uik-btn--sm">Small</button>
+          <button type="button" class="uik-btn">Default</button>
+          <button type="button" class="uik-btn uik-btn--lg">Large</button>
+          <button type="button" class="uik-btn uik-btn--rounded"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>圆角方形</button>
+          <button type="button" class="uik-btn uik-btn--soft"><svg class="uik-icon" aria-hidden="true"><use href="#i-download"></use></svg>带图标</button>
+          <button type="button" class="uik-btn uik-btn--secondary uik-btn--square" aria-label="编辑"><svg class="uik-icon" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+        </div>
+        <div class="pv-label">图标按钮 .uik-iconbtn</div>
+        <div class="pv-row">
+          <button type="button" class="uik-iconbtn" aria-label="默认图标按钮"><svg class="uik-icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--primary" aria-label="主图标按钮"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="柔和图标按钮"><svg class="uik-icon" aria-hidden="true"><use href="#i-bell"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--dark" aria-label="深色图标按钮"><svg class="uik-icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--ghost" aria-label="幽灵图标按钮"><svg class="uik-icon" aria-hidden="true"><use href="#i-more"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm" aria-label="小号图标按钮"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          <button type="button" class="uik-iconbtn uik-iconbtn--lg" aria-label="大号图标按钮"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+          <a class="uik-link" href="foundations.html">文字链接 .uik-link</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 表单 ============ -->
+    <section class="pv-section" id="forms" aria-labelledby="cg-forms-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-forms-title">表单与输入</h2>
+          <p class="pv-section__sub">输入框、文本域、下拉、搜索、选择控件都带清晰的 focus 可见环；标签通过 <code>for</code> 绑定，错误态同时提供文字说明。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="cg-form-grid">
+          <div class="uik-field">
+            <label class="uik-label" for="cg-name">项目名称</label>
+            <input class="uik-input" id="cg-name" type="text" placeholder="例如：Landing page redesign" aria-describedby="cg-name-help">
+            <span class="uik-help" id="cg-name-help">显示在项目列表与通知里。</span>
+          </div>
+          <div class="uik-field">
+            <label class="uik-label" for="cg-mail">邮箱</label>
+            <input class="uik-input uik-input--error" id="cg-mail" type="email" value="not-an-email" aria-invalid="true" aria-describedby="cg-mail-err">
+            <span class="uik-error" id="cg-mail-err">请输入有效的邮箱地址。</span>
+          </div>
+          <div class="uik-field">
+            <label class="uik-label" for="cg-role">角色</label>
+            <div class="uik-select-wrap">
+              <select class="uik-select" id="cg-role">
+                <option>Product designer</option>
+                <option>Frontend developer</option>
+                <option>Project manager</option>
+              </select>
+              <svg class="uik-icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            </div>
+          </div>
+          <div class="uik-field">
+            <label class="uik-label" for="cg-search">搜索</label>
+            <label class="uik-search" style="height: 42px;">
+              <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input class="uik-search__input" id="cg-search" type="search" placeholder="Search components…">
+              <span class="uik-search__kbd">/</span>
+            </label>
+          </div>
+          <div class="uik-field cg-full">
+            <label class="uik-label" for="cg-note">备注</label>
+            <textarea class="uik-textarea" id="cg-note" placeholder="补充项目背景、交付范围或验收标准…"></textarea>
+          </div>
+          <div class="uik-field">
+            <span class="uik-label">复选与单选</span>
+            <div class="pv-row" style="gap: 18px;">
+              <label class="uik-check"><input type="checkbox" checked><span class="uik-check__box"></span>Email updates</label>
+              <label class="uik-check"><input type="checkbox"><span class="uik-check__box"></span>Weekly digest</label>
+              <label class="uik-check"><input type="checkbox" checked disabled><span class="uik-check__box"></span>Disabled</label>
+            </div>
+            <div class="pv-row" style="gap: 18px;">
+              <label class="uik-radio"><input type="radio" name="cg-plan" checked><span class="uik-radio__dot"></span>Monthly</label>
+              <label class="uik-radio"><input type="radio" name="cg-plan"><span class="uik-radio__dot"></span>Yearly</label>
+            </div>
+          </div>
+          <div class="uik-field">
+            <span class="uik-label">开关 .uik-switch</span>
+            <div class="pv-row" style="gap: 18px;">
+              <label class="uik-switch"><input type="checkbox" checked><span class="uik-switch__track"></span>桌面通知</label>
+              <label class="uik-switch"><input type="checkbox"><span class="uik-switch__track"></span>深色模式跟随系统</label>
+              <label class="uik-switch"><input type="checkbox" disabled><span class="uik-switch__track"></span>Disabled</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. 展示元素 ============ -->
+    <section class="pv-section" id="display" aria-labelledby="cg-display-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-display-title">徽标、头像、进度与占位</h2>
+          <p class="pv-section__sub">小元素决定"精致感"：彩色胶囊只做点缀，头像统一圆角与描边，进度条 / 环用 <code>--uik-progress-value</code> 与 <code>--uik-ring-value</code> 驱动。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-label">Badge（小号大写）/ Chip（常规胶囊）</div>
+        <div class="pv-row">
+          <span class="uik-badge uik-badge--primary">Primary</span>
+          <span class="uik-badge uik-badge--mint">Completed</span>
+          <span class="uik-badge uik-badge--orange">Intermediate</span>
+          <span class="uik-badge uik-badge--pink">High</span>
+          <span class="uik-badge uik-badge--yellow">Beta</span>
+          <span class="uik-badge uik-badge--red">Overdue</span>
+          <span class="uik-badge uik-badge--blue">Info</span>
+          <span class="uik-badge uik-badge--violet">Design</span>
+          <span class="uik-badge">Neutral</span>
+        </div>
+        <div class="pv-row">
+          <span class="uik-chip uik-chip--primary"><span class="uik-chip__dot"></span>On track</span>
+          <span class="uik-chip uik-chip--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check"></use></svg>Completed</span>
+          <span class="uik-chip uik-chip--orange">At risk</span>
+          <span class="uik-chip uik-chip--pink">Motion design</span>
+          <span class="uik-chip uik-chip--blue">Beginner</span>
+          <span class="uik-chip uik-chip--yellow">In review</span>
+          <span class="uik-chip uik-chip--outline">Outline</span>
+          <span class="uik-chip uik-chip--lg uik-chip--violet">Large chip</span>
+        </div>
+        <div class="pv-label">Avatar / AvatarGroup</div>
+        <div class="pv-row" style="gap: 16px;">
+          <span class="uik-avatar uik-avatar--xs">XS</span>
+          <span class="uik-avatar uik-avatar--sm">SM</span>
+          <span class="uik-avatar">MD</span>
+          <span class="uik-avatar uik-avatar--lg uik-avatar--ring">LG</span>
+          <span class="uik-avatar uik-avatar--xl uik-avatar--solid">XL</span>
+          <div class="uik-avatar-group" role="img" aria-label="成员头像组">
+            <span class="uik-avatar uik-avatar--sm">AK</span>
+            <span class="uik-avatar uik-avatar--sm">MJ</span>
+            <span class="uik-avatar uik-avatar--sm">RL</span>
+            <span class="uik-avatar-group__more">+2</span>
+          </div>
+        </div>
+        <div class="pv-label">Tile 图标底</div>
+        <div class="pv-row">
+          <span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-palette"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--orange"><svg class="uik-icon" aria-hidden="true"><use href="#i-zap"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--pink"><svg class="uik-icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--blue"><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--yellow"><svg class="uik-icon" aria-hidden="true"><use href="#i-star"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--red"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--neutral"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+          <span class="uik-tile uik-tile--sm uik-tile--solid"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        </div>
+        <div class="pv-label">ProgressBar（sm / 默认 / lg）</div>
+        <div class="pv-col" style="max-width: 560px;">
+          <div class="uik-progress uik-progress--sm" role="progressbar" aria-label="progress 30%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="--uik-progress-value: 30%;"><div class="uik-progress__bar"></div></div>
+          <div class="uik-progress" role="progressbar" aria-label="progress 64%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--uik-progress-value: 64%;"><div class="uik-progress__bar"></div></div>
+          <div class="uik-progress uik-progress--lg uik-progress--mint" role="progressbar" aria-label="progress 86%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" style="--uik-progress-value: 86%;"><div class="uik-progress__bar"></div></div>
+          <div class="uik-progress uik-progress--orange" role="progressbar" aria-label="progress 45%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" style="--uik-progress-value: 45%;"><div class="uik-progress__bar"></div></div>
+          <div class="uik-progress uik-progress--pink" role="progressbar" aria-label="progress 72%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--uik-progress-value: 72%;"><div class="uik-progress__bar"></div></div>
+          <div class="uik-progress uik-progress--blue" role="progressbar" aria-label="progress 50%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--uik-progress-value: 50%;"><div class="uik-progress__bar"></div></div>
+        </div>
+        <div class="pv-label">ProgressRing</div>
+        <div class="pv-row" style="gap: 18px;">
+          <div class="uik-ring" style="--uik-ring-value: 72;" role="img" aria-label="72%"><span class="uik-ring__value">72%</span></div>
+          <div class="uik-ring uik-ring--sm uik-ring--mint" style="--uik-ring-value: 90;" role="img" aria-label="90%"><span class="uik-ring__value">90%</span></div>
+          <div class="uik-ring uik-ring--red" style="--uik-ring-value: 65;" role="img" aria-label="65%"><span class="uik-ring__value">65%</span></div>
+          <div class="uik-ring uik-ring--pink" style="--uik-ring-value: 40;" role="img" aria-label="40%"><span class="uik-ring__value">40%</span></div>
+          <div class="uik-ring uik-ring--orange uik-ring--lg" style="--uik-ring-value: 25;" role="img" aria-label="25%"><span class="uik-ring__value">25%</span></div>
+        </div>
+        <div class="pv-label">Skeleton / Tooltip / Divider</div>
+        <div class="pv-row" style="align-items: flex-start; gap: 18px;">
+          <div class="uik-card" style="width: 240px; padding: 16px; display: grid; gap: 10px;">
+            <span class="uik-skeleton uik-skeleton--title"></span>
+            <span class="uik-skeleton uik-skeleton--text"></span>
+            <span class="uik-skeleton uik-skeleton--text" style="width: 70%;"></span>
+            <span class="uik-skeleton uik-skeleton--block" style="height: 56px;"></span>
+          </div>
+          <div class="pv-col">
+            <div class="pv-row">
+              <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm" data-uik-tip="向上弹出的提示">悬停查看 Tooltip</button>
+              <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="帮助" data-uik-tip="图标按钮也可加提示"><svg class="uik-icon" aria-hidden="true"><use href="#i-info"></use></svg></button>
+            </div>
+            <hr class="uik-divider">
+            <p class="pv-note">Divider 分隔线：<code>.uik-divider</code>（浅）/ <code>.uik-divider--strong</code>（深）。</p>
+            <hr class="uik-divider uik-divider--strong">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. 导航 ============ -->
+    <section class="pv-section" id="navigation" aria-labelledby="cg-nav-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-nav-title">导航与折叠</h2>
+          <p class="pv-section__sub">标签页由 <code>data-uik-tabs</code> 驱动，面板用 <code>data-uik-panel</code> 对应；下拉菜单点击外部或按 Esc 关闭。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-label">Tabs（可点击切换）</div>
+        <div data-uik-tabs>
+          <div class="uik-tabs" role="tablist" aria-label="示例标签页">
+            <button type="button" class="uik-tab is-active" id="cg-tab-overview" role="tab" aria-selected="true" aria-controls="cg-panel-overview" data-uik-tab="overview">Overview</button>
+            <button type="button" class="uik-tab" id="cg-tab-activity" role="tab" aria-selected="false" aria-controls="cg-panel-activity" tabindex="-1" data-uik-tab="activity">Activity</button>
+            <button type="button" class="uik-tab" id="cg-tab-settings" role="tab" aria-selected="false" aria-controls="cg-panel-settings" tabindex="-1" data-uik-tab="settings">Settings</button>
+          </div>
+          <div class="uik-card uik-card--soft" style="margin-top: 10px; box-shadow: none;">
+            <div id="cg-panel-overview" role="tabpanel" aria-labelledby="cg-tab-overview" tabindex="0" data-uik-panel="overview" class="cg-panel-copy">Overview 面板：组件库的整体进度与负责人。</div>
+            <div id="cg-panel-activity" role="tabpanel" aria-labelledby="cg-tab-activity" tabindex="0" data-uik-panel="activity" class="cg-panel-copy" hidden>Activity 面板：最近 7 天的评审与提交记录。</div>
+            <div id="cg-panel-settings" role="tabpanel" aria-labelledby="cg-tab-settings" tabindex="0" data-uik-panel="settings" class="cg-panel-copy" hidden>Settings 面板：通知频率、默认主题与导出选项。</div>
+          </div>
+        </div>
+        <div class="pv-label">Segmented / Breadcrumb / Pagination</div>
+        <div class="pv-row" style="gap: 18px;">
+          <div class="uik-segmented" role="group" aria-label="周期切换">
+            <button type="button" class="uik-segmented__item is-active">Day</button>
+            <button type="button" class="uik-segmented__item">Week</button>
+            <button type="button" class="uik-segmented__item">Month</button>
+          </div>
+          <nav class="uik-breadcrumb" aria-label="面包屑">
+            <a href="index.html">Home</a><span class="uik-breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="components.html">Components</a><span class="uik-breadcrumb__sep" aria-hidden="true">/</span>
+            <span aria-current="page">Navigation</span>
+          </nav>
+          <div class="uik-pagination" role="group" aria-label="分页">
+            <button type="button" class="uik-page" disabled aria-label="上一页"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="uik-page is-active" aria-current="page">1</button>
+            <button type="button" class="uik-page">2</button>
+            <button type="button" class="uik-page">3</button>
+            <button type="button" class="uik-page" aria-label="下一页"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="pv-label">Dropdown / Accordion</div>
+        <div class="pv-row" style="align-items: flex-start; gap: 24px;">
+          <div class="uik-dropdown">
+            <button type="button" class="uik-btn uik-btn--secondary" data-uik-dropdown-toggle aria-haspopup="menu" aria-expanded="false">更多操作<svg class="uik-icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="uik-menu uik-menu--left" role="menu">
+              <div class="uik-menu__label">Actions</div>
+              <button type="button" class="uik-menu__item" role="menuitem"><svg class="uik-icon" aria-hidden="true"><use href="#i-edit"></use></svg>Edit project</button>
+              <button type="button" class="uik-menu__item" role="menuitem"><svg class="uik-icon" aria-hidden="true"><use href="#i-external"></use></svg>Open in new tab</button>
+              <div class="uik-menu__sep"></div>
+              <button type="button" class="uik-menu__item uik-menu__item--danger" role="menuitem"><svg class="uik-icon" aria-hidden="true"><use href="#i-trash"></use></svg>Delete</button>
+            </div>
+          </div>
+          <div style="flex: 1; min-width: 260px;">
+            <details class="uik-acc" open>
+              <summary>如何覆盖主题颜色？</summary>
+              <div class="uik-acc__body">改 <code>tokens/tokens.json</code> 后运行 <code>python tools/build_tokens.py</code>；或在页面里写覆盖变量，详见主题工作台。</div>
+            </details>
+            <details class="uik-acc">
+              <summary>能否不用 JavaScript？</summary>
+              <div class="uik-acc__body">可以。样式层完全不依赖 JS；仅菜单、弹窗、Toast、主题切换等交互需要 <code>components.js</code>。</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. 反馈与浮层 ============ -->
+    <section class="pv-section" id="feedback" aria-labelledby="cg-feedback-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-feedback-title">反馈与浮层</h2>
+          <p class="pv-section__sub">Alert 做内联提示，Toast 做轻量结果反馈，Modal 做阻塞式确认；Empty 用于没有数据时的引导。</p>
+        </div>
+      </div>
+      <div class="pv-demo">
+        <div class="pv-label">Alert</div>
+        <div class="pv-grid-2">
+          <div class="uik-alert"><svg class="uik-icon" aria-hidden="true"><use href="#i-info"></use></svg><div class="uik-grow"><div class="uik-alert__title">提示</div><div class="uik-alert__text">草稿会自动保存在本地。</div></div><button type="button" class="uik-alert__close" aria-label="关闭提示" data-uik-dismiss><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+          <div class="uik-alert uik-alert--success"><svg class="uik-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><div class="uik-grow"><div class="uik-alert__title">已完成</div><div class="uik-alert__text">主题令牌已重新生成并通过校验。</div></div></div>
+          <div class="uik-alert uik-alert--warning"><svg class="uik-icon" aria-hidden="true"><use href="#i-alert"></use></svg><div class="uik-grow"><div class="uik-alert__title">注意</div><div class="uik-alert__text">这个组件将在 v2 调整 API。</div></div></div>
+          <div class="uik-alert uik-alert--danger"><svg class="uik-icon" aria-hidden="true"><use href="#i-alert"></use></svg><div class="uik-grow"><div class="uik-alert__title">出错了</div><div class="uik-alert__text">文件不存在或路径不是相对路径。</div></div></div>
+        </div>
+        <div class="pv-grid-2">
+          <div class="uik-empty">
+            <span class="uik-empty__art"><svg class="uik-icon uik-icon--lg" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+            <div class="uik-empty__title">还没有项目</div>
+            <p class="uik-empty__text">创建第一个项目，或从模板库中挑选一个开始。</p>
+            <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建示例项目" data-uik-toast-tone="success" data-uik-toast-title="New project"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg>New project</button>
+          </div>
+          <div class="pv-col" style="align-content: center;">
+            <div class="pv-label">Toast 与 Modal</div>
+            <div class="pv-row">
+              <button type="button" class="uik-btn uik-btn--soft uik-btn--sm" data-uik-toast="已保存到本地草稿" data-uik-toast-tone="success" data-uik-toast-title="Saved">成功 Toast</button>
+              <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm" data-uik-toast="主题偏好会在下次打开时继续生效" data-uik-toast-tone="info" data-uik-toast-title="Tip">信息 Toast</button>
+              <button type="button" class="uik-btn uik-btn--danger uik-btn--sm" data-uik-toast="导入失败：令牌文件格式不正确" data-uik-toast-tone="danger" data-uik-toast-title="Import failed">错误 Toast</button>
+            </div>
+            <div class="pv-row">
+              <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm" data-uik-modal-open="#cg-modal"><svg class="uik-icon" aria-hidden="true"><use href="#i-lock"></use></svg>打开 Modal</button>
+              <span class="pv-note">点击遮罩、按 Esc 或点"取消"均可关闭。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. 数据展示 ============ -->
+    <section class="pv-section" id="data" aria-labelledby="cg-data-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-data-title">数据展示</h2>
+          <p class="pv-section__sub">Stat 指标、Card、Table、List 与 StatCard 组合出仪表盘的数据层。</p>
+        </div>
+      </div>
+      <div class="pv-grid-2">
+        <div class="pv-demo">
+          <div class="pv-label">Stat / StatCard</div>
+          <div class="pv-grid-2">
+            <article class="uik-statcard">
+              <div class="uik-statcard__head"><span class="uik-statcard__label">Active projects</span><span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></span></div>
+              <div class="uik-statcard__value">12</div>
+              <div class="uik-statcard__meta"><span class="uik-statcard__trend"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>+2</span> this week</div>
+            </article>
+            <article class="uik-statcard">
+              <div class="uik-statcard__head"><span class="uik-statcard__label">Tasks completed</span><span class="uik-tile uik-tile--sm uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span></div>
+              <div class="uik-statcard__value">86<span class="uik-statcard__unit">%</span></div>
+              <div class="uik-statcard__meta">34 of 40 tasks done</div>
+            </article>
+          </div>
+          <div class="pv-grid-3">
+            <div class="uik-card uik-card--soft" style="box-shadow: none;"><div class="uik-stat"><span class="uik-stat__label">Total</span><span class="uik-stat__value">26</span></div></div>
+            <div class="uik-card uik-card--soft" style="box-shadow: none;"><div class="uik-stat"><span class="uik-stat__label">Completed</span><span class="uik-stat__value">2</span><span class="uik-stat__delta">+1 today</span></div></div>
+            <div class="uik-card uik-card--soft" style="box-shadow: none;"><div class="uik-stat"><span class="uik-stat__label">Overdue</span><span class="uik-stat__value">3</span><span class="uik-stat__delta uik-stat__delta--down">+2 vs last week</span></div></div>
+          </div>
+        </div>
+        <div class="pv-demo">
+          <div class="pv-label">Table</div>
+          <div class="uik-table-wrap">
+            <table class="uik-table">
+              <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" class="uik-table__num">Progress</th></tr></thead>
+              <tbody>
+                <tr><td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">AK</span><span class="uik-strong">Design system</span></div></td><td><span class="uik-chip uik-chip--mint"><span class="uik-chip__dot"></span>On track</span></td><td class="uik-table__num">72%</td></tr>
+                <tr><td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">MJ</span><span class="uik-strong">Mobile onboarding</span></div></td><td><span class="uik-chip uik-chip--orange">At risk</span></td><td class="uik-table__num">40%</td></tr>
+                <tr><td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">RL</span><span class="uik-strong">Landing page</span></div></td><td><span class="uik-chip uik-chip--primary">In review</span></td><td class="uik-table__num">88%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pv-label">List</div>
+          <div class="uik-list">
+            <div class="uik-listitem">
+              <span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div class="uik-listitem__main"><span class="uik-listitem__title">Team meeting</span><span class="uik-listitem__meta">12:00 – 12:30 · UI/UX design</span></div>
+              <div class="uik-listitem__trail"><span class="uik-badge uik-badge--primary">Today</span></div>
+            </div>
+            <div class="uik-listitem">
+              <span class="uik-tile uik-tile--sm uik-tile--blue"><svg class="uik-icon" aria-hidden="true"><use href="#i-graduation"></use></svg></span>
+              <div class="uik-listitem__main"><span class="uik-listitem__title">Meeting with new client</span><span class="uik-listitem__meta">12:30 – 01:30 PM · Job interview</span></div>
+              <div class="uik-listitem__trail"><span class="uik-caption">Room 19P</span></div>
+            </div>
+            <div class="uik-listitem">
+              <span class="uik-tile uik-tile--sm uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <div class="uik-listitem__main"><span class="uik-listitem__title">Design review passed</span><span class="uik-listitem__meta">Overview 页面通过评审</span></div>
+              <div class="uik-listitem__trail"><span class="uik-caption">Yesterday</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. 复合组件 ============ -->
+    <section class="pv-section" id="composites" aria-labelledby="cg-comp-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="cg-comp-title">复合组件</h2>
+          <p class="pv-section__sub">由基础组件组合出的业务块；更多真实布局见 <a class="uik-link" href="index.html#templates">页面模板</a>。</p>
+        </div>
+      </div>
+
+      <div class="pv-demo pv-demo--tint">
+        <div class="pv-label">ProgressCard / RingStat</div>
+        <div class="pv-grid-3">
+          <article class="uik-progresscard">
+            <div class="uik-progresscard__head"><span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span><button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="更多"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button></div>
+            <div><h3 class="uik-progresscard__title">Starter English Foundations</h3><p class="uik-progresscard__sub">6 of 7 units completed</p></div>
+            <div class="uik-progress" role="progressbar" aria-label="学习进度 86%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" style="--uik-progress-value: 86%;"><div class="uik-progress__bar"></div></div>
+            <div class="uik-progresscard__foot"><span>Progress</span><span>86%</span></div>
+          </article>
+          <article class="uik-progresscard uik-progresscard--orange">
+            <div class="uik-progresscard__head"><span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg></span><button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="更多"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button></div>
+            <div><h3 class="uik-progresscard__title">Everyday English Essentials</h3><p class="uik-progresscard__sub">4 of 12 units completed</p></div>
+            <div class="uik-progress" role="progressbar" aria-label="学习进度 32%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" style="--uik-progress-value: 32%;"><div class="uik-progress__bar"></div></div>
+            <div class="uik-progresscard__foot"><span>Progress</span><span>32%</span></div>
+          </article>
+          <article class="uik-progresscard uik-progresscard--pink">
+            <div class="uik-progresscard__head"><span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="更多"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button></div>
+            <div><h3 class="uik-progresscard__title">From Novice to Confident Speaker</h3><p class="uik-progresscard__sub">1 of 20 units completed</p></div>
+            <div class="uik-progress" role="progressbar" aria-label="学习进度 5%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" style="--uik-progress-value: 5%;"><div class="uik-progress__bar"></div></div>
+            <div class="uik-progresscard__foot"><span>Progress</span><span>5%</span></div>
+          </article>
+        </div>
+        <div class="pv-grid-3">
+          <div class="uik-ringstat">
+            <div class="uik-ring uik-ring--sm uik-ring--mint" style="--uik-ring-value: 90;" role="img" aria-label="90%"><span class="uik-ring__value">90%</span></div>
+            <div><div class="uik-ringstat__label">Data research</div><div class="uik-ringstat__caption">5/5 done · All caught up</div></div>
+          </div>
+          <div class="uik-ringstat">
+            <div class="uik-ring uik-ring--sm uik-ring--red" style="--uik-ring-value: 65;" role="img" aria-label="65%"><span class="uik-ring__value">65%</span></div>
+            <div><div class="uik-ringstat__label">UX/UI design</div><div class="uik-ringstat__caption">3/5 done · 2 assignments left</div></div>
+          </div>
+          <div class="uik-ringstat">
+            <div class="uik-ring uik-ring--sm uik-ring--blue" style="--uik-ring-value: 40;" role="img" aria-label="40%"><span class="uik-ring__value">40%</span></div>
+            <div><div class="uik-ringstat__label">Content writing</div><div class="uik-ringstat__caption">2/5 done · On track</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pv-demo">
+        <div class="pv-label">Course / Upgrade</div>
+        <div class="pv-grid-3">
+          <article class="uik-course uik-course--blue">
+            <div class="uik-course__head">
+              <div><h3 class="uik-course__title">Launch a standout community page</h3><p class="uik-course__desc">A short, practical starter guide</p></div>
+              <div class="uik-course__count"><b>12</b><span>Enrolled</span></div>
+            </div>
+            <div class="uik-course__foot">
+              <div class="uik-progress" role="progressbar" aria-label="完成度 72%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--uik-progress-value: 72%;"><div class="uik-progress__bar"></div></div>
+              <button type="button" class="uik-course__link" data-uik-toast="已报名课程（演示）" data-uik-toast-tone="success" data-uik-toast-title="Enroll">Enroll <svg class="uik-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            </div>
+          </article>
+          <article class="uik-course uik-course--yellow">
+            <div class="uik-course__head">
+              <div><h3 class="uik-course__title">Data Science Kickstart</h3><p class="uik-course__desc">A short, practical starter guide</p></div>
+              <div class="uik-course__count"><b>17</b><span>Full</span></div>
+            </div>
+            <div class="uik-course__foot">
+              <div class="uik-progress" role="progressbar" aria-label="完成度 30%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="--uik-progress-value: 30%;"><div class="uik-progress__bar"></div></div>
+              <button type="button" class="uik-course__link" data-uik-toast="名额已满，已加入候补" data-uik-toast-tone="info" data-uik-toast-title="Waitlist">Enroll <svg class="uik-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            </div>
+          </article>
+          <section class="uik-upgrade" aria-label="Go premium 推广卡">
+            <svg class="uik-upgrade__art" viewBox="0 0 96 72" role="img" aria-label="礼盒插画">
+              <rect x="18" y="28" width="60" height="34" rx="8" class="uik-art-soft"/>
+              <rect x="42" y="28" width="12" height="34" class="uik-art-strong"/>
+              <rect x="14" y="20" width="68" height="12" rx="6" class="uik-art-strong"/>
+              <path d="M48 20c-6-14-22-12-18-2 2 5 10 4 18 2Zm0 0c6-14 22-12 18-2-2 5-10 4-18 2Z" class="uik-art-line"/>
+            </svg>
+            <h3 class="uik-upgrade__title">Go premium!</h3>
+            <p class="uik-upgrade__text">Unlock more templates, advanced checks and priority support</p>
+            <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="高级版权益预览（演示）" data-uik-toast-tone="success" data-uik-toast-title="Go premium">Find out more</button>
+          </section>
+        </div>
+      </div>
+
+      <div class="pv-demo">
+        <div class="pv-label">Event / Notification / AddZone</div>
+        <div class="pv-grid-3">
+          <article class="uik-event">
+            <div class="uik-event__head"><span class="uik-event__type"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg>Webinar</span><span class="uik-event__date">Tu, 25.03</span></div>
+            <p class="uik-event__text">How to read a clinical paper critically and bring evidence into daily practice.</p>
+            <button type="button" class="uik-event__btn" data-uik-toast="Webinar 将于 12:30 开始" data-uik-toast-title="My Events"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>Start at 12:30</button>
+          </article>
+          <article class="uik-event uik-event--yellow">
+            <div class="uik-event__head"><span class="uik-event__type"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg>Task</span><span class="uik-event__date">Th, 27.03</span></div>
+            <p class="uik-event__text">Compare leading global health challenges: infectious disease, chronic illness and access to care.</p>
+          </article>
+          <div class="uik-card uik-card--soft" style="box-shadow: none; display: grid; gap: 6px; align-content: start;">
+            <div class="uik-notif uik-notif--active">
+              <span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+              <div class="uik-grow"><div class="uik-notif__title">Upcoming event</div><div class="uik-notif__text">Design critique · 120 min</div></div>
+            </div>
+            <div class="uik-notif">
+              <span class="uik-tile uik-tile--sm uik-tile--orange"><svg class="uik-icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+              <div class="uik-grow"><div class="uik-notif__title">Message · Product design</div><div class="uik-notif__text">Eric: 新版界面稿已更新。</div></div>
+            </div>
+            <button type="button" class="uik-addzone" data-uik-toast="已创建新的任务草稿" data-uik-toast-tone="success" data-uik-toast-title="Assignment">
+              <span class="uik-addzone__plus"><svg class="uik-icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>Add new assignment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pv-demo pv-demo--tint">
+        <div class="pv-label">Article / CalendarStrip</div>
+        <div class="pv-grid-2">
+          <article class="uik-article">
+            <div class="uik-article__cover" aria-hidden="true">
+              <svg viewBox="0 0 260 140">
+                <ellipse cx="130" cy="120" rx="86" ry="10" class="uik-art-soft"/>
+                <rect x="54" y="22" width="88" height="64" rx="22" class="uik-art-surface uik-art-line"/>
+                <text x="98" y="68" text-anchor="middle" font-size="36" font-weight="800" class="uik-art-strong">?</text>
+                <circle cx="178" cy="72" r="30" class="uik-art-strong"/>
+                <path d="M162 72c3-10 12-15 22-13" class="uik-art-line" style="stroke: var(--uik-surface);"/>
+              </svg>
+            </div>
+            <div class="uik-article__body">
+              <h3 class="uik-article__title">Building Vocabulary: Five Habits for Words That Stick</h3>
+              <div class="uik-article__meta"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg><span>Technique · 5 min read</span></div>
+            </div>
+          </article>
+          <div class="uik-card">
+            <div class="uik-calstrip__head">
+              <h3 class="uik-card__title">March 2024</h3>
+              <div class="uik-calstrip__nav">
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm" aria-label="上个月"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm" aria-label="下个月"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+            <div class="uik-calstrip__days" role="group" aria-label="本周日期">
+              <a class="uik-calstrip__day" href="#composites"><span>Mon</span><b>23</b></a>
+              <a class="uik-calstrip__day" href="#composites"><span>Tue</span><b>24</b></a>
+              <a class="uik-calstrip__day" href="#composites"><span>Wed</span><b>25</b></a>
+              <a class="uik-calstrip__day is-active" href="#composites" aria-current="date"><span>Thu</span><b>26</b></a>
+              <a class="uik-calstrip__day" href="#composites"><span>Fri</span><b>27</b></a>
+              <a class="uik-calstrip__day" href="#composites"><span>Sat</span><b>28</b></a>
+              <a class="uik-calstrip__day" href="#composites"><span>Sun</span><b>29</b></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="pv-footer">Lilac UI Kit · 组件图鉴 · 完整 API 与可复制片段见 COMPONENTS.md</p>
+  </main>
+
+  <!-- 组件演示用 Modal -->
+  <div class="uik-modal" id="cg-modal" role="dialog" aria-modal="true" aria-labelledby="cg-modal-title" hidden>
+    <div class="uik-modal__backdrop" data-uik-modal-close></div>
+    <div class="uik-modal__dialog">
+      <div class="uik-modal__head">
+        <h2 class="uik-modal__title" id="cg-modal-title">确认发布这个版本？</h2>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-modal-close aria-label="关闭弹窗"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <p class="uik-modal__text">发布后会生成 CHANGELOG 条目并更新主题预设。你可以随时回滚到上一版本。</p>
+      <div class="uik-modal__foot">
+        <button type="button" class="uik-btn uik-btn--secondary" data-uik-modal-close>取消</button>
+        <button type="button" class="uik-btn" data-uik-modal-close data-uik-autofocus data-uik-toast="v1.0.0 已发布（演示）" data-uik-toast-tone="success" data-uik-toast-title="Published">确认发布</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>

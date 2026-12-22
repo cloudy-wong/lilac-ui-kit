@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 开发套件预览站：总览、规范、组件与主题工作台">
+  <title>Lilac UI Kit · 总览</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body class="pv">
+  <header class="pv-header">
+    <div class="pv-header__inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand__mark" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        Lilac UI Kit
+      </a>
+      <nav class="pv-nav" aria-label="文档导航">
+        <a class="is-active" href="index.html" aria-current="page">总览</a>
+        <a href="foundations.html">设计规范</a>
+        <a href="components.html">组件</a>
+        <a href="theme-lab.html">主题工作台</a>
+      </nav>
+      <div class="uik-dock pv-dock" role="group" aria-label="主题与显示模式切换">
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+        <span class="uik-dock__sep" aria-hidden="true"></span>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pv-main">
+    <section class="pv-hero" aria-labelledby="pv-title">
+      <span class="pv-hero__eyebrow">Lilac UI Kit · v1.0.0 · 零依赖 HTML / CSS / JS</span>
+      <h1 class="pv-hero__title" id="pv-title">一套可以直接拿去开发的 UI Kit</h1>
+      <p class="pv-hero__text">从四张参考图提炼出的统一设计语言：紫调主视觉、大圆角卡片、柔和投影、胶囊控件与糖果色点缀。令牌驱动、三套主题、深浅双模式、纯静态可离线运行，复制文件即可并入任何项目。</p>
+      <div class="pv-hero__actions">
+        <a class="uik-btn uik-btn--lg" href="components.html">浏览组件</a>
+        <a class="uik-btn uik-btn--secondary uik-btn--lg" href="theme-lab.html"><svg class="uik-icon" aria-hidden="true"><use href="#i-palette"></use></svg>打开主题工作台</a>
+        <a class="uik-btn uik-btn--ghost uik-btn--lg" href="#templates">查看页面模板</a>
+      </div>
+      <div class="pv-hero__stats">
+        <div class="pv-hero__stat"><b>3 × 2</b><span>主题预设 × 深浅模式</span></div>
+        <div class="pv-hero__stat"><b>50+</b><span>基础与复合组件</span></div>
+        <div class="pv-hero__stat"><b>5</b><span>整页模板</span></div>
+        <div class="pv-hero__stat"><b>0</b><span>运行时依赖 / 构建步骤</span></div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="features" aria-labelledby="pv-features-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="pv-features-title">套件里有什么</h2>
+          <p class="pv-section__sub">设计系统、组件库、模板、文档与工具都在同一个文件夹里，全部可离线使用。</p>
+        </div>
+      </div>
+      <div class="pv-features">
+        <article class="pv-feature">
+          <span class="uik-tile uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-palette"></use></svg></span>
+          <h3>Design Tokens</h3>
+          <p>颜色、字阶、间距、圆角、阴影、动效与层级；<code>tokens.json</code> 单一来源，脚本生成 <code>tokens.css</code> 并校验一致。</p>
+          <a class="pv-feature__more" href="foundations.html">查看设计规范 →</a>
+        </article>
+        <article class="pv-feature">
+          <span class="uik-tile uik-tile--pink"><svg class="uik-icon" aria-hidden="true"><use href="#i-grid"></use></svg></span>
+          <h3>基础组件 35+</h3>
+          <p>按钮、表单、Chip、头像、进度条 / 进度环、Tabs、菜单、弹窗、Toast、表格、折叠面板、工具提示等，含状态与变体。</p>
+          <a class="pv-feature__more" href="components.html#actions">查看组件 →</a>
+        </article>
+        <article class="pv-feature">
+          <span class="uik-tile uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+          <h3>复合组件 21</h3>
+          <p>AppShell、侧栏、顶栏、统计卡、进度卡、课程卡、活动卡、通知、周日程、学习时间线、升级卡、Palette 工具条等 21 个。</p>
+          <a class="pv-feature__more" href="components.html#composites">查看复合组件 →</a>
+        </article>
+        <article class="pv-feature">
+          <span class="uik-tile uik-tile--orange"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+          <h3>整页模板 5</h3>
+          <p>四张参考图各一套整页模板（项目仪表盘、学习首页、学习计划、课程活动）+ 一个可复制的 AppShell 起始页。</p>
+          <a class="pv-feature__more" href="#templates">查看模板 →</a>
+        </article>
+        <article class="pv-feature">
+          <span class="uik-tile uik-tile--blue"><svg class="uik-icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+          <h3>设计工具</h3>
+          <p>主题工作台实时调色并导出 CSS 覆盖片段；内置 WCAG 对比度检查器，可校验任意前景 / 背景配色。</p>
+          <a class="pv-feature__more" href="theme-lab.html">打开主题工作台 →</a>
+        </article>
+        <article class="pv-feature">
+          <span class="uik-tile uik-tile--yellow"><svg class="uik-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+          <h3>质量工具</h3>
+          <p><code>tools/check.py</code> 自动检查令牌漂移、硬编码色值、断链、无障碍属性与体积预算；<code>tools/build_tokens.py</code> 生成令牌。</p>
+          <a class="pv-feature__more" href="../COMPONENTS.md">阅读组件文档 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="pv-section" id="quickstart" aria-labelledby="pv-quick-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="pv-quick-title">5 分钟上手</h2>
+          <p class="pv-section__sub">把 <code>tokens/</code>、<code>css/</code>、<code>js/</code> 复制到项目里，按顺序引入即可，无需构建。</p>
+        </div>
+      </div>
+      <div class="pv-grid-2">
+        <div class="uik-stack">
+          <div class="pv-snippet" data-uik-copy-scope>
+            <pre><code>&lt;link rel="stylesheet" href="tokens/tokens.css"&gt;
+&lt;link rel="stylesheet" href="css/base.css"&gt;
+&lt;link rel="stylesheet" href="css/components.css"&gt;
+&lt;link rel="stylesheet" href="css/composites.css"&gt;
+
+&lt;!-- 主题 lilac | azure | cream；模式 light | dark --&gt;
+&lt;html lang="zh-CN" data-theme="lilac" data-mode="light"&gt;
+
+&lt;script src="js/icons.js" defer&gt;&lt;/script&gt;
+&lt;script src="js/components.js" defer&gt;&lt;/script&gt;</code></pre>
+            <button type="button" class="pv-snippet__copy" data-uik-copy>复制</button>
+          </div>
+          <p class="pv-note">交互行为全部通过 <code>data-uik-*</code> 属性挂载：<code>data-uik-dropdown-toggle</code>、<code>data-uik-tabs</code>、<code>data-uik-modal-open="#id"</code>、<code>data-uik-toast</code>、<code>data-uik-theme-btn</code> 等。</p>
+        </div>
+        <div class="uik-stack">
+          <div class="pv-snippet" data-uik-copy-scope>
+            <pre><code>&lt;button class="uik-btn" type="button"&gt;
+  主要按钮
+&lt;/button&gt;
+
+&lt;button class="uik-btn uik-btn--soft" type="button"&gt;
+  &lt;svg class="uik-icon" aria-hidden="true"&gt;
+    &lt;use href="#i-plus"&gt;&lt;/use&gt;
+  &lt;/svg&gt;
+  次要按钮
+&lt;/button&gt;
+
+&lt;article class="uik-card"&gt;
+  &lt;h3 class="uik-card__title"&gt;卡片标题&lt;/h3&gt;
+  &lt;p class="uik-small uik-muted"&gt;卡片正文&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+            <button type="button" class="pv-snippet__copy" data-uik-copy>复制</button>
+          </div>
+          <div class="uik-alert">
+            <svg class="uik-icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            <div class="uik-grow">
+              <div class="uik-alert__title">主题与模式</div>
+              <div class="uik-alert__text">在 <code>&lt;html&gt;</code> 上设置 <code>data-theme</code> 与 <code>data-mode</code>；也可调用 <code>UIK.setTheme("azure")</code> / <code>UIK.toggleMode()</code>，偏好自动存入 localStorage。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pv-section" id="templates" aria-labelledby="pv-tpl-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="pv-tpl-title">页面模板</h2>
+          <p class="pv-section__sub">每套模板都由套件组件拼出，支持直接切换主题与深浅模式（右上角悬浮坞）。</p>
+        </div>
+      </div>
+      <div class="pv-tpl-grid">
+        <a class="pv-tpl-card" href="../templates/project-dashboard.html">
+          <div class="pv-tpl-cover pv-tpl-cover--1" aria-hidden="true"><i></i><i></i><i></i><em>图 1</em></div>
+          <h3>项目仪表盘</h3>
+          <p>紫调项目管理：通知、任务分配、周日历、待办进度、进度环与高级版推广。</p>
+          <span>打开模板 →</span>
+        </a>
+        <a class="pv-tpl-card" href="../templates/learning-home.html">
+          <div class="pv-tpl-cover pv-tpl-cover--2" aria-hidden="true"><i></i><i></i><i></i><em>图 2</em></div>
+          <h3>学习平台首页</h3>
+          <p>图标侧轨 + 搜索顶栏：Banner、三色进度卡、文章卡、选课日历与课程购买卡。</p>
+          <span>打开模板 →</span>
+        </a>
+        <a class="pv-tpl-card" href="../templates/learning-plan.html">
+          <div class="pv-tpl-cover pv-tpl-cover--3" aria-hidden="true"><i></i><i></i><i></i><em>图 3</em></div>
+          <h3>学习计划</h3>
+          <p>黑框米白画布：统计胶囊、虚线连接时间线、糖果色 My Events 与底部 Palette 工具条。</p>
+          <span>打开模板 →</span>
+        </a>
+        <a class="pv-tpl-card" href="../templates/course-activity.html">
+          <div class="pv-tpl-cover pv-tpl-cover--4" aria-hidden="true"><i></i><i></i><i></i><em>图 4</em></div>
+          <h3>课程活动</h3>
+          <p>蓝调三段式工作台：侧栏导航、渐变色课程卡、环形进度列表与周计划时间块。</p>
+          <span>打开模板 →</span>
+        </a>
+        <a class="pv-tpl-card" href="../templates/starter.html">
+          <div class="pv-tpl-cover pv-tpl-cover--5" aria-hidden="true"><i></i><i></i><i></i><em>起始</em></div>
+          <h3>空白起始模板</h3>
+          <p>标准 AppShell + 指标卡 + 表格 + 活动流，复制后替换内容即可开始新页面。</p>
+          <span>打开模板 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pv-section" id="structure" aria-labelledby="pv-struct-title">
+      <div class="pv-section__head">
+        <div>
+          <h2 class="pv-section__title" id="pv-struct-title">目录结构</h2>
+          <p class="pv-section__sub">令牌层不引用组件；组件只引用令牌；模板与文档只组合组件。</p>
+        </div>
+      </div>
+      <div class="pv-snippet" data-uik-copy-scope>
+        <pre><code>ui-kit-devkit/
+├─ tokens/        tokens.json（单一来源）· tokens.css（生成物）
+├─ css/           base.css · components.css（基础组件）· composites.css（外壳与复合组件）
+├─ js/            icons.js（47 个原创 SVG 图标）· components.js（主题/菜单/Tabs/Modal/Toast…）
+├─ templates/     project-dashboard · learning-home · learning-plan · course-activity · starter
+├─ preview/       index（本站）· foundations · components · theme-lab
+├─ tools/         build_tokens.py · check.py
+├─ README.md · DESIGN.md · TOKENS.md · COMPONENTS.md · CHANGELOG.md · LICENSE</code></pre>
+        <button type="button" class="pv-snippet__copy" data-uik-copy>复制</button>
+      </div>
+    </section>
+
+    <p class="pv-footer">Lilac UI Kit v1.0.0 · MIT License · 参考图仅作风格参考，插画与图标均为原创 CSS / SVG 绘制</p>
+  </main>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>

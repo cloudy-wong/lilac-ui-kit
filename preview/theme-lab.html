@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 主题工作台：实时调色、导出 CSS 覆盖片段与 WCAG 对比度检查">
+  <title>主题工作台 · Lilac UI Kit</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <link rel="stylesheet" href="preview.css">
+  <style>
+    .pv-lab { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .pv-lab > * { min-width: 0; }
+    .pv-lab .uik-card { min-width: 0; }
+    .pv-theme-btn.is-active { background: var(--uik-primary); border-color: transparent; color: var(--uik-text-on-primary); }
+    .pv-field-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+    .pv-field-row label { font-size: var(--uik-text-xs); font-weight: var(--uik-weight-semibold); color: var(--uik-text-muted); }
+    .pv-field-row output { font-family: var(--uik-font-mono); font-size: 10.5px; color: var(--uik-text-subtle); min-width: 58px; text-align: right; }
+    .pv-color { width: 100%; height: 34px; padding: 2px; border: 1px solid var(--uik-border); border-radius: 10px; background: var(--uik-surface); cursor: pointer; }
+    .pv-range { width: 100%; accent-color: var(--uik-primary); }
+    .pv-preview {
+      padding: 24px;
+      border: 1px solid var(--uik-border-subtle);
+      border-radius: var(--uik-radius-2xl);
+      background: var(--uik-bg);
+      color: var(--uik-text);
+      display: grid;
+      gap: 16px;
+      transition: background-color var(--uik-dur) var(--uik-ease), color var(--uik-dur) var(--uik-ease);
+    }
+    .pv-check__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pv-check__result { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--uik-radius-md); background: var(--uik-surface-2); }
+    .pv-check__ratio { font-size: var(--uik-text-2xl); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.02em; }
+    .pv-check__sample { flex: 1; min-width: 140px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--uik-border-subtle); font-size: var(--uik-text-xs); font-weight: var(--uik-weight-semibold); }
+    .pv-export pre { margin: 0; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pv-export__wrap { position: relative; }
+    .pv-export__wrap .pv-snippet__copy { top: 8px; right: 8px; }
+    @media (max-width: 980px) { .pv-lab { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="pv">
+  <header class="pv-header">
+    <div class="pv-header__inner">
+      <a class="pv-brand" href="index.html">
+        <span class="pv-brand__mark" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        Lilac UI Kit
+      </a>
+      <nav class="pv-nav" aria-label="文档导航">
+        <a href="index.html">总览</a>
+        <a href="foundations.html">设计规范</a>
+        <a href="components.html">组件</a>
+        <a class="is-active" href="theme-lab.html" aria-current="page">主题工作台</a>
+      </nav>
+      <div class="uik-dock pv-dock" role="group" aria-label="主题与显示模式切换">
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+        <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+        <span class="uik-dock__sep" aria-hidden="true"></span>
+        <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pv-main">
+    <section class="pv-hero pv-hero--compact" aria-labelledby="tl-title">
+      <span class="pv-hero__eyebrow">Theme Lab</span>
+      <h1 class="pv-hero__title" id="tl-title" style="font-size: clamp(var(--uik-text-3xl), 4vw, var(--uik-text-4xl));">主题工作台</h1>
+      <p class="pv-hero__text">实时覆盖主色、画布、卡片与文字颜色，预览效果并导出 CSS 变量片段；同时用 WCAG 对比度检查器验证文字是否达 AA / AAA。覆盖只作用于预览区，不会改动 <code>tokens.css</code>。</p>
+    </section>
+
+    <div class="pv-lab">
+      <!-- 左：控制面板 -->
+      <div class="uik-stack">
+        <section class="uik-card" aria-labelledby="tl-controls-title">
+          <div class="uik-card__head">
+            <h2 class="uik-card__title" id="tl-controls-title">控制面板</h2>
+            <span class="uik-chip uik-chip--outline"><span data-uik-theme-name>lilac</span> · <span id="lab-mode-name">light</span></span>
+          </div>
+
+          <div class="pv-col">
+            <div>
+              <div class="pv-label uik-mb-2">主题预设</div>
+              <div class="pv-row" role="group" aria-label="选择主题预设">
+                <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm pv-theme-btn" data-uik-theme-btn="lilac">Lilac 紫</button>
+                <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm pv-theme-btn" data-uik-theme-btn="azure">Azure 蓝</button>
+                <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm pv-theme-btn" data-uik-theme-btn="cream">Cream 米白</button>
+                <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm" data-uik-mode-toggle aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg><span data-uik-mode-label>浅色</span></button>
+              </div>
+            </div>
+
+            <hr class="uik-divider">
+
+            <div>
+              <div class="pv-label uik-mb-2">覆盖令牌（仅预览区）</div>
+              <div class="pv-col" style="gap: 10px;">
+                <div class="pv-field-row">
+                  <label for="lab-primary">主色</label>
+                  <input class="pv-color" id="lab-primary" type="color">
+                  <output id="lab-primary-out">#5B4BE8</output>
+                </div>
+                <div class="pv-field-row">
+                  <label for="lab-bg">画布</label>
+                  <input class="pv-color" id="lab-bg" type="color">
+                  <output id="lab-bg-out">#F2F0FA</output>
+                </div>
+                <div class="pv-field-row">
+                  <label for="lab-surface">卡片</label>
+                  <input class="pv-color" id="lab-surface" type="color">
+                  <output id="lab-surface-out">#FFFFFF</output>
+                </div>
+                <div class="pv-field-row">
+                  <label for="lab-text">文字</label>
+                  <input class="pv-color" id="lab-text" type="color">
+                  <output id="lab-text-out">#17162E</output>
+                </div>
+                <div class="pv-field-row">
+                  <label for="lab-radius">卡片圆角</label>
+                  <input class="pv-range" id="lab-radius" type="range" min="8" max="36" step="2" value="24">
+                  <output id="lab-radius-out">24px</output>
+                </div>
+              </div>
+              <div class="pv-row uik-mt-3">
+                <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm" id="lab-reset"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>重置为当前主题</button>
+              </div>
+            </div>
+
+            <hr class="uik-divider">
+
+            <div class="pv-snippet pv-export" data-uik-copy-scope>
+              <div class="pv-label uik-mb-2">导出 CSS 覆盖片段</div>
+              <div class="pv-export__wrap">
+                <pre><code id="lab-export">:root {
+  --uik-primary: #5B4BE8;
+}</code></pre>
+                <button type="button" class="pv-snippet__copy" data-uik-copy="#lab-export">复制</button>
+              </div>
+              <p class="pv-note uik-mt-2">把片段粘贴到你的项目样式末尾（或合入 <code>tokens.css</code>）即可全局生效；如需永久生效，请改 <code>tokens/tokens.json</code> 后重新生成。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="uik-card" aria-labelledby="tl-check-title">
+          <div class="uik-card__head">
+            <h2 class="uik-card__title" id="tl-check-title">对比度检查器</h2>
+            <span class="uik-caption">WCAG 2.1</span>
+          </div>
+          <div class="pv-col">
+            <div class="pv-check__grid">
+              <div class="pv-field-row" style="grid-template-columns: 1fr;">
+                <label for="cc-fg">前景色（文字）</label>
+                <input class="pv-color" id="cc-fg" type="color">
+              </div>
+              <div class="pv-field-row" style="grid-template-columns: 1fr;">
+                <label for="cc-bg">背景色</label>
+                <input class="pv-color" id="cc-bg" type="color">
+              </div>
+            </div>
+            <div class="pv-row" role="group" aria-label="常用配色组合">
+              <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm" data-cc-fg="--uik-text" data-cc-bg="--uik-bg">正文 / 画布</button>
+              <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm" data-cc-fg="--uik-text-muted" data-cc-bg="--uik-surface">次文本 / 卡片</button>
+              <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm" data-cc-fg="--uik-primary" data-cc-bg="--uik-bg">主色 / 画布</button>
+            </div>
+            <div class="pv-check__result">
+              <span class="pv-check__ratio" id="cc-ratio" aria-live="polite">12.6 : 1</span>
+              <span class="pv-check__sample" id="cc-sample">示例文字 Sample text 123</span>
+            </div>
+            <div class="pv-row" role="status" aria-live="polite">
+              <span class="uik-chip uik-chip--mint" id="cc-aa-normal">AA 正文（≥ 4.5:1）</span>
+              <span class="uik-chip uik-chip--mint" id="cc-aa-large">AA 大字（≥ 3:1）</span>
+              <span class="uik-chip uik-chip--mint" id="cc-aaa">AAA 正文（≥ 7:1）</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右：实时预览 -->
+      <section aria-labelledby="tl-preview-title">
+        <div class="pv-section__head uik-mb-4" style="margin-bottom: 12px;">
+          <div>
+            <h2 class="pv-section__title" id="tl-preview-title">实时预览</h2>
+            <p class="pv-section__sub">下面的面板使用你覆盖后的 CSS 变量渲染；切换主题或深浅模式会重置覆盖值。</p>
+          </div>
+        </div>
+        <div class="pv-preview" id="lab-preview">
+          <div class="uik-row uik-row--wrap uik-between">
+            <div>
+              <div class="uik-eyebrow">Live preview</div>
+              <div class="uik-title" style="margin-top: 2px;">Project overview</div>
+            </div>
+            <div class="uik-row uik-row--wrap">
+              <span class="uik-chip uik-chip--primary"><span class="uik-chip__dot"></span>On track</span>
+              <span class="uik-chip uik-chip--mint">Completed</span>
+              <span class="uik-chip uik-chip--pink">High</span>
+              <span class="uik-avatar uik-avatar--sm">AX</span>
+            </div>
+          </div>
+
+          <div class="uik-grid">
+            <article class="uik-statcard">
+              <div class="uik-statcard__head"><span class="uik-statcard__label">Active projects</span><span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></span></div>
+              <div class="uik-statcard__value">12</div>
+              <div class="uik-statcard__meta">+2 this week · 3 reviewers</div>
+            </article>
+            <article class="uik-progresscard">
+              <div class="uik-progresscard__head"><span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span><span class="uik-chip" style="background: var(--uik-surface); color: var(--uik-text);">Card</span></div>
+              <div><div class="uik-progresscard__title">Design system v1.0</div><div class="uik-progresscard__sub">4 of 6 milestones completed</div></div>
+              <div class="uik-progress" role="progressbar" aria-label="Design system v1.0 进度 68%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" style="--uik-progress-value: 68%;"><div class="uik-progress__bar"></div></div>
+              <div class="uik-progresscard__foot"><span>Progress</span><span>68%</span></div>
+            </article>
+          </div>
+
+          <div class="uik-row uik-row--wrap">
+            <button type="button" class="uik-btn">主要按钮</button>
+            <button type="button" class="uik-btn uik-btn--soft">Soft</button>
+            <button type="button" class="uik-btn uik-btn--secondary">Secondary</button>
+            <button type="button" class="uik-btn uik-btn--dark">Dark</button>
+            <span class="uik-badge uik-badge--primary">Primary</span>
+            <span class="uik-badge uik-badge--orange">Updated</span>
+          </div>
+
+          <div class="uik-grid">
+            <div class="uik-field">
+              <label class="uik-label" for="lab-demo-input">输入框</label>
+              <input class="uik-input" id="lab-demo-input" type="text" placeholder="Type something…">
+              <span class="uik-help">Focus 环与边框色跟随主色。</span>
+            </div>
+            <div class="uik-card" style="box-shadow: none;">
+              <div class="uik-row uik-between">
+                <div>
+                  <div class="uik-strong uik-small">通知</div>
+                  <div class="uik-caption">桌面通知与邮件摘要</div>
+                </div>
+                <label class="uik-switch"><input type="checkbox" checked><span class="uik-switch__track"></span><span class="uik-sr-only">启用通知</span></label>
+              </div>
+            </div>
+          </div>
+
+          <p class="uik-caption">这段文字使用覆盖后的 <code>--uik-text</code> 与 <code>--uik-surface</code> / <code>--uik-bg</code>，可配合左下角对比度检查器验证。</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="pv-footer">Lilac UI Kit · 主题工作台 · 导出的片段与 tokens.css 变量同名，可覆盖任意主题</p>
+  </main>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      var root = document.documentElement;
+      var preview = document.getElementById("lab-preview");
+      var exportEl = document.getElementById("lab-export");
+      var modeName = document.getElementById("lab-mode-name");
+      var resetBtn = document.getElementById("lab-reset");
+      var radius = document.getElementById("lab-radius");
+      var radiusOut = document.getElementById("lab-radius-out");
+      var COLOR_KEYS = ["--uik-primary", "--uik-bg", "--uik-surface", "--uik-text"];
+      var inputs = {
+        "--uik-primary": document.getElementById("lab-primary"),
+        "--uik-bg": document.getElementById("lab-bg"),
+        "--uik-surface": document.getElementById("lab-surface"),
+        "--uik-text": document.getElementById("lab-text")
+      };
+      var outputs = {
+        "--uik-primary": document.getElementById("lab-primary-out"),
+        "--uik-bg": document.getElementById("lab-bg-out"),
+        "--uik-surface": document.getElementById("lab-surface-out"),
+        "--uik-text": document.getElementById("lab-text-out")
+      };
+      var state = {};
+
+      function tokenOf(name) {
+        return window.getComputedStyle(root).getPropertyValue(name).trim().toUpperCase();
+      }
+      function toHex(value) {
+        return /^#[0-9a-fA-F]{6}$/.test(value) ? value : "#000000";
+      }
+
+      function render() {
+        var css = ":root {\n";
+        COLOR_KEYS.forEach(function (key) {
+          preview.style.setProperty(key, state[key]);
+          css += "  " + key + ": " + state[key] + ";\n";
+        });
+        var r = radius.value;
+        preview.style.setProperty("--uik-radius-xl", r + "px");
+        css += "  --uik-radius-xl: " + r + "px;\n";
+        var onPrimary = contrast(state["--uik-primary"], "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#131226";
+        var hover = "color-mix(in srgb, " + state["--uik-primary"] + " 86%, var(--uik-ink-950))";
+        preview.style.setProperty("--uik-text-on-primary", onPrimary);
+        preview.style.setProperty("--uik-primary-hover", hover);
+        css += "  --uik-primary-hover: " + hover + ";\n";
+        css += "  --uik-text-on-primary: " + onPrimary + ";\n}";
+        exportEl.textContent = css;
+        modeName.textContent = root.getAttribute("data-mode") || "light";
+      }
+
+      function resetFromTheme() {
+        COLOR_KEYS.forEach(function (key) {
+          state[key] = toHex(tokenOf(key));
+          inputs[key].value = state[key];
+          outputs[key].value = state[key];
+          outputs[key].textContent = state[key];
+        });
+        radius.value = 24;
+        radiusOut.value = "24px";
+        radiusOut.textContent = "24px";
+        render();
+        syncContrastColors();
+      }
+
+      COLOR_KEYS.forEach(function (key) {
+        inputs[key].addEventListener("input", function () {
+          state[key] = inputs[key].value.toUpperCase();
+          outputs[key].value = state[key];
+          outputs[key].textContent = state[key];
+          render();
+        });
+      });
+      radius.addEventListener("input", function () {
+        radiusOut.value = radius.value + "px";
+        radiusOut.textContent = radius.value + "px";
+        render();
+      });
+      resetBtn.addEventListener("click", resetFromTheme);
+
+      /* ---------- contrast checker ---------- */
+      var ccFg = document.getElementById("cc-fg");
+      var ccBg = document.getElementById("cc-bg");
+      var ccRatio = document.getElementById("cc-ratio");
+      var ccSample = document.getElementById("cc-sample");
+      var badges = {
+        normal: document.getElementById("cc-aa-normal"),
+        large: document.getElementById("cc-aa-large"),
+        aaa: document.getElementById("cc-aaa")
+      };
+
+      function channel(v) {
+        var c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      }
+      function luminance(hex) {
+        var h = hex.replace("#", "");
+        if (h.length === 3) h = h.split("").map(function (ch) { return ch + ch; }).join("");
+        var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      }
+      function contrast(a, b) {
+        var la = luminance(a), lb = luminance(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+      function setBadge(el, ok, text) {
+        el.textContent = text + (ok ? " · 达标" : " · 未达标");
+        el.className = "uik-chip " + (ok ? "uik-chip--mint" : "uik-chip--red");
+      }
+      function updateContrast() {
+        var ratio = contrast(ccFg.value, ccBg.value);
+        ccRatio.textContent = ratio.toFixed(2) + " : 1";
+        ccSample.style.color = ccFg.value;
+        ccSample.style.background = ccBg.value;
+        setBadge(badges.normal, ratio >= 4.5, "AA 正文（≥ 4.5:1）");
+        setBadge(badges.large, ratio >= 3, "AA 大字（≥ 3:1）");
+        setBadge(badges.aaa, ratio >= 7, "AAA 正文（≥ 7:1）");
+      }
+      function syncContrastColors() {
+        ccFg.value = toHex(tokenOf("--uik-text"));
+        ccBg.value = toHex(tokenOf("--uik-surface"));
+        updateContrast();
+      }
+      ccFg.addEventListener("input", updateContrast);
+      ccBg.addEventListener("input", updateContrast);
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cc-fg]"), function (btn) {
+        btn.addEventListener("click", function () {
+          ccFg.value = toHex(tokenOf(btn.getAttribute("data-cc-fg")));
+          ccBg.value = toHex(tokenOf(btn.getAttribute("data-cc-bg")));
+          updateContrast();
+        });
+      });
+
+      document.addEventListener("uik:themechange", resetFromTheme);
+      resetFromTheme();
+    });
+  </script>
+</body>
+</html>

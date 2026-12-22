@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 整页模板：粉紫学习平台首页（对应参考图 2）">
+  <title>学习平台首页 · Lilac UI 模板</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <style>
+    .tpl-learning {
+      padding: 76px 24px 46px;
+      background:
+        radial-gradient(50% 40% at 0% 0%, color-mix(in srgb, var(--uik-violet-400) 30%, transparent), transparent 70%),
+        radial-gradient(45% 42% at 100% 100%, color-mix(in srgb, var(--uik-accent) 24%, transparent), transparent 70%),
+        var(--uik-bg);
+    }
+    .lh-frame {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--uik-border-subtle);
+      border-radius: 36px;
+      background: var(--uik-surface);
+      box-shadow: var(--uik-shadow-xl);
+    }
+    .lh-rail {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-radius: 28px;
+      padding: 18px 0;
+      background: var(--uik-surface-2);
+    }
+    .lh-main { display: grid; gap: 18px; min-width: 0; padding: 4px 6px 10px 0; }
+    .lh-top { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .lh-top .uik-search { flex: 1 1 260px; }
+    .lh-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .lh-col { display: grid; gap: 16px; align-content: start; min-width: 0; }
+    .lh-section-title { font-size: var(--uik-text-xl); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.02em; }
+    .lh-banner {
+      min-height: 164px;
+      border-radius: var(--uik-radius-2xl);
+      background: color-mix(in srgb, var(--uik-violet-400) 42%, var(--uik-surface));
+    }
+    .lh-banner .uik-banner__title { max-width: 19ch; }
+    .lh-cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .lh-cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lh-course { display: grid; gap: 10px; padding: 18px; border-radius: var(--uik-radius-xl); }
+    .lh-course__title { font-size: var(--uik-text-lg); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.02em; line-height: 1.2; }
+    .lh-course__price { font-size: var(--uik-text-xl); font-weight: var(--uik-weight-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
+    .lh-course__price sup { font-size: var(--uik-text-2xs); font-weight: var(--uik-weight-bold); vertical-align: super; }
+    .lh-course__meta { gap: 14px; font-size: var(--uik-text-xs); font-weight: var(--uik-weight-semibold); color: var(--uik-text-muted); flex-wrap: wrap; }
+    .lh-course__meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .lh-course__meta .uik-icon { width: 15px; height: 15px; }
+    .lh-cal { border-radius: var(--uik-radius-xl); padding: 18px; }
+    @media (max-width: 1040px) {
+      .lh-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .tpl-learning { padding: 64px 12px 28px; }
+      .lh-frame { grid-template-columns: minmax(0, 1fr); border-radius: 28px; padding: 12px; }
+      .lh-rail { display: none; }
+      .lh-main { padding: 0; }
+      .lh-cards-3, .lh-cards-2 { grid-template-columns: minmax(0, 1fr); }
+      .lh-banner .uik-banner__art { display: none; }
+    }
+  </style>
+</head>
+<body class="tpl-learning">
+  <div class="uik-dock" role="group" aria-label="主题与显示模式切换">
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+    <span class="uik-dock__sep" aria-hidden="true"></span>
+    <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+  </div>
+
+  <div class="lh-frame">
+    <!-- 图标侧轨 -->
+    <aside class="uik-rail lh-rail" aria-label="主导航">
+      <span class="uik-rail__brand" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+      <button type="button" class="uik-rail__btn" aria-label="总览"><svg class="uik-icon" aria-hidden="true"><use href="#i-grid"></use></svg></button>
+      <button type="button" class="uik-rail__btn" aria-label="课程日历"><svg class="uik-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></button>
+      <button type="button" class="uik-rail__btn is-active" aria-label="我的课程" aria-current="page"><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg></button>
+      <button type="button" class="uik-rail__btn" aria-label="学习数据"><svg class="uik-icon" aria-hidden="true"><use href="#i-chart"></use></svg></button>
+      <button type="button" class="uik-rail__btn" aria-label="消息"><svg class="uik-icon" aria-hidden="true"><use href="#i-message"></use></svg></button>
+      <button type="button" class="uik-rail__btn" aria-label="设置"><svg class="uik-icon" aria-hidden="true"><use href="#i-settings"></use></svg></button>
+      <span class="uik-rail__spacer"></span>
+      <button type="button" class="uik-rail__btn" aria-label="退出登录"><svg class="uik-icon" aria-hidden="true"><use href="#i-logout"></use></svg></button>
+    </aside>
+
+    <main class="lh-main">
+      <!-- 顶栏 -->
+      <div class="lh-top">
+        <label class="uik-search">
+          <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input class="uik-search__input" type="search" placeholder="Search courses and articles" aria-label="搜索课程与文章">
+        </label>
+        <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="收件箱" data-uik-tip="收件箱"><svg class="uik-icon" aria-hidden="true"><use href="#i-mail"></use></svg></button>
+        <button type="button" class="uik-iconbtn uik-iconbtn--soft" aria-label="通知" data-uik-tip="通知"><svg class="uik-icon" aria-hidden="true"><use href="#i-bell"></use></svg></button>
+        <span class="uik-avatar uik-avatar--lg uik-avatar--ring" role="img" aria-label="当前用户：Ava Morgan">AM</span>
+      </div>
+
+      <div class="lh-grid">
+        <!-- 左列 -->
+        <div class="lh-col">
+          <section class="uik-banner lh-banner" aria-labelledby="lh-banner-title">
+            <div>
+              <h1 class="uik-banner__title" id="lh-banner-title">Try the new vocabulary builder that just landed in your library</h1>
+              <div class="uik-banner__actions">
+                <button type="button" class="uik-btn uik-btn--dark" data-uik-toast="正在进入新词汇课程…（演示）" data-uik-toast-title="Start course">Start course</button>
+              </div>
+            </div>
+            <div class="uik-banner__art" aria-hidden="true">
+              <svg viewBox="0 0 200 130">
+                <circle cx="122" cy="60" r="46" class="uik-art-soft"/>
+                <rect x="48" y="88" width="88" height="12" rx="4" class="uik-art-strong"/>
+                <rect x="54" y="74" width="76" height="12" rx="4" class="uik-art-surface uik-art-line"/>
+                <rect x="60" y="60" width="64" height="12" rx="4" class="uik-art-strong"/>
+                <circle cx="128" cy="42" r="14" class="uik-art-surface uik-art-line"/>
+                <path d="M114 66c2-12 26-12 28 0" class="uik-art-strong"/>
+                <path d="M70 32l5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" class="uik-art-line"/>
+                <circle cx="166" cy="88" r="4" class="uik-art-strong"/>
+                <circle cx="42" cy="46" r="3" class="uik-art-fill"/>
+              </svg>
+            </div>
+          </section>
+
+          <h2 class="lh-section-title">Your progress</h2>
+          <div class="lh-cards-3">
+            <article class="uik-progresscard" aria-label="Starter English Foundations 学习进度 86%">
+              <div class="uik-progresscard__head">
+                <span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="课程更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+              </div>
+              <div>
+                <h3 class="uik-progresscard__title">Starter English Foundations</h3>
+                <p class="uik-progresscard__sub">6 of 7 units completed</p>
+              </div>
+              <div class="uik-progress" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" style="--uik-progress-value: 86%;"><div class="uik-progress__bar"></div></div>
+              <div class="uik-progresscard__foot"><span>Progress</span><span>86%</span></div>
+            </article>
+
+            <article class="uik-progresscard uik-progresscard--orange" aria-label="Everyday English Essentials 学习进度 32%">
+              <div class="uik-progresscard__head">
+                <span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="课程更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+              </div>
+              <div>
+                <h3 class="uik-progresscard__title">Everyday English Essentials</h3>
+                <p class="uik-progresscard__sub">4 of 12 units completed</p>
+              </div>
+              <div class="uik-progress" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" style="--uik-progress-value: 32%;"><div class="uik-progress__bar"></div></div>
+              <div class="uik-progresscard__foot"><span>Progress</span><span>32%</span></div>
+            </article>
+
+            <article class="uik-progresscard uik-progresscard--pink" aria-label="From Novice to Confident Speaker 学习进度 5%">
+              <div class="uik-progresscard__head">
+                <span class="uik-progresscard__icon"><svg class="uik-icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="课程更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+              </div>
+              <div>
+                <h3 class="uik-progresscard__title">From Novice to Confident Speaker</h3>
+                <p class="uik-progresscard__sub">1 of 20 units completed</p>
+              </div>
+              <div class="uik-progress" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" style="--uik-progress-value: 5%;"><div class="uik-progress__bar"></div></div>
+              <div class="uik-progresscard__foot"><span>Progress</span><span>5%</span></div>
+            </article>
+          </div>
+
+          <h2 class="lh-section-title">Top articles for you</h2>
+          <div class="lh-cards-2">
+            <article class="uik-article">
+              <div class="uik-article__cover" aria-hidden="true">
+                <svg viewBox="0 0 260 140">
+                  <ellipse cx="130" cy="120" rx="86" ry="10" class="uik-art-soft"/>
+                  <rect x="54" y="22" width="88" height="64" rx="22" class="uik-art-surface uik-art-line"/>
+                  <text x="98" y="68" text-anchor="middle" font-size="36" font-weight="800" class="uik-art-strong">?</text>
+                  <circle cx="178" cy="72" r="30" class="uik-art-strong"/>
+                  <path d="M162 72c3-10 12-15 22-13" class="uik-art-line" style="stroke: var(--uik-surface);"/>
+                  <path d="M176 102c9 6 19 7 30 4" class="uik-art-line"/>
+                  <circle cx="46" cy="48" r="5" class="uik-art-fill"/>
+                </svg>
+              </div>
+              <div class="uik-article__body">
+                <h3 class="uik-article__title">Building Vocabulary: Five Habits for Words That Stick</h3>
+                <div class="uik-article__meta">
+                  <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+                  <span>Method · 5 min read</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="uik-article">
+              <div class="uik-article__cover uik-article__cover--accent" aria-hidden="true">
+                <svg viewBox="0 0 260 140">
+                  <ellipse cx="130" cy="120" rx="86" ry="10" class="uik-art-soft"/>
+                  <rect x="52" y="34" width="74" height="48" rx="14" class="uik-art-fill"/>
+                  <rect x="92" y="48" width="74" height="48" rx="14" class="uik-art-surface uik-art-line"/>
+                  <path d="M108 64h42M108 76h26" class="uik-art-line"/>
+                  <circle cx="192" cy="44" r="20" class="uik-art-strong"/>
+                  <text x="192" y="52" text-anchor="middle" font-size="24" font-weight="800" class="uik-art-surface">!</text>
+                  <circle cx="56" cy="100" r="5" class="uik-art-strong"/>
+                </svg>
+              </div>
+              <div class="uik-article__body">
+                <h3 class="uik-article__title">Starting English: A Practical Roadmap for Your First Month</h3>
+                <div class="uik-article__meta">
+                  <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg>
+                  <span>Guide · 5 min read</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 右列 -->
+        <div class="lh-col">
+          <section class="uik-card lh-cal" aria-label="选课日历">
+            <div class="uik-calstrip__head">
+              <div class="uik-row">
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm" aria-label="上个月"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                <h2 class="uik-title" style="font-size: var(--uik-text-lg);">March 2024</h2>
+                <button type="button" class="uik-iconbtn uik-iconbtn--sm" aria-label="下个月"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+            <div class="uik-calstrip__days" role="group" aria-label="本周日期">
+              <a class="uik-calstrip__day" href="#lh-banner-title"><span>Mon</span><b>23</b></a>
+              <a class="uik-calstrip__day" href="#lh-banner-title"><span>Tue</span><b>24</b></a>
+              <a class="uik-calstrip__day" href="#lh-banner-title"><span>Wed</span><b>25</b></a>
+              <a class="uik-calstrip__day is-active" href="#lh-banner-title" aria-current="date"><span>Thu</span><b>26</b></a>
+              <a class="uik-calstrip__day" href="#lh-banner-title"><span>Fri</span><b>27</b></a>
+              <a class="uik-calstrip__day" href="#lh-banner-title"><span>Sat</span><b>28</b></a>
+              <a class="uik-calstrip__day" href="#lh-banner-title"><span>Sun</span><b>29</b></a>
+            </div>
+          </section>
+
+          <h2 class="lh-section-title">Upcoming courses</h2>
+
+          <article class="uik-card lh-course" aria-labelledby="lh-course-1">
+            <div class="uik-row">
+              <span class="uik-chip uik-chip--primary">Beginner</span>
+              <span class="uik-chip uik-chip--mint">Grammar</span>
+            </div>
+            <div class="uik-row uik-between">
+              <h3 class="lh-course__title" id="lh-course-1">English Grammar</h3>
+              <div class="lh-course__price">$50<sup>.99</sup></div>
+            </div>
+            <p class="uik-small uik-muted">Learn how verbs, nouns and sentence patterns fit together so you can write and speak with confidence.</p>
+            <div class="uik-row lh-course__meta">
+              <span><svg class="uik-icon" aria-hidden="true"><use href="#i-clock"></use></svg>3 months</span>
+              <span><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg>56 lessons</span>
+            </div>
+            <div class="uik-row uik-between">
+              <div class="uik-avatar-group" role="img" aria-label="已有 240 名学员报名">
+                <span class="uik-avatar uik-avatar--sm">JL</span>
+                <span class="uik-avatar uik-avatar--sm">MK</span>
+                <span class="uik-avatar uik-avatar--sm">AN</span>
+                <span class="uik-avatar-group__more" style="height: 32px;">+240</span>
+              </div>
+              <button type="button" class="uik-btn uik-btn--dark uik-btn--sm" data-uik-toast="English Grammar 已加入购物车（演示）" data-uik-toast-tone="success" data-uik-toast-title="Buy course">Buy course</button>
+            </div>
+          </article>
+
+          <article class="uik-card lh-course" aria-labelledby="lh-course-2">
+            <div class="uik-row">
+              <span class="uik-chip uik-chip--orange">Intermediate</span>
+              <span class="uik-chip uik-chip--pink">Vocabulary</span>
+            </div>
+            <div class="uik-row uik-between">
+              <h3 class="lh-course__title" id="lh-course-2">Everyday idioms for friendship</h3>
+              <div class="lh-course__price">$25<sup>.99</sup></div>
+            </div>
+            <p class="uik-small uik-muted">Colourful expressions for everyday conversation, from "on the same page" to "have someone's back".</p>
+            <div class="uik-row lh-course__meta">
+              <span><svg class="uik-icon" aria-hidden="true"><use href="#i-clock"></use></svg>2 weeks</span>
+              <span><svg class="uik-icon" aria-hidden="true"><use href="#i-book"></use></svg>10 lessons</span>
+            </div>
+            <div class="uik-row uik-between">
+              <div class="uik-avatar-group" role="img" aria-label="已有 86 名学员报名">
+                <span class="uik-avatar uik-avatar--sm">RS</span>
+                <span class="uik-avatar uik-avatar--sm">TW</span>
+                <span class="uik-avatar uik-avatar--sm">KL</span>
+                <span class="uik-avatar-group__more" style="height: 32px;">+86</span>
+              </div>
+              <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="Everyday idioms for friendship 已加入购物车（演示）" data-uik-toast-tone="success" data-uik-toast-title="Buy course">Buy course</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <p class="uik-caption" style="text-align: center;">Lilac UI Kit · 学习平台首页模板（参考图 2）</p>
+    </main>
+  </div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>

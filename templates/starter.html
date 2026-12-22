@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="lilac" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lilac UI Kit 起始模板：空白 AppShell 页面，复制后直接改内容即可开发">
+  <title>起始页 · Lilac UI 模板</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/composites.css">
+  <style>
+    .st-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .st-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+    .st-search { width: min(240px, 100%); }
+    .tpl-starter .uik-topbar { padding-right: 150px; }
+    @media (max-width: 760px) { .tpl-starter .uik-topbar { padding-right: 0; padding-top: 46px; } }
+    @media (max-width: 1100px) {
+      .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .st-cols { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .st-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body class="tpl-starter">
+  <div class="uik-dock" role="group" aria-label="主题与显示模式切换">
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--lilac" data-uik-theme-btn="lilac" aria-label="切换 Lilac 紫主题" title="Lilac 紫" aria-pressed="true"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--azure" data-uik-theme-btn="azure" aria-label="切换 Azure 蓝主题" title="Azure 蓝" aria-pressed="false"></button>
+    <button type="button" class="uik-dock__swatch uik-dock__swatch--cream" data-uik-theme-btn="cream" aria-label="切换 Cream 米白主题" title="Cream 米白" aria-pressed="false"></button>
+    <span class="uik-dock__sep" aria-hidden="true"></span>
+    <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" data-uik-mode-toggle aria-label="切换深色或浅色模式" aria-pressed="false"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+  </div>
+
+  <div class="uik-app">
+    <aside class="uik-sidebar" aria-label="侧边导航">
+      <a class="uik-brand" href="#st-title">
+        <span class="uik-brand__mark" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+        <span>Lilac UI<small>Starter workspace</small></span>
+      </a>
+      <nav class="uik-nav" aria-label="主导航">
+        <span class="uik-nav__label">Workspace</span>
+        <a class="uik-nav__item is-active" href="#st-title" aria-current="page"><svg class="uik-icon" aria-hidden="true"><use href="#i-home"></use></svg>Overview</a>
+        <a class="uik-nav__item" href="#st-recent"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg>Projects<span class="uik-nav__badge">12</span></a>
+        <a class="uik-nav__item" href="#st-activity"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg>Team</a>
+        <a class="uik-nav__item" href="#st-recent"><svg class="uik-icon" aria-hidden="true"><use href="#i-chart"></use></svg>Reports</a>
+        <span class="uik-nav__label" style="margin-top: 10px;">Account</span>
+        <a class="uik-nav__item" href="#st-title"><svg class="uik-icon" aria-hidden="true"><use href="#i-bell"></use></svg>Notifications</a>
+        <a class="uik-nav__item" href="#st-title"><svg class="uik-icon" aria-hidden="true"><use href="#i-settings"></use></svg>Settings</a>
+      </nav>
+      <div class="uik-card uik-card--soft uik-sidebar__foot" style="padding: 14px;">
+        <div class="uik-row">
+          <span class="uik-avatar uik-avatar--sm">AX</span>
+          <div class="uik-grow">
+            <div class="uik-small uik-strong uik-truncate">Alex Xu</div>
+            <div class="uik-caption uik-truncate">alex@example.com</div>
+          </div>
+          <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="账户菜单"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="uik-app__main">
+      <header class="uik-topbar">
+        <div>
+          <div class="uik-breadcrumb" aria-label="面包屑">
+            <a href="#st-title">Workspace</a><span class="uik-breadcrumb__sep" aria-hidden="true">/</span><span aria-current="page">Overview</span>
+          </div>
+          <h1 class="uik-topbar__title" id="st-title" style="margin-top: 4px;">Project overview</h1>
+          <p class="uik-topbar__sub">起始模板：复制本页即可开始一个新页面</p>
+        </div>
+        <div class="uik-topbar__actions">
+          <label class="uik-search uik-search--sm st-search">
+            <svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input class="uik-search__input" type="search" placeholder="Search…" aria-label="搜索">
+          </label>
+          <button type="button" class="uik-iconbtn" aria-label="通知" data-uik-tip="通知"><svg class="uik-icon" aria-hidden="true"><use href="#i-bell"></use></svg></button>
+          <span class="uik-avatar" role="img" aria-label="当前用户：Alex Xu">AX</span>
+        </div>
+      </header>
+
+      <div class="uik-pagehead">
+        <div>
+          <h2 class="uik-pagehead__title">Good morning, Alex</h2>
+          <p class="uik-pagehead__sub">这是你的工作台概览：3 个项目进行中，2 个任务待处理。</p>
+        </div>
+        <div class="uik-pagehead__actions">
+          <button type="button" class="uik-btn uik-btn--secondary uik-btn--sm"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-download"></use></svg>Export</button>
+          <button type="button" class="uik-btn uik-btn--sm" data-uik-toast="已创建新项目草稿" data-uik-toast-tone="success" data-uik-toast-title="New project"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg>New project</button>
+        </div>
+      </div>
+
+      <section class="st-grid" aria-label="关键指标">
+        <article class="uik-statcard">
+          <div class="uik-statcard__head"><span class="uik-statcard__label">Active projects</span><span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></span></div>
+          <div class="uik-statcard__value">12</div>
+          <div class="uik-statcard__meta"><span class="uik-statcard__trend"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>+2</span> this week</div>
+        </article>
+        <article class="uik-statcard">
+          <div class="uik-statcard__head"><span class="uik-statcard__label">Tasks completed</span><span class="uik-tile uik-tile--sm uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span></div>
+          <div class="uik-statcard__value">86%</div>
+          <div class="uik-statcard__meta">34 of 40 tasks done</div>
+        </article>
+        <article class="uik-statcard">
+          <div class="uik-statcard__head"><span class="uik-statcard__label">Team members</span><span class="uik-tile uik-tile--sm uik-tile--orange"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg></span></div>
+          <div class="uik-statcard__value">24</div>
+          <div class="uik-statcard__meta">3 new joined this month</div>
+        </article>
+        <article class="uik-statcard">
+          <div class="uik-statcard__head"><span class="uik-statcard__label">Hours tracked</span><span class="uik-tile uik-tile--sm uik-tile--blue"><svg class="uik-icon" aria-hidden="true"><use href="#i-clock"></use></svg></span></div>
+          <div class="uik-statcard__value">320<span class="uik-statcard__unit">h</span></div>
+          <div class="uik-statcard__meta">Across 5 projects</div>
+        </article>
+      </section>
+
+      <div class="st-cols">
+        <section class="uik-card" id="st-recent" aria-labelledby="st-recent-title" style="padding: 0; overflow: hidden;">
+          <div class="uik-card__head" style="padding: 18px 18px 0; margin-bottom: 14px;">
+            <div>
+              <h2 class="uik-card__title" id="st-recent-title">Recent projects</h2>
+              <p class="uik-card__sub">最近更新的 4 个项目</p>
+            </div>
+            <button type="button" class="uik-btn uik-btn--ghost uik-btn--sm">View all</button>
+          </div>
+          <div class="uik-table-wrap" style="border: 0; border-radius: 0; border-top: 1px solid var(--uik-border-subtle);">
+            <table class="uik-table">
+              <thead>
+                <tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Progress</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="uik-row"><span class="uik-tile uik-tile--sm uik-tile--violet" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><span class="uik-strong">Design system v1.0</span></div></td>
+                  <td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">AK</span><span class="uik-small">Ava Kim</span></div></td>
+                  <td><span class="uik-chip uik-chip--mint"><span class="uik-chip__dot"></span>On track</span></td>
+                  <td style="min-width: 150px;"><div class="uik-row"><div class="uik-progress uik-progress--sm" role="progressbar" aria-label="Design system v1.0 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--uik-progress-value: 72%;"><div class="uik-progress__bar"></div></div><span class="uik-caption">72%</span></div></td>
+                </tr>
+                <tr>
+                  <td><div class="uik-row"><span class="uik-tile uik-tile--sm uik-tile--orange" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-folder"></use></svg></span><span class="uik-strong">Mobile onboarding</span></div></td>
+                  <td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">MJ</span><span class="uik-small">Mia Jones</span></div></td>
+                  <td><span class="uik-chip uik-chip--orange">At risk</span></td>
+                  <td><div class="uik-row"><div class="uik-progress uik-progress--sm uik-progress--orange" role="progressbar" aria-label="Mobile onboarding 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--uik-progress-value: 40%;"><div class="uik-progress__bar"></div></div><span class="uik-caption">40%</span></div></td>
+                </tr>
+                <tr>
+                  <td><div class="uik-row"><span class="uik-tile uik-tile--sm uik-tile--pink" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-palette"></use></svg></span><span class="uik-strong">Landing page design</span></div></td>
+                  <td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">RL</span><span class="uik-small">Rachel Lee</span></div></td>
+                  <td><span class="uik-chip uik-chip--primary">In review</span></td>
+                  <td><div class="uik-row"><div class="uik-progress uik-progress--sm" role="progressbar" aria-label="Landing page design 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88" style="--uik-progress-value: 88%;"><div class="uik-progress__bar"></div></div><span class="uik-caption">88%</span></div></td>
+                </tr>
+                <tr>
+                  <td><div class="uik-row"><span class="uik-tile uik-tile--sm uik-tile--mint" aria-hidden="true"><svg class="uik-icon" aria-hidden="true"><use href="#i-chart"></use></svg></span><span class="uik-strong">Analytics dashboard</span></div></td>
+                  <td><div class="uik-row"><span class="uik-avatar uik-avatar--xs">AN</span><span class="uik-small">Alex Ng</span></div></td>
+                  <td><span class="uik-chip uik-chip--mint"><span class="uik-chip__dot"></span>On track</span></td>
+                  <td><div class="uik-row"><div class="uik-progress uik-progress--sm uik-progress--mint" role="progressbar" aria-label="Analytics dashboard 进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--uik-progress-value: 64%;"><div class="uik-progress__bar"></div></div><span class="uik-caption">64%</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="uik-stack">
+          <section class="uik-card" id="st-activity" aria-labelledby="st-activity-title">
+            <div class="uik-card__head">
+              <h2 class="uik-card__title" id="st-activity-title">Team activity</h2>
+              <button type="button" class="uik-iconbtn uik-iconbtn--sm uik-iconbtn--ghost" aria-label="活动更多操作"><svg class="uik-icon uik-icon--sm" aria-hidden="true"><use href="#i-more"></use></svg></button>
+            </div>
+            <div class="uik-list">
+              <div class="uik-listitem">
+                <span class="uik-tile uik-tile--sm uik-tile--mint"><svg class="uik-icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <div class="uik-listitem__main"><span class="uik-listitem__title">Mia 完成了 Mobile onboarding 评审</span><span class="uik-listitem__meta">10 分钟前</span></div>
+              </div>
+              <div class="uik-listitem">
+                <span class="uik-tile uik-tile--sm uik-tile--violet"><svg class="uik-icon" aria-hidden="true"><use href="#i-edit"></use></svg></span>
+                <div class="uik-listitem__main"><span class="uik-listitem__title">Ava 更新了 Design system v1.0</span><span class="uik-listitem__meta">1 小时前</span></div>
+              </div>
+              <div class="uik-listitem">
+                <span class="uik-tile uik-tile--sm uik-tile--orange"><svg class="uik-icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+                <div class="uik-listitem__main"><span class="uik-listitem__title">Rachel 在 Landing page 留下 3 条评论</span><span class="uik-listitem__meta">2 小时前</span></div>
+              </div>
+              <div class="uik-listitem">
+                <span class="uik-tile uik-tile--sm uik-tile--blue"><svg class="uik-icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                <div class="uik-listitem__main"><span class="uik-listitem__title">Alex 邀请 2 位新成员加入工作区</span><span class="uik-listitem__meta">昨天</span></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="uik-alert uik-alert--success" role="note">
+            <svg class="uik-icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+            <div class="uik-grow">
+              <div class="uik-alert__title">从这里开始你的页面</div>
+              <div class="uik-alert__text">复制 templates/starter.html，替换侧栏导航、指标卡与表格内容即可。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="uik-caption" style="text-align: center;">Lilac UI Kit · 起始模板（AppShell + 指标卡 + 表格 + 活动流）</p>
+    </main>
+  </div>
+
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/components.js" defer></script>
+</body>
+</html>
