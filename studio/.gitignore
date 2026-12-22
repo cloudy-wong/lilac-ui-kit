@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# 依赖与构建缓存
+node_modules/
+
+# 本地运行态 / agent 记忆
+.starwork/r2-staging/
+.workbuddy/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

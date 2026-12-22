@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "tiers": ["low", "medium", "high", "max"],
+  "default_tier": "medium",
+  "medium_rule": "high",
+  "rules": {
+    "high-risk-or-high-ambiguity": "max",
+    "medium-risk-or-medium-ambiguity": "high",
+    "otherwise": "caller preference, or default_tier",
+    "override": "调用方可用 prefer 指定非高风险环节的档位；高风险/高模糊环节强制 max，不可被 prefer 降低"
+  }
+}

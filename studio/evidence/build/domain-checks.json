@@ -1,0 +1,156 @@
+{
+  "ok": true,
+  "mode": "workspace",
+  "output": "",
+  "checks": {
+    "contract": {
+      "ok": true,
+      "mode": "workspace",
+      "output": "",
+      "checks": {
+        "contract.parse": {
+          "ok": true,
+          "detail": "config/ui-kit.contract.json"
+        },
+        "contract.tracks": {
+          "ok": true,
+          "detail": "tracks=['ux', 'ui', 'motion', 'code']"
+        },
+        "contract.themes": {
+          "ok": true,
+          "detail": "themes=['lavender', 'playful', 'saas-blue']"
+        },
+        "contract.stack": {
+          "ok": true,
+          "detail": "stack=native-web-components/typescript/uk-"
+        },
+        "contract.prompts": {
+          "ok": true,
+          "detail": "全部存在"
+        },
+        "contract.templates": {
+          "ok": true,
+          "detail": "全部存在"
+        },
+        "contract.reference": {
+          "ok": true,
+          "detail": "全部存在"
+        },
+        "contract.catalog": {
+          "ok": true,
+          "detail": "primitives=22 composites=18 missing=[] incomplete=[]"
+        },
+        "contract.module_manifest": {
+          "ok": true,
+          "detail": "模块清单哈希一致"
+        },
+        "contract.page_templates": {
+          "ok": true,
+          "detail": "pages=4 template_missing=[]"
+        },
+        "contract.accessibility": {
+          "ok": true,
+          "detail": "standard=WCAG 2.2 AA contrast=4.5 reduced_motion=True"
+        },
+        "contract.deliverable_modes": {
+          "ok": true,
+          "detail": "modes=['code', 'design-spec', 'motion-spec', 'ux-spec']"
+        },
+        "contract.component_sections": {
+          "ok": true,
+          "detail": "13 个组件章节齐全"
+        },
+        "contract.ux_sections": {
+          "ok": true,
+          "detail": "unmapped=[] missing_files=[]"
+        },
+        "contract.quality_gates": {
+          "ok": true,
+          "detail": "contract=['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8'] module=['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8']"
+        }
+      }
+    },
+    "tokens": {
+      "ok": true,
+      "mode": "workspace",
+      "output": "",
+      "checks": {
+        "tokens.contract": {
+          "ok": true,
+          "detail": "读取主题种子"
+        },
+        "tokens.seed_themes": {
+          "ok": true,
+          "detail": "三主题种子色语义键与对比度通过"
+        },
+        "tokens.schema": {
+          "ok": true,
+          "detail": "schema required=['color', 'grid', 'icon', 'motion', 'radius', 'schema_version', 'shadow', 'spacing', 'typography']"
+        },
+        "tokens.motion_template": {
+          "ok": true,
+          "detail": "keys=['delay', 'description', 'distance', 'duration', 'easing', 'name', 'performance', 'reducedMotion', 'scale', 'schema_version', 'specSections', 'spring', 'stagger', 'themes']"
+        }
+      }
+    },
+    "ux": {
+      "ok": true,
+      "mode": "workspace",
+      "output": "",
+      "checks": {
+        "ux.templates": {
+          "ok": true,
+          "detail": "UX 模板关键章节齐全"
+        },
+        "ux.page_template_sections": {
+          "ok": true,
+          "detail": "页面模板必需章节齐全"
+        },
+        "ux.prompts": {
+          "ok": true,
+          "detail": "UX 提示词存在"
+        }
+      }
+    },
+    "motion": {
+      "ok": true,
+      "mode": "workspace",
+      "output": "",
+      "checks": {
+        "motion.template_keys": {
+          "ok": true,
+          "detail": "keys=['delay', 'description', 'distance', 'duration', 'easing', 'name', 'performance', 'reducedMotion', 'scale', 'schema_version', 'specSections', 'spring', 'stagger', 'themes']"
+        },
+        "motion.durations": {
+          "ok": true,
+          "detail": "duration=['fast', 'instant', 'normal', 'page', 'slow']"
+        },
+        "motion.easings": {
+          "ok": true,
+          "detail": "easing=['emphasized', 'enter', 'exit', 'spring', 'standard']"
+        },
+        "motion.reduced_motion_contract": {
+          "ok": true,
+          "detail": "strategy=remove-transform-and-loop"
+        },
+        "motion.performance_contract": {
+          "ok": true,
+          "detail": "forbidden=['height', 'left', 'margin', 'padding', 'top', 'width'] cleanup=True"
+        },
+        "motion.spec_template": {
+          "ok": true,
+          "detail": "动效规格字段与组件动效模板齐全"
+        },
+        "motion.prompt": {
+          "ok": true,
+          "detail": "prompts/motion-system.md"
+        }
+      }
+    },
+    "unit_tests": {
+      "ok": true,
+      "detail": "run=12 failures=0 errors=0",
+      "run": 12
+    }
+  }
+}

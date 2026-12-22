@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "entry": "prompts/control.md",
+  "policy": "只加载当前任务需要的模块；每次加载记录到轨迹（kind=load），不得一次性倾倒全部内容。",
+  "modules": [
+    {"id": "control", "path": "prompts/control.md", "always": true, "when": "UI Kit Studio 主控提示，始终加载"},
+    {"id": "requirements", "path": "prompts/requirements.md", "always": false, "when": "用户需求入口、需求 intake/补全/确认、追踪与流程时"},
+    {"id": "preflight", "path": "prompts/preflight.md", "always": false, "when": "开工前预检与确认闸门"},
+    {"id": "memory", "path": "prompts/memory.md", "always": false, "when": "读写记忆、压缩、遗忘或上下文管理时"},
+    {"id": "orchestration", "path": "prompts/orchestration.md", "always": false, "when": "任务拆解、动态编排、子代理或多会话接力时"},
+    {"id": "verification", "path": "prompts/verification.md", "always": false, "when": "契约、候选、独立验证、修补与验收时"},
+    {"id": "inheritance", "path": "prompts/inheritance.md", "always": false, "when": "继承 StarWork/RMP 特性、插件、提示词插件或调整副本时"},
+    {"id": "governance", "path": "prompts/governance.md", "always": false, "when": "特性矩阵、决策卡、根因、ADLC、反形式化与完成闸门时"},
+    {"id": "concurrency", "path": "prompts/concurrency.md", "always": false, "when": "多会话并发、共享只读核心、项目隔离与可移植性时"},
+    {"id": "quality", "path": "prompts/quality.md", "always": false, "when": "质量硬底线、质量与 token 平衡、反偷懒/反形式化时"},
+    {"id": "reference-analysis", "path": "prompts/reference-analysis.md", "always": false, "when": "拆解参考图、提炼风格 DNA、确定三主题映射时"},
+    {"id": "ux-design", "path": "prompts/ux-design.md", "always": false, "when": "用户研究、JTBD、信息架构、任务流、线框、UX 文案与可用性验证时"},
+    {"id": "design-system", "path": "prompts/design-system.md", "always": false, "when": "设计 Token、三主题、设计基础、图标与插画规范时"},
+    {"id": "component-spec", "path": "prompts/component-spec.md", "always": false, "when": "组件清单、组件规格、API、状态、无障碍与动效要求时"},
+    {"id": "motion-system", "path": "prompts/motion-system.md", "always": false, "when": "动效 Token、组件交互动效、页面过渡、降级与性能时"},
+    {"id": "web-components", "path": "prompts/web-components.md", "always": false, "when": "原生 Web Components 实现、样式隔离、事件、表单关联、测试与构建时"},
+    {"id": "page-templates", "path": "prompts/page-templates.md", "always": false, "when": "项目看板、课程学习首页、学习计划时间线、课程活动与排期页面模板时"},
+    {"id": "visual-qa", "path": "prompts/visual-qa.md", "always": false, "when": "三主题视觉检查、无障碍、键盘、响应式、截图与回归时"},
+    {"id": "handoff", "path": "prompts/handoff.md", "always": false, "when": "文档站、示例、版本、许可证、交接与残余风险时"}
+  ]
+}

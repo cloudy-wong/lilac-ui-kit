@@ -1,0 +1,148 @@
+{
+  "ok": true,
+  "mode": "output",
+  "output": "output/lumo-ui-kit",
+  "checks": {
+    "contract": {
+      "ok": true,
+      "mode": "output",
+      "output": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit",
+      "checks": {
+        "output.root": {
+          "ok": true,
+          "detail": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit"
+        },
+        "output.required_files": {
+          "ok": true,
+          "detail": "全部存在"
+        },
+        "output.pages": {
+          "ok": true,
+          "detail": "四类页面模板与示例齐全"
+        },
+        "output.components": {
+          "ok": true,
+          "detail": "40 个组件规格与实现齐全"
+        },
+        "output.ux_docs": {
+          "ok": true,
+          "detail": "UX 文档齐全"
+        },
+        "output.wireframes": {
+          "ok": true,
+          "detail": "wireframes=4 need>=4"
+        }
+      }
+    },
+    "tokens": {
+      "ok": true,
+      "mode": "output",
+      "output": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit",
+      "checks": {
+        "output.root": {
+          "ok": true,
+          "detail": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit"
+        },
+        "tokens.output_parse": {
+          "ok": true,
+          "detail": "tokens/design-tokens.json"
+        },
+        "tokens.output_structure": {
+          "ok": true,
+          "detail": "keys=['color', 'grid', 'icon', 'meta', 'motion', 'radius', 'schema_version', 'shadow', 'spacing', 'typography', 'zIndex']"
+        },
+        "tokens.output_default_contrast": {
+          "ok": true,
+          "detail": "默认主题对比度通过"
+        },
+        "tokens.output_themes": {
+          "ok": true,
+          "detail": "三主题键一致且对比度通过"
+        },
+        "tokens.output_no_hardcoded_theme": {
+          "ok": true,
+          "detail": "组件与示例未硬编码色值或主题分支"
+        }
+      }
+    },
+    "ux": {
+      "ok": true,
+      "mode": "output",
+      "output": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit",
+      "checks": {
+        "output.root": {
+          "ok": true,
+          "detail": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit"
+        },
+        "ux.output_docs": {
+          "ok": true,
+          "detail": "UX 文档齐全"
+        },
+        "ux.output_content": {
+          "ok": true,
+          "detail": "任务流与文案覆盖关键场景"
+        },
+        "ux.output_pages": {
+          "ok": true,
+          "detail": "四类页面模板 UX 章节齐全"
+        },
+        "ux.output_wireframes": {
+          "ok": true,
+          "detail": "wireframes=4"
+        }
+      }
+    },
+    "motion": {
+      "ok": true,
+      "mode": "output",
+      "output": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit",
+      "checks": {
+        "output.root": {
+          "ok": true,
+          "detail": "D:\\Test-work\\ui-kit-studio\\output\\lumo-ui-kit"
+        },
+        "motion.output_parse": {
+          "ok": true,
+          "detail": "tokens/motion-tokens.json"
+        },
+        "motion.output_keys": {
+          "ok": true,
+          "detail": "keys=['delay', 'description', 'distance', 'duration', 'easing', 'name', 'performance', 'reducedMotion', 'scale', 'schema_version', 'spring', 'stagger', 'themes']"
+        },
+        "motion.output_themes": {
+          "ok": true,
+          "detail": "themes=['lavender', 'playful', 'saas-blue']"
+        },
+        "motion.output_reduced_motion_contract": {
+          "ok": true,
+          "detail": "strategy=remove-transform-and-loop"
+        },
+        "motion.output_docs": {
+          "ok": true,
+          "detail": "动效文档齐全"
+        },
+        "motion.output_src": {
+          "ok": true,
+          "detail": "动效实现包含降级与清理"
+        },
+        "motion.output_no_layout_animation": {
+          "ok": true,
+          "detail": "未发现布局属性动画"
+        },
+        "motion.output_component_specs": {
+          "ok": true,
+          "detail": "组件规格均含 motion 章节"
+        },
+        "motion.output_page_specs": {
+          "ok": true,
+          "detail": "页面模板均含 motion 章节"
+        }
+      }
+    },
+    "unit_tests": {
+      "ok": true,
+      "detail": "run=12 failures=0 errors=0",
+      "run": 12
+    }
+  }
+}

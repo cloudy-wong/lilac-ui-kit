@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "request": "参考四张UI截图，产出零依赖 HTML/CSS/JS 的 UI Kit 开发套件",
+  "complexity": "complex",
+  "route": {
+    "phases": [
+      "intake",
+      "discovery",
+      "design",
+      "build",
+      "verify"
+    ],
+    "candidates": 2,
+    "independent_review": true,
+    "parallel": true,
+    "loop": true,
+    "memory": [
+      "semantic",
+      "procedural",
+      "episodic"
+    ],
+    "note": "高复杂度：保留多条真实候选、独立证伪、循环修复与编排"
+  },
+  "routing": {
+    "deterministic": [
+      "plan",
+      "preflight",
+      "state",
+      "gate",
+      "memory",
+      "trace",
+      "plugin",
+      "prompt",
+      "context",
+      "tier",
+      "delegate",
+      "candidate",
+      "review",
+      "flywheel",
+      "defect",
+      "repair",
+      "workspace",
+      "task",
+      "session",
+      "capability"
+    ],
+    "semantic": [
+      "需求解读",
+      "方案写作",
+      "候选比较",
+      "风险判断",
+      "验收解释"
+    ]
+  },
+  "workflow_first": true,
+  "principle": "从最低复杂度开始：只在复杂度需要时启用候选、独立验证、并行、循环与编排。"
+}

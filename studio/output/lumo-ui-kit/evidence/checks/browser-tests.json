@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-22T17:19:34.664Z",
+  "base": "http://127.0.0.1:4173",
+  "browser": "159.0.8154.110",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "name": "pages load without runtime errors",
+      "ok": true,
+      "detail": "5 pages, 0 console/page errors, no desktop overflow",
+      "at": "2026-12-22T17:16:40.035Z"
+    },
+    {
+      "name": "mobile 360px pages have no page-level horizontal overflow",
+      "ok": true,
+      "detail": "5 pages fit in 360px viewport (container scroll only)",
+      "at": "2026-12-22T17:16:51.355Z"
+    },
+    {
+      "name": "all four examples render 7 preview states without errors",
+      "ok": true,
+      "detail": "24 page×state combinations verified",
+      "at": "2026-12-22T17:17:25.561Z"
+    },
+    {
+      "name": "dashboard: task toggle updates count, ring and toast; toggle back restores",
+      "ok": true,
+      "detail": "toggle done → 3/5, ring 83, toast; rollback → pending, 72",
+      "at": "2026-12-22T17:17:29.667Z"
+    },
+    {
+      "name": "dashboard: modal validates title, blocks duplicate submit, adds task and restores focus",
+      "ok": true,
+      "detail": "validation error shown; task added; total 6; focus restored to trigger",
+      "at": "2026-12-22T17:17:34.535Z"
+    },
+    {
+      "name": "dashboard: week strip arrow keys change selected date and summary",
+      "ok": true,
+      "detail": "ArrowRight → 12-23, End → 12-27, summary updated",
+      "at": "2026-12-22T17:17:37.379Z"
+    },
+    {
+      "name": "learning-home: course switch, search filter and enroll flow",
+      "ok": true,
+      "detail": "switch updates hero/ring; search empty + 1 match; enroll → enrolled + label",
+      "at": "2026-12-22T17:17:43.249Z"
+    },
+    {
+      "name": "learning-plan: drawer validates, creates node and restores focus; Esc closes",
+      "ok": true,
+      "detail": "nodes 3 → 4; focus restored; Esc closes",
+      "at": "2026-12-22T17:17:50.490Z"
+    },
+    {
+      "name": "learning-plan: mark all read, dismiss + undo, range toggle and focus timer",
+      "ok": true,
+      "detail": "unread→0; dismiss→-1; undo restores; day view 1 node; timer starts/pauses",
+      "at": "2026-12-22T17:17:56.047Z"
+    },
+    {
+      "name": "learning-plan: search filters nodes and clears on preview state change",
+      "ok": true,
+      "detail": "filter 1 node, no-result hint, state reset works",
+      "at": "2026-12-22T17:18:00.191Z"
+    },
+    {
+      "name": "course-activity: tabs, table rows, pagination and sorting",
+      "ok": true,
+      "detail": "9 events; table 4 rows/page; pagination 5–8; sort aria-sort set",
+      "at": "2026-12-22T17:18:04.691Z"
+    },
+    {
+      "name": "course-activity: filter chips, no-results, clear; day view; event detail",
+      "ok": true,
+      "detail": "live=3; no-result overlay; clear=9; day view=2; detail shown",
+      "at": "2026-12-22T17:18:09.649Z"
+    },
+    {
+      "name": "course-activity: create activity validates, inserts into timeline/table and updates detail",
+      "ok": true,
+      "detail": "validation error; new event inserted; 9 → 10; detail selected",
+      "at": "2026-12-22T17:18:15.743Z"
+    },
+    {
+      "name": "theme, URL state and localStorage persistence work without reload loss",
+      "ok": true,
+      "detail": "URL params applied; panel switches theme/state; reload keeps saas-blue",
+      "at": "2026-12-22T17:18:20.720Z"
+    },
+    {
+      "name": "reduced motion disables decorative animation and transition durations",
+      "ok": true,
+      "detail": "system reduced-motion → data-uk-motion=reduced; decor animation=none; host transition-duration=1e-05s",
+      "at": "2026-12-22T17:18:23.098Z"
+    },
+    {
+      "name": "home: dropdown keyboard, tabs arrow keys, empty state action",
+      "ok": true,
+      "detail": "dropdown open/first focus/ArrowDown/Esc return; tabs ArrowRight; empty action feedback",
+      "at": "2026-12-22T17:18:30.044Z"
+    },
+    {
+      "name": "preview dock covers no interactive controls or desktop text; plan toolbar covers no interactive controls",
+      "ok": true,
+      "detail": "8 page×viewport combinations: 0 interactive covered; desktop preview dock covers 0 text; floating toolbar text overlaps desktop=2 mobile=7 (by-design floating dock, see docs/qa/visual-qa.md)",
+      "at": "2026-12-22T17:18:51.172Z"
+    },
+    {
+      "name": "focused controls scroll clear of fixed docks (scroll-padding-bottom)",
+      "ok": true,
+      "detail": "scroll-padding-bottom=140px; focused control bottom 754 <= toolbar top 878",
+      "at": "2026-12-22T17:18:55.474Z"
+    },
+    {
+      "name": "axe-core: no serious/critical violations across pages, themes and dialog/list states",
+      "ok": true,
+      "detail": "home-lavender:0(0) dashboard-lavender:0(0) home-learning-lavender:0(0) learning-plan-playful:0(0) course-activity-saas:0(0) dashboard-modal:0(0) course-activity-table:0(0) learning-home-error:0(0)",
+      "at": "2026-12-22T17:19:34.657Z"
+    },
+    {
+      "name": "build artifacts exist for ESM library and type declarations",
+      "ok": true,
+      "detail": "ESM lib 236 KB + types + 5 HTML entries",
+      "at": "2026-12-22T17:19:34.664Z"
+    }
+  ]
+}

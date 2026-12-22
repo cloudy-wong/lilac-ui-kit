@@ -1,0 +1,12 @@
+{
+  "id": "D4",
+  "question": "页面模板范围如何确定？",
+  "options": "四张参考图各 1 套整页模板 + 1 个空白起始模板|仅做组件不做模板",
+  "impact": "模板数量与验证范围",
+  "critical": false,
+  "status": "answered",
+  "created_at": "2026-12-22T07:37:24+00:00",
+  "answer": "四张参考图各 1 套整页模板（project-dashboard / learning-home / learning-plan / course-activity）+ starter 起始页",
+  "answered_by": "用户",
+  "answered_at": "2026-12-22T07:37:25+00:00"
+}

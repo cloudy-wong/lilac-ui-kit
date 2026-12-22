@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "stages": {
+    "entry": {
+      "status": "done",
+      "evidence": [
+        "docs/build-requirements.md"
+      ],
+      "at": "2026-12-22T08:48:10+00:00"
+    },
+    "requirements_intake": {
+      "status": "done",
+      "evidence": [
+        ".starwork/requirements.json"
+      ],
+      "at": "2026-12-22T08:48:10+00:00"
+    },
+    "requirements_completion": {
+      "status": "done",
+      "evidence": [
+        "evidence/build/domain-checks.json"
+      ],
+      "at": "2026-12-22T08:48:11+00:00"
+    },
+    "requirements_confirm": {
+      "status": "pending",
+      "evidence": [
+        "docs/handoff.md"
+      ],
+      "at": "2026-12-22T08:56:50+00:00"
+    },
+    "preflight": {
+      "status": "done",
+      "evidence": [
+        "README.md"
+      ],
+      "at": "2026-12-22T08:48:12+00:00"
+    },
+    "plan": {
+      "status": "done",
+      "evidence": [
+        "evidence/build/inherit-plan.json"
+      ],
+      "at": "2026-12-22T08:48:13+00:00"
+    },
+    "design": {
+      "status": "done",
+      "evidence": [
+        "config/ui-kit.contract.json"
+      ],
+      "at": "2026-12-22T08:48:13+00:00"
+    },
+    "build": {
+      "status": "done",
+      "evidence": [
+        "scripts/run_checks.py"
+      ],
+      "at": "2026-12-22T08:48:14+00:00"
+    },
+    "verify": {
+      "status": "done",
+      "evidence": [
+        "evidence/build/selfcheck.json"
+      ],
+      "at": "2026-12-22T08:48:14+00:00"
+    },
+    "independent_review": {
+      "status": "done",
+      "evidence": [
+        "evidence/build/external-review-round3.md"
+      ],
+      "at": "2026-12-22T08:57:42+00:00"
+    },
+    "adlc": {
+      "status": "done",
+      "evidence": [
+        ".starwork/flywheel.jsonl"
+      ],
+      "at": "2026-12-22T08:57:43+00:00"
+    },
+    "traceability": {
+      "status": "done",
+      "evidence": [
+        ".starwork/traceability.json"
+      ],
+      "at": "2026-12-22T08:48:16+00:00"
+    },
+    "completion": {
+      "status": "pending",
+      "evidence": []
+    },
+    "archive": {
+      "status": "pending",
+      "evidence": [
+        "evidence/build/handoff.md"
+      ],
+      "at": "2026-12-22T08:56:50+00:00"
+    }
+  },
+  "created_at": "2026-12-22T08:47:39+00:00"
+}

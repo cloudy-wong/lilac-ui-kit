@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "tokens.structure",
+      "ok": true,
+      "detail": "顶层键完整"
+    },
+    {
+      "id": "tokens.semantic",
+      "ok": true,
+      "detail": "semantic=17, accents=8"
+    },
+    {
+      "id": "tokens.motion",
+      "ok": true,
+      "detail": "themes=['lavender', 'playful', 'saas-blue'] strategy=remove-transform-and-loop"
+    },
+    {
+      "id": "theme.lavender.keys",
+      "ok": true,
+      "detail": "语义键与基础 Token 一致"
+    },
+    {
+      "id": "theme.lavender.contrast",
+      "ok": true,
+      "detail": "13 组对比度通过，最低 4.67"
+    },
+    {
+      "id": "theme.lavender.component_contrast",
+      "ok": true,
+      "detail": "5 组组件配对通过，最低 5.33"
+    },
+    {
+      "id": "theme.lavender.dark.keys",
+      "ok": true,
+      "detail": "暗色语义键与基础 Token 一致"
+    },
+    {
+      "id": "theme.lavender.dark.contrast",
+      "ok": true,
+      "detail": "暗色 13 组对比度通过，最低 5.16"
+    },
+    {
+      "id": "theme.playful.keys",
+      "ok": true,
+      "detail": "语义键与基础 Token 一致"
+    },
+    {
+      "id": "theme.playful.contrast",
+      "ok": true,
+      "detail": "13 组对比度通过，最低 4.67"
+    },
+    {
+      "id": "theme.playful.component_contrast",
+      "ok": true,
+      "detail": "5 组组件配对通过，最低 5.33"
+    },
+    {
+      "id": "theme.playful.dark.keys",
+      "ok": true,
+      "detail": "暗色语义键与基础 Token 一致"
+    },
+    {
+      "id": "theme.playful.dark.contrast",
+      "ok": true,
+      "detail": "暗色 13 组对比度通过，最低 5.47"
+    },
+    {
+      "id": "theme.saas-blue.keys",
+      "ok": true,
+      "detail": "语义键与基础 Token 一致"
+    },
+    {
+      "id": "theme.saas-blue.contrast",
+      "ok": true,
+      "detail": "13 组对比度通过，最低 4.7"
+    },
+    {
+      "id": "theme.saas-blue.component_contrast",
+      "ok": true,
+      "detail": "5 组组件配对通过，最低 5.33"
+    },
+    {
+      "id": "theme.saas-blue.dark.keys",
+      "ok": true,
+      "detail": "暗色语义键与基础 Token 一致"
+    },
+    {
+      "id": "theme.saas-blue.dark.contrast",
+      "ok": true,
+      "detail": "暗色 13 组对比度通过，最低 5.58"
+    },
+    {
+      "id": "components.pairing",
+      "ok": true,
+      "detail": "40 个实现与 40 份规格一一对应"
+    },
+    {
+      "id": "components.sections",
+      "ok": true,
+      "detail": "40 份规格均包含 13 个必需章节"
+    },
+    {
+      "id": "components.coverage",
+      "ok": true,
+      "detail": "每个组件都有文档站/示例页/测试覆盖"
+    },
+    {
+      "id": "components.no_hardcoded_hex",
+      "ok": true,
+      "detail": "组件实现未出现硬编码十六进制色值"
+    }
+  ]
+}

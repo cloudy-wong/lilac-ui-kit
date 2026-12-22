@@ -1,0 +1,18 @@
+{"at": "2026-12-22T08:10:30+00:00", "kind": "route", "msg": "entry.start level=detailed"}
+{"at": "2026-12-22T08:10:31+00:00", "kind": "route", "msg": "requirements.intake level=detailed questions=0"}
+{"at": "2026-12-22T08:36:49+00:00", "kind": "route", "msg": "decision.request id=D1 critical=True"}
+{"at": "2026-12-22T08:37:06+00:00", "kind": "route", "msg": "decision.request id=D2 critical=True"}
+{"at": "2026-12-22T08:37:08+00:00", "kind": "route", "msg": "decision.request id=D3 critical=True"}
+{"at": "2026-12-22T08:37:09+00:00", "kind": "route", "msg": "decision.request id=D4 critical=True"}
+{"at": "2026-12-22T08:49:52+00:00", "kind": "acceptance", "msg": "flywheel.round=1 score=0.58 delta=None"}
+{"at": "2026-12-22T08:49:53+00:00", "kind": "acceptance", "msg": "flywheel.round=2 score=0.62 delta=0.04"}
+{"at": "2026-12-22T09:57:07+00:00", "kind": "acceptance", "msg": "defect.close id=DEF1 evidence=templates/motion-tokens.json:98"}
+{"at": "2026-12-22T09:57:08+00:00", "kind": "acceptance", "msg": "defect.close id=DEF2 evidence=tests/test_domain.py:162"}
+{"at": "2026-12-22T09:57:08+00:00", "kind": "acceptance", "msg": "defect.close id=DEF3 evidence=bin/sw:2555"}
+{"at": "2026-12-22T09:57:09+00:00", "kind": "acceptance", "msg": "defect.close id=DEF4 evidence=bin/sw:2052"}
+{"at": "2026-12-22T09:57:09+00:00", "kind": "acceptance", "msg": "defect.close id=DEF5 evidence=bin/sw:2841"}
+{"at": "2026-12-22T09:57:10+00:00", "kind": "acceptance", "msg": "defect.close id=DEF6 evidence=bin/sw:3186"}
+{"at": "2026-12-22T09:57:10+00:00", "kind": "acceptance", "msg": "defect.close id=DEF7 evidence=bin/sw:3417"}
+{"at": "2026-12-22T09:57:11+00:00", "kind": "acceptance", "msg": "defect.close id=DEF8 evidence=bin/governance.py:732"}
+{"at": "2026-12-22T09:57:12+00:00", "kind": "acceptance", "msg": "flywheel.round=3 score=0.84 delta=0.22"}
+{"at": "2026-12-22T10:09:12+00:00", "kind": "acceptance", "msg": "flywheel.round=4 score=0.91 delta=0.07"}

@@ -1,0 +1,26 @@
+{"at": "2026-12-22T06:33:52+00:00", "kind": "route", "msg": "entry.start level=vague"}
+{"at": "2026-12-22T06:34:54+00:00", "kind": "route", "msg": "requirements.intake level=detailed questions=0"}
+{"at": "2026-12-22T06:40:28+00:00", "kind": "acceptance", "msg": "requirements.confirm by=Cloudy"}
+{"at": "2026-12-22T06:41:34+00:00", "kind": "route", "msg": "plan.create complexity=complex candidates=2"}
+{"at": "2026-12-22T06:41:35+00:00", "kind": "command", "msg": "preflight", "ok": false, "target": "D:\\Test-work\\ui-kit-devkit"}
+{"at": "2026-12-22T07:37:12+00:00", "kind": "route", "msg": "task.add T1 mode=serial depends="}
+{"at": "2026-12-22T07:37:13+00:00", "kind": "route", "msg": "task.add T2 mode=serial depends=T1"}
+{"at": "2026-12-22T07:37:14+00:00", "kind": "route", "msg": "task.add T3 mode=serial depends=T2"}
+{"at": "2026-12-22T07:37:15+00:00", "kind": "route", "msg": "task.add T4 mode=serial depends=T3"}
+{"at": "2026-12-22T07:37:16+00:00", "kind": "route", "msg": "task.add T5 mode=serial depends=T3"}
+{"at": "2026-12-22T07:37:17+00:00", "kind": "route", "msg": "task.add T6 mode=serial depends=T4,T5"}
+{"at": "2026-12-22T07:37:18+00:00", "kind": "route", "msg": "decision.request id=D1 critical=True"}
+{"at": "2026-12-22T07:37:20+00:00", "kind": "route", "msg": "decision.request id=D2 critical=True"}
+{"at": "2026-12-22T07:37:22+00:00", "kind": "route", "msg": "decision.request id=D3 critical=False"}
+{"at": "2026-12-22T07:37:24+00:00", "kind": "route", "msg": "decision.request id=D4 critical=False"}
+{"at": "2026-12-22T07:39:11+00:00", "kind": "acceptance", "msg": "flywheel.round=1 score=0.55 delta=None"}
+{"at": "2026-12-22T07:39:12+00:00", "kind": "acceptance", "msg": "flywheel.round=2 score=0.8 delta=0.25"}
+{"at": "2026-12-22T07:39:13+00:00", "kind": "acceptance", "msg": "flywheel.round=3 score=0.94 delta=0.14"}
+{"at": "2026-12-22T07:39:14+00:00", "kind": "command", "msg": "candidate.add id=C1 maker=lead"}
+{"at": "2026-12-22T07:39:51+00:00", "kind": "acceptance", "msg": "defect.close id=DEF1 evidence=D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:5"}
+{"at": "2026-12-22T07:39:51+00:00", "kind": "acceptance", "msg": "defect.close id=DEF2 evidence=D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:14"}
+{"at": "2026-12-22T07:39:52+00:00", "kind": "acceptance", "msg": "defect.close id=DEF3 evidence=D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:22"}
+{"at": "2026-12-22T07:39:53+00:00", "kind": "acceptance", "msg": "defect.close id=DEF4 evidence=D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:30"}
+{"at": "2026-12-22T07:39:54+00:00", "kind": "acceptance", "msg": "review.upheld target=C1"}
+{"at": "2026-12-22T07:39:55+00:00", "kind": "acceptance", "msg": "review.upheld target=C1"}
+{"at": "2026-12-22T07:39:56+00:00", "kind": "acceptance", "msg": "review.upheld target=C1"}

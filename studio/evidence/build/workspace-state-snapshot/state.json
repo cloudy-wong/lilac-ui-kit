@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project": "ui-kit-studio",
+  "phase": "verify",
+  "status": "active",
+  "revision": 4,
+  "updated_at": "2026-12-22T08:57:24+00:00",
+  "notes": [],
+  "gates": {},
+  "artifacts": {},
+  "events": [
+    {
+      "type": "transition",
+      "to": "discovery",
+      "reason": "UI Kit Studio 构建进度同步"
+    },
+    {
+      "type": "transition",
+      "to": "design",
+      "reason": "UI Kit Studio 构建进度同步"
+    },
+    {
+      "type": "transition",
+      "to": "build",
+      "reason": "UI Kit Studio 构建进度同步"
+    },
+    {
+      "type": "transition",
+      "to": "verify",
+      "reason": "UI Kit Studio 构建进度同步"
+    }
+  ]
+}

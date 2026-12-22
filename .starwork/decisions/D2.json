@@ -1,0 +1,12 @@
+{
+  "id": "D2",
+  "question": "输出位置与 StarWork 自检异常如何处理？",
+  "options": "D:/Test-work/ui-kit-devkit + 先修复自检再开工|带记录继续|换干净工作区",
+  "impact": "决定产物隔离、治理基线与闸门可用性",
+  "critical": true,
+  "status": "answered",
+  "created_at": "2026-12-22T07:37:20+00:00",
+  "answer": "输出到 D:/Test-work/ui-kit-devkit 独立工作区；先修复自检 2 项失败（CRLF 恢复 LF 字节）再开工；不访问 ui-kit-workspace；用户 2026-12-22 已确认",
+  "answered_by": "用户",
+  "answered_at": "2026-12-22T07:37:21+00:00"
+}

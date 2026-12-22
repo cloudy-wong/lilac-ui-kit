@@ -1,13 +1,13 @@
-# 本地治理与内部证据（不随公开仓库发布）
-.starwork/
-evidence/
-requirements.md
-DELIVERY.md
-feature-matrix.json
-
-# Python / 编辑器 / 系统
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Node / 构建
+node_modules/
+
+# 编辑器 / 系统
 .idea/
 .vscode/
 .DS_Store

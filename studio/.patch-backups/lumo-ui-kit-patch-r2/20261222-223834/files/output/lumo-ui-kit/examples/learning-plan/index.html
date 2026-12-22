@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-uk-theme="playful">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumo 学习计划时间线示例：学习路径节点、统计卡、事件流与底部悬浮工具条。" />
+  <title>学习计划 · Lumo</title>
+  <link rel="icon" href="data:," />
+</head>
+<body class="plan-body">
+  <header class="plan-top">
+    <div class="plan-top-inner">
+      <div class="pt-left">
+        <a class="brand brand--dark" href="../../index.html" aria-label="Lumo 文档首页"><span class="brand-mark"><span data-icon="sparkles" data-size="21"></span></span><span>Lumo</span></a>
+        <nav class="pt-nav" aria-label="顶部导航">
+          <a href="../project-dashboard/index.html">项目看板</a>
+          <a href="../learning-home/index.html">课程首页</a>
+          <a class="is-active" href="../learning-plan/index.html" aria-current="page">学习计划</a>
+          <a href="../course-activity/index.html">课程活动</a>
+        </nav>
+      </div>
+      <label class="pt-search" for="planSearch">
+        <span class="pt-search-ico" data-icon="search" data-size="17"></span>
+        <span class="sr-only">搜索计划、节点或事件</span>
+        <input id="planSearch" type="search" placeholder="搜索计划、节点或事件…" autocomplete="off" />
+      </label>
+      <div class="pt-actions">
+        <uk-tooltip content="查看通知"><button class="pt-icon" id="planNotif" type="button" aria-label="通知，3 条未读"><span data-icon="bell" data-size="19"></span><span class="pt-badge">3</span></button></uk-tooltip>
+        <uk-avatar name="林夏" size="sm" status="online"></uk-avatar>
+      </div>
+    </div>
+  </header>
+
+  <nav class="plan-mobile-nav" aria-label="移动端导航">
+    <a href="../project-dashboard/index.html">项目看板</a>
+    <a href="../learning-home/index.html">课程首页</a>
+    <a class="is-active" href="../learning-plan/index.html" aria-current="page">学习计划</a>
+    <a href="../course-activity/index.html">课程活动</a>
+  </nav>
+
+  <div class="plan-page">
+    <div class="app-frame">
+      <uk-sidebar class="plan-side" id="planSide" width="224" label="主导航" active="learning-plan"
+        items='[{"id":"project-dashboard","label":"项目看板","icon":"grid","href":"../project-dashboard/index.html"},{"id":"learning-home","label":"课程首页","icon":"book","href":"../learning-home/index.html"},{"id":"learning-plan","label":"学习计划","icon":"calendar","href":"../learning-plan/index.html"},{"id":"course-activity","label":"课程活动","icon":"activity","href":"../course-activity/index.html"},{"id":"team","label":"学习伙伴","icon":"users","href":"#team","badge":"2"}]'>
+        <span slot="brand" class="ps-brand"><span class="ps-dot" aria-hidden="true"></span>我的学习空间</span>
+        <div slot="footer" class="ps-foot"><span class="ps-foot-ico" data-icon="flame" data-size="16"></span><div><strong>12 天连续学习</strong><span>本周已投入 8.5 小时</span></div></div>
+      </uk-sidebar>
+
+      <div class="frame-main">
+        <div class="frame-default" data-default-view>
+          <section class="plan-canvas" aria-labelledby="planTitle">
+            <span class="canvas-blob b1" aria-hidden="true"></span>
+            <span class="canvas-blob b2" aria-hidden="true"></span>
+            <div class="canvas-head">
+              <div>
+                <p class="uk-eyebrow canvas-eyebrow">学习计划 · 12月第 4 周</p>
+                <h1 id="planHeading" class="uk-h1">我的学习路径</h1>
+                <p class="canvas-sub uk-muted">按自己的节奏，一步一步完成本周计划。</p>
+              </div>
+              <uk-button id="addPlanTop" variant="primary"><span slot="start" data-icon="plus" data-size="17"></span>添加计划</uk-button>
+            </div>
+
+            <div class="plan-stats">
+              <uk-stat-card label="连续学习" value="12" suffix="天" delta="+3 天" trend="up" tone="warning" icon="flame" hint="本周保持 5 天"></uk-stat-card>
+              <uk-stat-card label="本周完成" value="6/8" suffix="项" delta="+2" trend="up" tone="success" icon="check-circle" hint="还剩 2 项计划"></uk-stat-card>
+              <uk-stat-card label="阶段完成率" value="72" suffix="%" delta="+8%" trend="up" tone="default" icon="target" hint="较上周更快"></uk-stat-card>
+            </div>
+
+            <div class="path-head">
+              <h2 class="section-title">本周节点</h2>
+              <div class="path-legend"><span><i class="lg done"></i>已完成</span><span><i class="lg current"></i>进行中</span><span><i class="lg next"></i>待开始</span></div>
+            </div>
+            <p class="search-empty" id="planSearchEmpty" hidden>没有找到匹配的计划节点，试试更短的关键词。</p>
+
+            <ol class="path" id="pathList" data-range="week">
+              <li class="node is-done node-enter">
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="check" data-size="17" data-stroke="2.4"></span></span></div>
+                <div class="node-card-wrap tilt-l">
+                  <span class="sticker pill-sticker" aria-hidden="true">+20 XP</span>
+                  <span class="sticker star-sticker uk-decor-float" aria-hidden="true"><span data-icon="star" data-size="18"></span></span>
+                  <uk-card class="node-card node-card-done" padding="md">
+                    <div class="node-top"><div class="chip-row"><uk-badge tone="success" dot>已完成</uk-badge><uk-badge tone="neutral">阶段一 · 用户洞察</uk-badge></div><span class="node-date"><span data-icon="calendar" data-size="14"></span>12月15日–18日</span></div>
+                    <h3 class="node-title">用户洞察</h3>
+                    <p class="node-desc">完成 3 次用户访谈，整理出 6 条关键观察，并把它们归纳成 2 个可验证的机会点。</p>
+                    <div class="node-foot"><div class="avatar-stack"><uk-avatar name="林夏" size="xs"></uk-avatar><uk-avatar name="周屿" size="xs" tone="2"></uk-avatar><uk-avatar name="陈默" size="xs" tone="1"></uk-avatar></div><span class="node-meta">3/3 任务 · 2 份产出</span><button class="text-link" type="button" data-node-action="回顾：用户洞察">查看阶段回顾 <span data-icon="arrow-right" data-size="14"></span></button></div>
+                  </uk-card>
+                </div>
+              </li>
+
+              <li class="node is-current node-enter" aria-current="step">
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="play" data-size="15"></span></span></div>
+                <div class="node-card-wrap tilt-r">
+                  <span class="sticker tag-sticker" aria-hidden="true">正在进行</span>
+                  <span class="sticker spark-sticker uk-decor-float" aria-hidden="true"><span data-icon="sparkles" data-size="18"></span></span>
+                  <uk-progress-card class="node-card active-card" title="信息架构" subtitle="12月19日–25日 · 2/4 任务" value="55" status="active" icon="layers" meta="下一步：完成卡片分类"
+                    data-tagline="把访谈洞察整理成可验证的信息结构，完成 4 张核心页面草图。">
+                    <uk-button slot="action" id="continueNode" size="sm" variant="primary">继续学习 <span slot="end" data-icon="arrow-right" data-size="14"></span></uk-button>
+                  </uk-progress-card>
+                  <p class="node-extra-desc">把访谈洞察整理成可验证的信息结构，完成 4 张核心页面草图。</p>
+                </div>
+              </li>
+
+              <li class="node node-enter">
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="calendar" data-size="16"></span></span></div>
+                <div class="node-card-wrap tilt-l">
+                  <uk-card class="node-card" padding="md">
+                    <div class="node-top"><div class="chip-row"><uk-badge tone="info">待开始</uk-badge><uk-badge tone="neutral">阶段三 · 验证</uk-badge></div><span class="node-date"><span data-icon="clock" data-size="14"></span>12月29日–1月4日</span></div>
+                    <h3 class="node-title">可用性测试</h3>
+                    <p class="node-desc">邀请 5 位目标学习者完成 3 个核心任务，记录卡点并输出下一轮迭代清单。</p>
+                    <div class="node-foot"><span class="node-meta">预计 4 项任务 · 约 3 小时</span><button class="text-link" type="button" data-node-action="预览：可用性测试">预览准备清单 <span data-icon="arrow-right" data-size="14"></span></button></div>
+                  </uk-card>
+                </div>
+              </li>
+
+              <li class="node node-enter" data-only="long" hidden>
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="calendar" data-size="16"></span></span></div>
+                <div class="node-card-wrap">
+                  <uk-card class="node-card" padding="md">
+                    <div class="node-top"><div class="chip-row"><uk-badge tone="info">待开始</uk-badge><uk-badge tone="pink">超长内容压测</uk-badge></div><span class="node-date">2027年1月5日–1月18日</span></div>
+                    <h3 class="node-title">跨课程综合复盘、作品集案例撰写与下一阶段学习目标拆解（超长标题压力测试）</h3>
+                    <p class="node-desc">这是一个很长的计划说明，用来验证卡片在极端文案长度下仍能保持可读的换行、稳定的行高与清晰的操作位置，不会把“继续学习”按钮挤出视线，也不会造成横向滚动。</p>
+                    <div class="node-foot"><span class="node-meta">预计 6 项任务 · 约 5 小时 30 分钟</span><button class="text-link" type="button" data-node-action="查看综合复盘">查看计划 <span data-icon="arrow-right" data-size="14"></span></button></div>
+                  </uk-card>
+                </div>
+              </li>
+
+              <li class="node node-enter" data-only="many" hidden>
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="calendar" data-size="16"></span></span></div>
+                <div class="node-card-wrap"><uk-card class="node-card" padding="sm"><div class="node-top"><div class="chip-row"><uk-badge tone="info">待开始</uk-badge></div><span class="node-date">1月6日</span></div><h3 class="node-title">整理访谈补充样本</h3><p class="node-desc">补充 2 位非设计背景学习者访谈，检查现有洞察是否仍然成立。</p></uk-card></div>
+              </li>
+              <li class="node node-enter" data-only="many" hidden>
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="calendar" data-size="16"></span></span></div>
+                <div class="node-card-wrap"><uk-card class="node-card" padding="sm"><div class="node-top"><div class="chip-row"><uk-badge tone="info">待开始</uk-badge></div><span class="node-date">1月8日</span></div><h3 class="node-title">更新作品集案例结构</h3><p class="node-desc">按“背景—行动—结果—反思”整理项目叙事，替换旧版摘要。</p></uk-card></div>
+              </li>
+              <li class="node node-enter" data-only="many" hidden>
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="calendar" data-size="16"></span></span></div>
+                <div class="node-card-wrap"><uk-card class="node-card" padding="sm"><div class="node-top"><div class="chip-row"><uk-badge tone="info">待开始</uk-badge></div><span class="node-date">1月10日</span></div><h3 class="node-title">录制 3 分钟项目讲解</h3><p class="node-desc">用三段式结构讲清问题、方案与验证结果。</p></uk-card></div>
+              </li>
+              <li class="node node-enter" data-only="many" hidden>
+                <div class="node-rail" aria-hidden="true"><span class="node-dot"><span data-icon="calendar" data-size="16"></span></span></div>
+                <div class="node-card-wrap"><uk-card class="node-card" padding="sm"><div class="node-top"><div class="chip-row"><uk-badge tone="info">待开始</uk-badge></div><span class="node-date">1月12日</span></div><h3 class="node-title">阶段复盘与下月目标</h3><p class="node-desc">回顾完成率、时间投入与精力曲线，确定下个月的三个重点。</p></uk-card></div>
+              </li>
+            </ol>
+          </section>
+
+          <aside class="events-panel" aria-label="本周事件流">
+            <div class="ep-head">
+              <div><p class="uk-eyebrow">THIS WEEK</p><h2 class="ep-title">本周事件流</h2></div>
+              <uk-badge id="eventCount" tone="info" dot>3 条未读</uk-badge>
+            </div>
+            <div class="event-list" id="eventList" role="list">
+              <uk-notification-item unread dismissible tone="info" title="直播即将开始" message="“信息架构工作坊”将在 15 分钟后开始，点击进入直播间。" time="19:00 · 今天"></uk-notification-item>
+              <uk-notification-item unread dismissible tone="warning" title="任务即将截止" message="《第 3 章测验》将在周五 23:59 截止，预计还需要 30 分钟。" time="周五 · 23:59"></uk-notification-item>
+              <uk-notification-item unread dismissible tone="success" title="阶段作业已评阅" message="《用户洞察》作业得分 92，评语：访谈摘录很有画面感。" time="10:20 · 今天"></uk-notification-item>
+              <uk-notification-item read dismissible tone="info" title="课程更新" message="《产品设计冲刺》新增了 1 节补充案例：如何写访谈提纲。" time="昨天 · 16:40"></uk-notification-item>
+              <uk-notification-item read dismissible tone="info" title="学习伙伴动态" message="周屿完成了「用户洞察」阶段，向 Ta 发送一句鼓励吧。" time="昨天 · 09:15"></uk-notification-item>
+              <uk-notification-item data-only="many" hidden unread dismissible tone="info" title="新评论" message="陈默在你分享的洞察卡片下留言：这个分类很清晰。" time="昨天 · 18:02"></uk-notification-item>
+              <uk-notification-item data-only="many" hidden dismissible tone="info" title="周报已生成" message="第 15 周学习周报已生成，本周专注 7 小时 10 分钟。" time="周一 · 08:00"></uk-notification-item>
+            </div>
+            <div class="ep-actions">
+              <uk-button id="markAllRead" variant="soft" size="sm">全部标为已读</uk-button>
+              <uk-button id="addEventBtn" variant="ghost" size="sm"><span slot="start" data-icon="plus" data-size="14"></span>添加事件</uk-button>
+            </div>
+            <uk-upgrade-card id="challengeCard" compact title="本周挑战" description="再完成 2 个节点，点亮「节奏大师」贴纸。" cta-label="查看奖励" eyebrow="每周挑战" tone="playful"></uk-upgrade-card>
+          </aside>
+        </div>
+
+        <div class="frame-panel" data-state-panel="loading" hidden aria-busy="true" aria-label="正在加载学习计划">
+          <div class="plan-loading">
+            <uk-skeleton variant="title" width="240px" label="正在加载学习计划"></uk-skeleton>
+            <div class="plan-loading-stats"><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="card"></uk-skeleton></div>
+            <uk-skeleton variant="card"></uk-skeleton>
+            <uk-skeleton variant="card"></uk-skeleton>
+            <uk-skeleton variant="card"></uk-skeleton>
+          </div>
+          <div class="plan-loading-aside"><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="row" lines="2"></uk-skeleton><uk-skeleton variant="row" lines="2"></uk-skeleton><uk-skeleton variant="row" lines="2"></uk-skeleton></div>
+        </div>
+        <div class="frame-panel" data-state-panel="empty" hidden>
+          <div class="state-panel-wrap"><uk-empty-state variant="no-data" title="还没有计划节点" description="先添加第一条学习计划，把本周的大目标拆成一个 25 分钟就能开始的小步骤。" primary-label="添加计划" secondary-label="浏览课程"></uk-empty-state></div>
+        </div>
+        <div class="frame-panel" data-state-panel="error" hidden>
+          <div class="state-panel-wrap"><uk-empty-state variant="error" title="数据没有加载出来" description="可能是网络短暂波动，你的计划与事件记录都还在。" primary-label="重新加载" secondary-label="返回工作台"></uk-empty-state></div>
+        </div>
+        <div class="frame-panel" data-state-panel="no-permission" hidden>
+          <div class="state-panel-wrap"><uk-empty-state variant="permission" title="你当前是只读权限" description="可以查看本周学习路径，但暂时不能添加或调整计划节点。" primary-label="返回工作台" secondary-label="申请编辑权限"></uk-empty-state></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan-toolbar" id="planToolbar" role="toolbar" aria-label="学习计划工具">
+    <uk-button id="addPlanBtn" variant="primary"><span slot="start" data-icon="plus" data-size="17"></span>添加计划</uk-button>
+    <span class="toolbar-sep" aria-hidden="true"></span>
+    <uk-segmented-control id="planRange" value="week" label="时间范围">
+      <button data-value="day" type="button">今日</button>
+      <button data-value="week" type="button">本周</button>
+    </uk-segmented-control>
+    <uk-tooltip content="专注 25 分钟，完成后回来打卡">
+      <uk-button id="focusBtn" variant="secondary"><span slot="start" data-icon="timer" data-size="16"></span><span id="focusLabel">专注 25:00</span></uk-button>
+    </uk-tooltip>
+    <uk-tooltip content="按本周节奏重新排序">
+      <uk-icon-button id="sortPlanBtn" label="按本周节奏重新排序" variant="soft"><span data-icon="sort" data-size="19"></span></uk-icon-button>
+    </uk-tooltip>
+  </div>
+
+  <uk-drawer id="planDrawer" title="添加学习计划" side="right" size="sm">
+    <form class="form-grid" id="planForm" novalidate>
+      <uk-input id="planTitle" label="计划标题" placeholder="例如：完成信息架构卡片分类" helper="用一句话描述可完成的小步骤" maxlength="60" required clearable></uk-input>
+      <div class="form-grid two">
+        <uk-select id="planType" label="计划类型">
+          <option value="lesson" selected>课程学习</option>
+          <option value="task">实践任务</option>
+          <option value="review">复盘整理</option>
+        </uk-select>
+        <uk-input id="planDate" label="计划日期" type="date" value="2026-12-24" helper="安排在本周内效果最好"></uk-input>
+      </div>
+      <uk-textarea id="planNote" label="补充说明（可选）" placeholder="写下完成标准、需要的材料或提醒" maxlength="160" counter helper="最多 160 字"></uk-textarea>
+      <p class="form-note">保存后会作为一个新的节点加入本周学习路径，并同步到事件流提醒。</p>
+    </form>
+    <uk-button slot="footer" variant="ghost" id="cancelPlan">取消</uk-button>
+    <uk-button slot="footer" variant="primary" id="savePlan">加入路径</uk-button>
+  </uk-drawer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

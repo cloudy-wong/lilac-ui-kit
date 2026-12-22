@@ -1,0 +1,13 @@
+{
+  "id": "T2",
+  "title": "设计令牌与基础样式",
+  "depends": [
+    "T1"
+  ],
+  "mode": "serial",
+  "accept": "tokens.contrast_wcag / tokens.sync / css.token_refs 通过",
+  "write_scope": "tokens/; css/base.css",
+  "status": "done",
+  "created_at": "2026-12-22T07:37:13+00:00",
+  "done_at": "2026-12-22T07:39:19+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-22T17:16:22.134Z",
+  "pages": [
+    {
+      "label": "home-lavender",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 34,
+      "incomplete": 3
+    },
+    {
+      "label": "dashboard-lavender",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 28,
+      "incomplete": 4
+    },
+    {
+      "label": "home-learning-lavender",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 29,
+      "incomplete": 3
+    },
+    {
+      "label": "learning-plan-playful",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 30,
+      "incomplete": 2
+    },
+    {
+      "label": "course-activity-saas",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 30,
+      "incomplete": 4
+    },
+    {
+      "label": "dashboard-modal",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 28,
+      "incomplete": 4
+    },
+    {
+      "label": "course-activity-table",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 31,
+      "incomplete": 3
+    },
+    {
+      "label": "learning-home-error",
+      "violations": [],
+      "seriousCount": 0,
+      "passes": 26,
+      "incomplete": 2
+    }
+  ]
+}

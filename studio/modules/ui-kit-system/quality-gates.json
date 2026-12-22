@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "name": "ui-kit-quality-gates",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "参考图与风格 DNA",
+      "required_evidence": [
+        "docs/style-dna.md"
+      ],
+      "pass": "四张参考图均有拆解，共同 DNA、差异、可借鉴与不可照搬边界清晰。"
+    },
+    {
+      "id": "G2",
+      "name": "UX 设计完整性",
+      "required_evidence": [
+        "docs/ux/ux-brief.md",
+        "docs/ux/personas-jtbd.md",
+        "docs/ux/ia-map.md",
+        "docs/ux/user-flows.md",
+        "docs/ux/wireframes/",
+        "docs/ux/ux-copy.md",
+        "docs/ux/usability-test-plan.md"
+      ],
+      "pass": "用户任务→流程→页面→组件可追溯；空/错/加载/权限/边界状态齐全。"
+    },
+    {
+      "id": "G3",
+      "name": "Token 与三主题",
+      "required_evidence": [
+        "tokens/design-tokens.json",
+        "tokens/themes/"
+      ],
+      "pass": "三套主题语义层完整；对比度通过；无孤立硬编码色值。"
+    },
+    {
+      "id": "G4",
+      "name": "组件规格与实现",
+      "required_evidence": [
+        "docs/components/",
+        "src/components/"
+      ],
+      "pass": "目录内每个组件有规格、状态、API、无障碍、动效、测试与示例。"
+    },
+    {
+      "id": "G5",
+      "name": "动效系统",
+      "required_evidence": [
+        "tokens/motion-tokens.json",
+        "docs/motion/",
+        "src/motion/"
+      ],
+      "pass": "动效 Token、组件动效、页面过渡、reduced-motion、清理与性能要求齐全。"
+    },
+    {
+      "id": "G6",
+      "name": "页面模板",
+      "required_evidence": [
+        "docs/pages/",
+        "examples/"
+      ],
+      "pass": "四类页面模板均有线框、状态、文案、响应式、无障碍、动效与验收。"
+    },
+    {
+      "id": "G7",
+      "name": "视觉与无障碍验收",
+      "required_evidence": [
+        "docs/qa/visual-qa.md",
+        "docs/qa/accessibility-report.md"
+      ],
+      "pass": "三主题截图、关键状态、对比度、键盘与 reduced-motion 检查通过。"
+    },
+    {
+      "id": "G8",
+      "name": "独立评审与交接",
+      "required_evidence": [
+        "docs/reviews/independent-review.md",
+        "docs/handoff.md"
+      ],
+      "pass": "独立上下文评审无未关闭高严重度问题；交接说明完整。"
+    }
+  ]
+}

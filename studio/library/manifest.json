@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "policy": {
+    "max_total_bytes": 10737418240,
+    "max_total_human": "10GB",
+    "sources_allowed": ["self-built", "online-download"],
+    "use_rule": "只在适合当前任务时使用；使用前判断适用性并记录理由；不适用时不引入。",
+    "provenance_required": ["source", "license", "version", "size_bytes", "sha256", "use_when"],
+    "download_rule": "生产 StarWork 时可按需下载并固化；下载并固化进交付物或产物的代码库总量按落盘实际占用计不得超过 10GB；超限先停下向用户确认。",
+    "fix_upgrade_rule": "修复错误或升级版本必须保留测试、变更说明与证据，并保留旧版本或回退路径。"
+  },
+  "entries": [
+    {
+      "id": "path-guard",
+      "name": "path_guard.py",
+      "source": "self-built",
+      "license": "internal",
+      "version": "0.1.0",
+      "size_bytes": 1102,
+      "sha256": "25cbe64b662f90e0aec5d78043e3f5d372ddcdff9063cb5499012a53573c1d75",
+      "path": "library/entries/path_guard.py",
+      "evidence": "library/evidence/path-guard.md",
+      "use_when": "需要校验目标路径是否位于授权根目录内、避免跨项目越界读写时。",
+      "verified_by": [
+        "python3 library/entries/path_guard.py /tmp/root /tmp/root/child  # 退出码 0",
+        "python3 library/entries/path_guard.py /tmp/root /tmp/other  # 退出码 1"
+      ]
+    }
+  ]
+}

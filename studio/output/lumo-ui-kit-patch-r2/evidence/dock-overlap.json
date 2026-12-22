@@ -1,0 +1,483 @@
+{
+  "generatedAt": "2026-12-22T14:15:20.407Z",
+  "browser": "159.0.8154.110",
+  "base": "relative evidence/checks",
+  "results": [
+    {
+      "page": "project-dashboard",
+      "viewport": "desktop",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1185
+      }
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "desktop",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1185
+      }
+    },
+    {
+      "page": "learning-home",
+      "viewport": "desktop",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1212
+      }
+    },
+    {
+      "page": "learning-home",
+      "viewport": "desktop",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1212
+      }
+    },
+    {
+      "page": "learning-plan",
+      "viewport": "desktop",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "plan-toolbar",
+          "rect": {
+            "x": 473.8359375,
+            "y": 878,
+            "w": 492.328125,
+            "h": 64
+          }
+        },
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [
+        {
+          "dock": "plan-toolbar",
+          "element": "uk-badge",
+          "text": "阶段三 · 验证",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "36x27",
+          "area": 980
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "h3.node-title",
+          "text": "可用性测试",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "492x26",
+          "area": 12742
+        }
+      ],
+      "doc": {
+        "w": 1440,
+        "h": 1230
+      }
+    },
+    {
+      "page": "learning-plan",
+      "viewport": "desktop",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "plan-toolbar",
+          "rect": {
+            "x": 473.8359375,
+            "y": 878,
+            "w": 492.328125,
+            "h": 64
+          }
+        },
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1230
+      }
+    },
+    {
+      "page": "course-activity",
+      "viewport": "desktop",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1463
+      }
+    },
+    {
+      "page": "course-activity",
+      "viewport": "desktop",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 1408,
+            "y": 830,
+            "w": 32,
+            "h": 46
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 1440,
+        "h": 1463
+      }
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "mobile",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 360,
+        "h": 2587
+      }
+    },
+    {
+      "page": "project-dashboard",
+      "viewport": "mobile",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 360,
+        "h": 2587
+      }
+    },
+    {
+      "page": "learning-home",
+      "viewport": "mobile",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 360,
+        "h": 3103
+      }
+    },
+    {
+      "page": "learning-home",
+      "viewport": "mobile",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 360,
+        "h": 3103
+      }
+    },
+    {
+      "page": "learning-plan",
+      "viewport": "mobile",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "plan-toolbar",
+          "rect": {
+            "x": 10,
+            "y": 726,
+            "w": 336,
+            "h": 64
+          }
+        },
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [
+        {
+          "dock": "plan-toolbar",
+          "element": "h2.section-title",
+          "text": "本周节点",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "63x8",
+          "area": 494
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "span",
+          "text": "已完成",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "47x4",
+          "area": 190
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "span",
+          "text": "进行中",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "47x4",
+          "area": 190
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "span",
+          "text": "待开始",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "47x4",
+          "area": 190
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "span.sticker.pill-sticker",
+          "text": "+20 XP",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "61x27",
+          "area": 1638
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "uk-badge",
+          "text": "已完成",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "71x13",
+          "area": 937
+        },
+        {
+          "dock": "plan-toolbar",
+          "element": "uk-badge",
+          "text": "阶段一 · 用户洞察",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "116x13",
+          "area": 1525
+        }
+      ],
+      "doc": {
+        "w": 360,
+        "h": 2746
+      }
+    },
+    {
+      "page": "learning-plan",
+      "viewport": "mobile",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "plan-toolbar",
+          "rect": {
+            "x": 10,
+            "y": 726,
+            "w": 336,
+            "h": 64
+          }
+        },
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 360,
+        "h": 2746
+      }
+    },
+    {
+      "page": "course-activity",
+      "viewport": "mobile",
+      "scroll": "top",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [
+        {
+          "dock": "uk-preview-toggle",
+          "element": "span",
+          "text": "用可视化讲清数据背后的决策，让图表真正服务于观点。",
+          "interactive": false,
+          "kind": "text",
+          "overlap": "26x15",
+          "area": 384
+        }
+      ],
+      "doc": {
+        "w": 360,
+        "h": 2676
+      }
+    },
+    {
+      "page": "course-activity",
+      "viewport": "mobile",
+      "scroll": "bottom",
+      "docks": [
+        {
+          "selector": "uk-preview-toggle",
+          "rect": {
+            "x": 334,
+            "y": 678,
+            "w": 26,
+            "h": 44
+          }
+        }
+      ],
+      "overlaps": [],
+      "doc": {
+        "w": 360,
+        "h": 2676
+      }
+    }
+  ],
+  "totalOverlaps": 10,
+  "interactiveOverlaps": 0,
+  "textOverlaps": 10,
+  "summary": {
+    "dockText": 1,
+    "dockInteractive": 0,
+    "toolbarText": 9,
+    "toolbarInteractive": 0,
+    "dockTextDesktop": 0,
+    "dockTextMobile": 1
+  }
+}

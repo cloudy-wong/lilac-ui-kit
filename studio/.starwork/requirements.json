@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "source": ".starwork/requirements-input-r2-fused.md",
+  "raw": "# 需求（第 2 轮 · 修订）：常规修复 + 补丁包（融合模式）\n\n> 本文件是对 `.starwork/requirements-input-r2.md` 的修订，按用户确认结果取代其中“本轮不直接修改交付物、验收对象仅为补丁包”的交付方式；6 项功能修复与附加要求照旧。\n\n## 背景与目标\n用户针对 `output/lumo-ui-kit` 交付物（文档总览站与四个示例页）提出 6 项修复需求，并补充：通知面板可增删通知内容、修复范围同时回写工作区规则。\n本轮采用「常规模式 + 补丁包」融合模式：交付物最终达到修复后状态，同时交付一个自包含、可回滚、可验证的补丁包；补丁包中的净变更即本轮实际修复内容，可应用到修复前基线（如其他副本）并支持回滚。\n成功标准：6 项需求全部修复且 `output/lumo-ui-kit` 与工作区规则处于修复后状态；补丁包结构完整、基线哈希可校验、可 dry-run、可应用与回滚、覆盖全部需求条目；通过 RMP 判据、独立评审与用户确认；工作区 `scripts/run_checks.py --json` 与 `bin/sw tests` 通过。\n\n## 范围\n- 交付物一：修复后的 `output/lumo-ui-kit`（文档站 `index.html` / `site/`、`tokens/`、主题 CSS、Web Components、四个示例页、文档、测试与证据）。\n- 交付物二：自包含补丁包（`manifest.json` + 变更文件/`unified diff` + `apply.py` + `verify.py` + `README.md` + `rollback.md` + RMP 产物）。\n- 交付物三：工作区规则回写（`templates/`、`prompts/`、`scripts/` 的间距与明暗规则）。\n- 融合方式：迭代期只产出补丁包、不手改目标文件；补丁包经用户确认后由 `apply.py` 应用到 `output/lumo-ui-kit` 与工作区目标规则，使修复直接生效；随后按常规缺陷闭环完成回归、独立评审、关单、飞轮与完成闸门。\n- 本轮不做：重做既有视觉风格、引入运行时框架、复制参考图像素。\n\n## 功能需求（用户故事 / 用例 / 流程 / 页面，均为最终修复后状态）\n1. 主页组件演示区间距失衡：修复演示区固定列布局与高度差大卡片造成的单元格空洞，使列与卡片间距平衡、统一使用 spacing token。\n2. 项目看板右上角通知：A+B —— 修复 `uk-tooltip` 气泡越出视口不可点击的问题，并实现点击铃铛打开真正的通知面板（未读列表、全部已读、用户取消 / 删除通知、自行增加通知内容、Esc 与点击外部关闭、焦点返回）；示例页所有铃铛一致处理。\n3. 课程首页下方四张卡片贴合：修复卡片间贴边问题，补足 token 间距。\n4. 课程活动右栏间隙过大：修复右栏进度卡与下方会议卡之间的大块空白。\n5. 明暗模式：三主题 × 明 / 暗共 6 套语义 Token；切换为「亮 / 暗 / 跟随系统」三态（`data-uk-mode=light|dark|auto`），auto 跟随 `prefers-color-scheme` 并记住用户选择；文档站头部与示例预览器提供切换；暗色气质按 Lavender 深紫墨黑、Playful 深紫、SaaS Blue 深海蓝推导。\n6. 类推问题：修复把 `--uk-color-surface` 当白色文字用在渐变上的问题（改用 `--uk-on-dark`）；清理 `--uk-header-dark-bg` 语义误用；暗色下重算阴影 / 半透明 / 页面底纹；示例页硬编码间距收敛到 4 的倍数 token 阶梯；文档站演示卡片间距与悬浮阴影适配暗色。\n\n## 非功能需求\n- 可用性 / 无障碍：WCAG 2.2 AA（正文 4.5、边框 3.0），键盘可操作，支持 reduced-motion。\n- 性能：不新增运行时依赖。\n- 可靠性 / 可维护性：组件只消费语义 Token，不硬编码色值或主题分支；补丁包应用失败必须自动回滚，rollback 须实测。\n- 可移植性：相对路径，不写绝对路径，可复制到其他目录运行。\n\n## 架构与技术栈\n原生 Web Components + TypeScript + CSS Custom Properties + Shadow DOM + Vite；补丁包脚本仅使用 Python 标准库；模块边界：`tokens/`、`src/foundations`、`src/components`、`src/utils/theme.ts`、`examples/`、`site/`、`docs/`、`tests/`。\n\n## 数据模型与迁移\n- Token 数据模型：`tokens/design-tokens.json` 与 `tokens/themes/*.json` 增加 `modes.dark`；主题文件兼容旧结构。\n- 补丁包 `manifest.json`：目标路径、基线文件 sha256、变更文件清单、前置条件、应用顺序、回滚信息、需求条目映射。\n- 用户偏好存储键 `uk-mode`（localStorage），迁移不破坏 `uk-theme`。\n\n## 接口\n- 补丁包接口：`apply.py`（校验基线、备份、应用、失败回滚、支持 dry-run）、`verify.py`（应用后自检）、`manifest.json` 契约。\n- 主题 / 模式 API：`applyMode` / `initMode`、`uk-mode-change` 事件、`data-uk-mode` 属性；URL 参数 `mode=light|dark|auto`。\n- CLI：`scripts/check_local.py`、`npm scripts`、工作区 `scripts/run_checks.py --json`。\n\n## 安全与权限\n仅本地运行，不新增外部服务 / 凭据 / 密钥；补丁包不访问用户禁止目录；不包含绝对路径；治理确认闸门由人类外部签名回执，不伪造；覆盖重要文件前须用户确认；不复制版权素材。\n\n## 测试与验收\n- 验收对象：修复后的 `output/lumo-ui-kit` 与工作区规则 + 可回滚补丁包。\n- 交付物复测：6 项问题逐条通过；6 组合（三主题 × 明暗）对比度达 AA；间距 20px 实测；通知在 1280 / 1024 / 760 视口内可点击；键盘、Esc、点击外部、焦点返回、reduced-motion 可用。\n- 补丁包：结构完整、manifest 基线哈希正确、无占位内容、覆盖全部需求条目、`apply.py --dry-run` 通过；对基线副本 `apply` 后与修复后交付物一致，`rollback` 后恢复基线；通过 RMP 判据与独立子代理评审（非自评）。\n- 补丁包内 `verify.py` 需覆盖：间距实测 20px、通知在 1280 / 1024 / 760 视口内可点击、6 组合对比度达 AA、构建与单测 / 浏览器 / a11y / 截图检查。\n- 常规缺陷闭环：问题与回归缺陷登记到 `.starwork/defects.json`，记录根因（`rca`）、最小修补、受影响检查重跑、独立评审（`review`）、关闭证据与飞轮评分（`flywheel`）。\n- 证据归档 `evidence/`（含 Playwright 截图与间距测量）；工作区 `scripts/run_checks.py --json` 与 `bin/sw tests` 通过。\n\n## 部署与回滚\n补丁包在本地经用户确认后应用；应用前自动备份，失败自动回滚；保留 git 可回滚；发布由用户决定；rollback 实测并保留证据。\n\n## 运维与监控\n本地构建日志与 `evidence/` 记录；无付费成本与预算。\n\n## 文档\n补丁包包含 `README.md` 与 `rollback.md`；修复后更新 `docs/design-system/foundations.md`、`theme-spec.md`、`docs/qa/*`、`docs/reviews/independent-review.md`、`CHANGELOG.md`、`README.md`；工作区模板与提示词说明。\n\n## 维护与兼容\n补丁包版本化（v1.1.0）；保持现有主题 ID 与组件 API 兼容；新增规则写入 `templates/`、`prompts/`、`scripts/` 防止演进回退。\n\n## 合规\n沿用 MIT 许可证；字体 / 图标 / 插画记录来源；不复制参考图。\n\n## 流程与 RMP\n采用「常规模式 + 补丁包」融合流程：\n1. 常规缺陷闭环：复现定级 → 关键取舍发决策卡（返回 3 即停下问用户）→ `defect record` → `rca record` → 最小修补 → 回归验证 → 独立 `review record` → `defect close` → `flywheel record` → `completion check`。\n2. RMP 迭代：以本需求为输入，加载 RMP 提示词插件（`plugins/prompt-plugin/prompts/rmp-core.md` 与 `rmp-runcard.md`），先定义交付物契约与判据，P0 提示词与判据需与用户确认后再迭代；按单槽位迭代产出补丁包，外部独立评审，达停机条件即停。\n3. 落地与回归：补丁包自检通过后，经用户确认用 `apply.py --dry-run` 校验基线，再应用到 `output/lumo-ui-kit` 与工作区目标规则；运行 `verify.py`、常规回归与独立评审；应用失败或 rollback 须留下证据。\n4. 记录合一：RMP 迭代与回归发现的问题登记到 defect/RCA/评审/飞轮；最终交付物为修复后状态 + 可回滚补丁包。",
+  "detail_level": "detailed",
+  "questions": [],
+  "assumptions": [
+    "未确认前不扩大范围；默认最小可用范围",
+    "默认不引入未说明的付费服务或外部依赖",
+    "默认沿用现有技术栈与运行环境"
+  ],
+  "completion": {
+    "categories": [
+      {
+        "key": "product",
+        "label": "产品/范围/目标用户/成功标准",
+        "present": true,
+        "hits": [
+          "用户",
+          "目标",
+          "范围",
+          "成功"
+        ]
+      },
+      {
+        "key": "functional",
+        "label": "功能需求/用户故事/流程",
+        "present": true,
+        "hits": [
+          "功能",
+          "用户故事",
+          "流程",
+          "用例",
+          "操作",
+          "页面",
+          "接口"
+        ]
+      },
+      {
+        "key": "non_functional",
+        "label": "非功能需求/性能/可靠/安全/易用/可维护/可移植",
+        "present": true,
+        "hits": [
+          "性能",
+          "可靠",
+          "安全",
+          "可维护",
+          "可移植",
+          "可用性"
+        ]
+      },
+      {
+        "key": "architecture",
+        "label": "架构/模块/边界/技术选型",
+        "present": true,
+        "hits": [
+          "架构",
+          "模块",
+          "边界",
+          "技术栈",
+          "服务"
+        ]
+      },
+      {
+        "key": "data",
+        "label": "数据模型/存储/迁移/生命周期",
+        "present": true,
+        "hits": [
+          "数据",
+          "表",
+          "模型",
+          "存储",
+          "迁移",
+          "备份",
+          "保留"
+        ]
+      },
+      {
+        "key": "interface",
+        "label": "外部接口/API/协议/集成",
+        "present": true,
+        "hits": [
+          "接口",
+          "API",
+          "CLI"
+        ]
+      },
+      {
+        "key": "security",
+        "label": "安全/权限/凭据/审计",
+        "present": true,
+        "hits": [
+          "权限",
+          "凭据",
+          "密钥"
+        ]
+      },
+      {
+        "key": "testing",
+        "label": "测试/验收/独立验证",
+        "present": true,
+        "hits": [
+          "测试",
+          "验收",
+          "验证",
+          "回归",
+          "用例",
+          "证据"
+        ]
+      },
+      {
+        "key": "deployment",
+        "label": "部署/环境/发布/回滚",
+        "present": true,
+        "hits": [
+          "部署",
+          "发布",
+          "回滚"
+        ]
+      },
+      {
+        "key": "operations",
+        "label": "运维/监控/日志/告警/成本",
+        "present": true,
+        "hits": [
+          "运维",
+          "监控",
+          "日志",
+          "成本",
+          "预算"
+        ]
+      },
+      {
+        "key": "documentation",
+        "label": "文档/使用说明/维护说明",
+        "present": true,
+        "hits": [
+          "文档",
+          "说明",
+          "README",
+          "示例"
+        ]
+      },
+      {
+        "key": "maintenance",
+        "label": "维护/演进/升级/兼容",
+        "present": true,
+        "hits": [
+          "维护",
+          "演进",
+          "兼容",
+          "版本"
+        ]
+      },
+      {
+        "key": "compliance",
+        "label": "合规/许可证/隐私/法律",
+        "present": true,
+        "hits": [
+          "合规",
+          "许可证",
+          "版权"
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "confirmed": true,
+  "baseline": [],
+  "created_at": "2026-12-22T13:22:28+00:00",
+  "updated_at": "2026-12-22T13:22:29+00:00",
+  "confirmed_by": "Cloudy",
+  "confirmed_at": "2026-12-22T13:33:28+00:00",
+  "confirmation_receipt": {
+    "action": "requirements-confirm",
+    "requirements_sha256": "550b4da00dee521034c28a1ae70debeee5295abd4c680084024819daf47e5432",
+    "approver": "Cloudy",
+    "decided_at": "2026-12-22T13:33:28+00:00",
+    "signature": "ipTn9P7uSKOXk/DL5L4tRE/oU8CmbnUF2yEb/ejZCQu15OgKAuVIGVtdAGTfFRcI7SMr18hpoNw64KG72BXWBsQ7pi+6zQ1vSHLfeyXE53mcSeA/Ts9PRR2bmuoy0i/7/iksWawn0f08GLr1rZuZoWU67yuFKjantAltvzIT9em0p8dnNz1DiSzA6a6Vjklj08aZcLihwIJ7gGFMcspVuXdnDgXdsXrnWI4GKhiHwfEAzpwiab5ed4cOe+nJvijGBP4n5t4s/71g5Df0/xn1OMkPziJbbk6dZ6PFfF55oVJ0/O2z460NCeAkG+eCz7r1ABdykt/yXNtRCTpo2pqAVnCJVHAlJlRHe3cv2Zo2G/4s6dzimDyYgU+O4ba/jjI9SdRLOgwqq2A7D/1youFE/6LdV6JTNB4w/fYz0L68zUgcU/A7ilQisWoHIgH0GjE1hCCiGvXWeJC/MUUvIOUMps0W6YCkCRRrPZwTRB3JeuRPDV9bFYQ5c4nIsunjJAVq",
+    "receipt_file": "D:\\Test-work\\ui-kit-receipt-new.json"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "package": "lumo-ui-kit-patch-r2",
+  "version": "1.1.0",
+  "verified_at": "2026-12-22T17:21:42+00:00",
+  "root": "D:\\Test-work\\ui-kit-studio",
+  "ok": true,
+  "steps": [
+    {
+      "id": "build",
+      "ok": true,
+      "rc": 0,
+      "started_at": "2026-12-22T17:14:47+00:00",
+      "cmd": "C:\\Users\\Administrator\\.workbuddy\\binaries\\node\\versions\\22.23.4-6\\npm.CMD run build",
+      "log": "evidence/logs/build.log",
+      "summary": "computing gzip size...\n\u001b[2mdist/lib/\u001b[22m\u001b[36mlumo-ui-kit.js  \u001b[39m\u001b[1m\u001b[2m241.86 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 48.83 kB\u001b[22m\u001b[2m │ map: 424.42 kB\u001b[22m\n\u001b[32m✓ built in 3.22s\u001b[39m"
+    },
+    {
+      "id": "unit-tests",
+      "ok": true,
+      "rc": 0,
+      "started_at": "2026-12-22T17:15:52+00:00",
+      "cmd": "C:\\Users\\Administrator\\.workbuddy\\binaries\\node\\versions\\22.23.4-6\\npm.CMD run test:unit",
+      "log": "evidence/logs/unit-tests.log",
+      "summary": "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 01:16:01\n\u001b[2m   Duration \u001b[22m 12.57s\u001b[2m (transform 4.55s, setup 0ms, collect 6.26s, tests 585ms, environment 13.26s, prepare 2.40s)\u001b[22m"
+    },
+    {
+      "id": "local-checks",
+      "ok": true,
+      "rc": 0,
+      "started_at": "2026-12-22T17:16:17+00:00",
+      "cmd": "C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe scripts/check_local.py --json",
+      "log": "evidence/logs/local-checks.log",
+      "summary": "    }\n  ]\n}"
+    },
+    {
+      "id": "browser-tests",
+      "ok": true,
+      "rc": 0,
+      "started_at": "2026-12-22T17:16:19+00:00",
+      "cmd": "C:\\Users\\Administrator\\.workbuddy\\binaries\\node\\versions\\22.23.4-6\\node.EXE tests/browser/run-tests.mjs",
+      "log": "evidence/logs/browser-tests.log",
+      "summary": "\nBROWSER TESTS: 20/20 passed, failed=0\nAXE pages scanned: 8; serious/critical: 0; total violations: 0"
+    },
+    {
+      "id": "r2-verify",
+      "ok": true,
+      "rc": 0,
+      "started_at": "2026-12-22T17:20:09+00:00",
+      "cmd": "C:\\Users\\Administrator\\.workbuddy\\binaries\\node\\versions\\22.23.4-6\\node.EXE tests/verify-r2.mjs",
+      "log": "evidence/logs/r2-verify.log",
+      "summary": "PASS tooltip.viewport-clamp — [{\"left\":1032,\"right\":1272,\"top\":261,\"vw\":1280,\"within\":true},{\"left\":8,\"right\":248,\"top\":261,\"vw\":1280,\"within\":true}]\n\nR2 VERIFY: 17/17 passed"
+    }
+  ],
+  "r2": {
+    "ok": true,
+    "passed": 17,
+    "total": 17,
+    "checks": [
+      {
+        "id": "spacing.learning-home",
+        "ok": true,
+        "detail": "{\"articleGap\":20,\"gapArtToRec\":20,\"gapRecToFocus\":20}"
+      },
+      {
+        "id": "spacing.course-activity",
+        "ok": true,
+        "detail": "{\"progressToMeeting\":20,\"topGridToLower\":20,\"sideGap\":16}"
+      },
+      {
+        "id": "spacing.home-demo-grid",
+        "ok": true,
+        "detail": "{\"display\":\"block\",\"columnCount\":\"3\",\"columnGap\":\"20px\",\"cols\":3,\"cards\":9,\"colGaps\":[20,20,20],\"cardPad\":\"20px\",\"overflowX\":false}"
+      },
+      {
+        "id": "errors.examples-no-pageerror",
+        "ok": true,
+        "detail": "pageerrors=0"
+      },
+      {
+        "id": "notifications.viewport-1280",
+        "ok": true,
+        "detail": "[{\"id\":\"project-dashboard\",\"open\":true,\"left\":846,\"right\":1206,\"top\":66,\"bottom\":564,\"vw\":1280,\"vh\":860,\"items\":3,\"within\":true},{\"id\":\"learning-home\",\"open\":true,\"left\":846,\"right\":1206,\"top\":66,\"bottom\":447,\"vw\":1280,\"vh\":860,\"items\":2,\"within\":true},{\"id\":\"learning-plan\",\"open\":true,\"left\":856,\"right\":1216,\"top\":64,\"bottom\":562,\"vw\":1280,\"vh\":860,\"items\":3,\"within\":true},{\"id\":\"course-activity\",\"open\":true,\"left\":846,\"right\":1206,\"top\":66,\"bottom\":626,\"vw\":1280,\"vh\":860,\"items\":4,\"within\":true}]"
+      },
+      {
+        "id": "notifications.viewport-1024",
+        "ok": true,
+        "detail": "[{\"id\":\"project-dashboard\",\"open\":true,\"left\":590,\"right\":950,\"top\":66,\"bottom\":564,\"vw\":1024,\"vh\":768,\"items\":3,\"within\":true},{\"id\":\"learning-home\",\"open\":true,\"left\":590,\"right\":950,\"top\":66,\"bottom\":447,\"vw\":1024,\"vh\":768,\"items\":2,\"within\":true},{\"id\":\"learning-plan\",\"open\":true,\"left\":600,\"right\":960,\"top\":64,\"bottom\":562,\"vw\":1024,\"vh\":768,\"items\":3,\"within\":true},{\"id\":\"course-activity\",\"open\":true,\"left\":590,\"right\":950,\"top\":66,\"bottom\":619,\"vw\":1024,\"vh\":768,\"items\":4,\"within\":true}]"
+      },
+      {
+        "id": "notifications.viewport-760",
+        "ok": true,
+        "detail": "[{\"id\":\"project-dashboard\",\"open\":true,\"left\":8,\"right\":368,\"top\":123,\"bottom\":617,\"vw\":760,\"vh\":900,\"items\":3,\"within\":true},{\"id\":\"learning-home\",\"open\":true,\"left\":8,\"right\":368,\"top\":123,\"bottom\":500,\"vw\":760,\"vh\":900,\"items\":2,\"within\":true},{\"id\":\"learning-plan\",\"open\":true,\"left\":344,\"right\":704,\"top\":64,\"bottom\":558,\"vw\":760,\"vh\":900,\"items\":3,\"within\":true},{\"id\":\"course-activity\",\"open\":true,\"left\":8,\"right\":368,\"top\":123,\"bottom\":683,\"vw\":760,\"vh\":900,\"items\":4,\"within\":true}]"
+      },
+      {
+        "id": "contrast.lavender.light",
+        "ok": true,
+        "detail": "6 pairs AA ok; ukMode=light; bg=rgb(238, 234, 251)"
+      },
+      {
+        "id": "contrast.lavender.dark",
+        "ok": true,
+        "detail": "6 pairs AA ok; ukMode=dark; bg=rgb(18, 16, 31)"
+      },
+      {
+        "id": "contrast.playful.light",
+        "ok": true,
+        "detail": "6 pairs AA ok; ukMode=light; bg=rgb(246, 241, 255)"
+      },
+      {
+        "id": "contrast.playful.dark",
+        "ok": true,
+        "detail": "6 pairs AA ok; ukMode=dark; bg=rgb(26, 19, 38)"
+      },
+      {
+        "id": "contrast.saas-blue.light",
+        "ok": true,
+        "detail": "6 pairs AA ok; ukMode=light; bg=rgb(244, 247, 252)"
+      },
+      {
+        "id": "contrast.saas-blue.dark",
+        "ok": true,
+        "detail": "6 pairs AA ok; ukMode=dark; bg=rgb(11, 22, 38)"
+      },
+      {
+        "id": "notifications.interaction",
+        "ok": true,
+        "detail": "{\"opened\":{\"hidden\":false,\"items\":3,\"expanded\":\"true\"},\"afterAdd\":{\"items\":4,\"count\":\"4 条未读\",\"badge\":\"4\",\"first\":\"自定义通知\"},\"afterRead\":{\"unread\":0,\"count\":\"全部已读\",\"badge\":null,\"disabled\":true},\"afterDel\":{\"items\":3},\"afterEsc\":{\"hidden\":true,\"focusReturned\":true,\"expanded\":\"false\"},\"afterOutside\":{\"hidden\":true,\"expanded\":\"false\"}}"
+      },
+      {
+        "id": "mode.preview-panel",
+        "ok": true,
+        "detail": "{\"pd\":{\"mode\":\"dark\",\"resolved\":\"dark\",\"bg\":\"rgb(18, 16, 31)\",\"pressed\":\"true\"},\"afterTheme\":{\"mode\":\"dark\",\"resolved\":\"dark\",\"theme\":\"playful\",\"stored\":\"dark\"},\"afterReload\":{\"mode\":\"dark\",\"resolved\":\"dark\",\"theme\":\"playful\"}}"
+      },
+      {
+        "id": "mode.auto-follows-system",
+        "ok": true,
+        "detail": "{\"autoDark\":{\"mode\":\"auto\",\"resolved\":\"dark\",\"bg\":\"rgb(18, 16, 31)\"},\"light\":{\"mode\":\"light\",\"resolved\":\"light\"},\"auto2\":{\"mode\":\"auto\",\"resolved\":\"dark\"}}"
+      },
+      {
+        "id": "tooltip.viewport-clamp",
+        "ok": true,
+        "detail": "[{\"left\":1032,\"right\":1272,\"top\":261,\"vw\":1280,\"within\":true},{\"left\":8,\"right\":248,\"top\":261,\"vw\":1280,\"within\":true}]"
+      }
+    ]
+  }
+}

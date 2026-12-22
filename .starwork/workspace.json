@@ -1,0 +1,9 @@
+{
+  "name": "ui-kit-devkit",
+  "root": "D:\\Test-work\\ui-kit-devkit",
+  "base": "D:\\Test-work",
+  "allowed_roots": [
+    "D:\\Test-work\\ui-kit-devkit"
+  ],
+  "created_at": "2026-12-22T06:33:22+00:00"
+}

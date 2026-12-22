@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "kind": "ui-kit-workspace",
+  "source": "starwork-builder-v0.12.0 (source path redacted for portability)",
+  "source_version": "0.12.0",
+  "include": [
+    "adapters/",
+    "bin/",
+    "config/",
+    "library/",
+    "memory/",
+    "modules/",
+    "plugins/",
+    "prompts/",
+    "templates/",
+    "tools/"
+  ],
+  "exclude": [
+    "prompts/control.md",
+    "prompts/index.json"
+  ],
+  "not_inherited": [
+    ".starwork/",
+    ".workbuddy/",
+    "ACCEPTANCE.md",
+    "AGENTS.md",
+    "DELIVERY.md",
+    "ENTRY.md",
+    "README.md",
+    "WINDOWS.md",
+    "feature-matrix.json",
+    "FEATURE_MATRIX.md",
+    "starwork.json",
+    "evidence/"
+  ],
+  "components": [
+    {
+      "path": "adapters/",
+      "kind": "dir",
+      "files": 2,
+      "bytes": 3604
+    },
+    {
+      "path": "bin/",
+      "kind": "dir",
+      "files": 3,
+      "bytes": 276509
+    },
+    {
+      "path": "config/",
+      "kind": "dir",
+      "files": 2,
+      "bytes": 1043
+    },
+    {
+      "path": "library/",
+      "kind": "dir",
+      "files": 3,
+      "bytes": 3272
+    },
+    {
+      "path": "memory/",
+      "kind": "dir",
+      "files": 1,
+      "bytes": 1054
+    },
+    {
+      "path": "modules/",
+      "kind": "dir",
+      "files": 24,
+      "bytes": 139860
+    },
+    {
+      "path": "plugins/",
+      "kind": "dir",
+      "files": 8,
+      "bytes": 18188
+    },
+    {
+      "path": "prompts/",
+      "kind": "dir",
+      "files": 11,
+      "bytes": 28473
+    },
+    {
+      "path": "templates/",
+      "kind": "dir",
+      "files": 3,
+      "bytes": 849
+    },
+    {
+      "path": "tools/",
+      "kind": "dir",
+      "files": 3,
+      "bytes": 10177
+    }
+  ],
+  "note": "选择性继承 StarWork 核心引擎；源工作区证据、状态、旧文档与旧特性矩阵不继承。源绝对路径已脱敏。"
+}

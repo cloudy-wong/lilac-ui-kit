@@ -1,0 +1,85 @@
+{
+  "carrier": "json",
+  "sections": [],
+  "include": [
+    {
+      "name": "声明目标仓库路径",
+      "pattern": "output/lumo-ui-kit",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "记录基线 sha256",
+      "pattern": "sha256",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "声明变更文件清单",
+      "pattern": "\"files\"",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "声明 apply 入口",
+      "pattern": "apply\\.py",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "声明 verify 入口",
+      "pattern": "verify\\.py",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "声明回滚信息",
+      "pattern": "rollback",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "声明需求条目映射",
+      "pattern": "requirements",
+      "min": 1,
+      "weight": 1
+    },
+    {
+      "name": "声明工作区规则回写",
+      "pattern": "templates/|prompts/|scripts/",
+      "min": 1,
+      "weight": 1
+    }
+  ],
+  "exclude": [
+    {
+      "name": "不含占位内容",
+      "pattern": "TODO|待补充|TBD",
+      "weight": 1
+    },
+    {
+      "name": "不含跳过或暂不修复",
+      "pattern": "暂不修复|跳过|不做处理",
+      "weight": 1
+    },
+    {
+      "name": "不含绝对路径",
+      "pattern": "[A-Za-z]:\\\\|/Users/|/home/",
+      "weight": 1
+    }
+  ],
+  "measures": [
+    {
+      "name": "chars",
+      "op": ">=",
+      "value": 500,
+      "weight": 1
+    },
+    {
+      "name": "lines",
+      "op": ">=",
+      "value": 15,
+      "weight": 1
+    }
+  ]
+}

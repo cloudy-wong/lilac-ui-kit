@@ -1,0 +1,5 @@
+{"at": "2026-12-22T08:10:29+00:00", "project": "ui-kit-studio", "type": "init"}
+{"at": "2026-12-22T08:57:21+00:00", "event_id": null, "reason": "UI Kit Studio 构建进度同步", "to": "discovery", "type": "transition"}
+{"at": "2026-12-22T08:57:22+00:00", "event_id": null, "reason": "UI Kit Studio 构建进度同步", "to": "design", "type": "transition"}
+{"at": "2026-12-22T08:57:23+00:00", "event_id": null, "reason": "UI Kit Studio 构建进度同步", "to": "build", "type": "transition"}
+{"at": "2026-12-22T08:57:24+00:00", "event_id": null, "reason": "UI Kit Studio 构建进度同步", "to": "verify", "type": "transition"}

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN" data-uk-theme="lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumo UI Kit：面向学习与项目管理产品的 UX、设计系统、动效与框架无关 Web Components 套件。" />
+  <title>Lumo UI Kit · 学习与项目管理工作台</title>
+  <link rel="icon" href="data:," />
+</head>
+<body class="site-body">
+  <a class="uk-skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./index.html" aria-label="Lumo UI Kit 首页"><span class="brand-mark"><span data-site-icon="sparkles" data-size="21"></span></span><span>Lumo <em>UI Kit</em></span></a>
+      <nav class="site-nav" aria-label="站内导航">
+        <a href="#pages">页面示例</a>
+        <a href="#foundations">设计基础</a>
+        <a href="#components">组件库</a>
+        <a href="#quality">验收与交接</a>
+      </nav>
+      <div class="site-theme" role="group" aria-label="切换预览主题">
+        <button type="button" data-theme-btn="lavender">Lavender</button>
+        <button type="button" data-theme-btn="playful">Playful</button>
+        <button type="button" data-theme-btn="saas-blue">SaaS Blue</button>
+      </div>
+      <div class="site-mode" role="group" aria-label="切换明暗模式">
+        <button type="button" data-mode-btn="light">亮</button>
+        <button type="button" data-mode-btn="dark">暗</button>
+        <button type="button" data-mode-btn="auto">跟随系统</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>UI KIT · v1.1.0 · 学习与项目管理</p>
+          <h1 class="hero-title">把今天的一小步，<br />连成你的<span class="grad-text">学习节奏</span>。</h1>
+          <p class="hero-desc">Lumo UI Kit 从 R1–R4 的视觉气质出发，提供 UX 流程与线框、三主题 × 明暗 6 套语义 Token、40 个原生 Web Components、动效规范，以及四个可运行、可切换状态与主题的页面示例。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pages">浏览四个页面示例 <span data-site-icon="arrow-right" data-size="16"></span></a>
+            <a class="btn btn-secondary" href="#components">查看组件库</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>40</dt><dd>Web Components<br /><span>22 基础 + 18 复合</span></dd></div>
+            <div><dt>3</dt><dd>语义主题<br /><span>Lavender / Playful / SaaS Blue</span></dd></div>
+            <div><dt>4</dt><dd>页面模板<br /><span>看板 / 课程 / 计划 / 活动</span></dd></div>
+            <div><dt>0</dt><dd>强制运行时依赖<br /><span>Shadow DOM + CSS 变量</span></dd></div>
+          </dl>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="stage-card stage-a">
+            <span class="sc-ico">72%</span>
+            <div class="sc-lines"><i class="w70"></i><i class="w45"></i></div>
+            <div class="sc-ring"></div>
+          </div>
+          <div class="stage-card stage-b">
+            <div class="sc-row"><span class="sc-dot green"></span><span class="sc-line"></span></div>
+            <div class="sc-row"><span class="sc-dot"></span><span class="sc-line short"></span></div>
+            <div class="sc-row"><span class="sc-dot"></span><span class="sc-line"></span></div>
+            <div class="sc-chips"><i></i><i></i><i></i></div>
+          </div>
+          <div class="stage-card stage-c">
+            <span class="sc-pill">今天 14:00</span>
+            <strong>信息架构评审</strong>
+            <span class="sc-avatars"><i></i><i></i><i></i><i>+2</i></span>
+          </div>
+          <div class="stage-sticker">+20 XP</div>
+          <div class="stage-badge"><span data-site-icon="check-circle" data-size="14"></span> 可访问性 AA</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pages">
+      <div class="section-head">
+        <div><p class="eyebrow">PAGE TEMPLATES</p><h2 class="section-title">四个可运行的页面模板</h2></div>
+        <p class="section-lead">每个示例都内置预览面板：可切换主题、7 种页面状态与“减少动态效果”，并可跳转到其他页面。</p>
+      </div>
+      <div class="page-grid">
+        <a class="page-card" href="./examples/project-dashboard/index.html">
+          <div class="page-thumb thumb-dashboard" aria-hidden="true">
+            <div class="pt-side"><i></i><i></i><i></i><i></i></div>
+            <div class="pt-main">
+              <div class="pt-bar wide"></div>
+              <div class="pt-row"><div class="pt-block big"></div><div class="pt-block ring"></div></div>
+              <div class="pt-row three"><div class="pt-block"></div><div class="pt-block"></div><div class="pt-block"></div></div>
+            </div>
+            <span class="pt-tag">R1</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">R1 · 默认 Lavender</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>项目看板</h3>
+            <p>Bento 卡片组合、今日任务勾选、学习进度环、周日期条、会议与作业浮卡通知。</p>
+            <div class="tag-row"><span>Bento</span><span>进度环</span><span>周节奏</span><span>任务勾选</span></div>
+          </div>
+        </a>
+        <a class="page-card" href="./examples/learning-home/index.html">
+          <div class="page-thumb thumb-home" aria-hidden="true">
+            <div class="pt-rail"><i></i><i></i><i></i><i></i></div>
+            <div class="pt-main">
+              <div class="pt-bar"></div>
+              <div class="pt-banner"><i></i><i></i><b></b></div>
+              <div class="pt-row three"><div class="pt-block"></div><div class="pt-block"></div><div class="pt-block"></div></div>
+            </div>
+            <div class="pt-aside"><i></i><i></i><i></i><i></i></div>
+            <span class="pt-tag">R2</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">R2 · 默认 Lavender</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>课程学习首页</h3>
+            <p>图标侧栏、搜索、渐变学习横幅、本周进度、文章与推荐课程、右侧课程列表与周日期条。</p>
+            <div class="tag-row"><span>课程横幅</span><span>继续学习</span><span>课程列表</span><span>周条</span></div>
+          </div>
+        </a>
+        <a class="page-card" href="./examples/learning-plan/index.html">
+          <div class="page-thumb thumb-plan" aria-hidden="true">
+            <div class="pt-dark"></div>
+            <div class="pt-frame">
+              <div class="pt-side"><i></i><i></i><i></i></div>
+              <div class="pt-timeline"><span class="tl-dot done"></span><div class="pt-block"></div><span class="tl-dot now"></span><div class="pt-block highlight"></div><span class="tl-dot"></span><div class="pt-block"></div></div>
+              <div class="pt-aside-col"><i></i><i></i><i></i></div>
+            </div>
+            <div class="pt-toolbar"><i></i><i></i><i></i></div>
+            <span class="pt-tag">R3</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">R3 · 默认 Playful</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>学习计划时间线</h3>
+            <p>黑色顶栏、居中学习路径节点、贴纸与连接线、统计卡、右侧事件流、底部悬浮工具条与添加计划抽屉。</p>
+            <div class="tag-row"><span>时间线</span><span>贴纸</span><span>事件流</span><span>悬浮工具条</span></div>
+          </div>
+        </a>
+        <a class="page-card" href="./examples/course-activity/index.html">
+          <div class="page-thumb thumb-activity" aria-hidden="true">
+            <div class="pt-side light"><i></i><i></i><i></i><i></i></div>
+            <div class="pt-main">
+              <div class="pt-bar wide"></div>
+              <div class="pt-row"><div class="pt-block grad v"></div><div class="pt-block grad b"></div><div class="pt-block grad c"></div></div>
+              <div class="pt-row"><div class="pt-block grid"></div><div class="pt-block"></div></div>
+            </div>
+            <span class="pt-tag">R4</span>
+          </div>
+          <div class="page-body">
+            <div class="page-meta"><span class="page-ref">R4 · 默认 SaaS Blue</span><span class="page-arrow" data-site-icon="arrow-right" data-size="16"></span></div>
+            <h3>课程活动与排期</h3>
+            <p>渐变课程卡、整体进度环、周/日排期时间网格、活动列表数据表、筛选条与右侧即将开始。</p>
+            <div class="tag-row"><span>课程卡</span><span>时间网格</span><span>数据表</span><span>筛选</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="foundations">
+      <div class="section-head">
+        <div><p class="eyebrow">FOUNDATIONS</p><h2 class="section-title">一套语义层，三套视觉气质</h2></div>
+        <p class="section-lead">切换页面主题只更新 CSS Custom Properties，不重建组件、不丢失焦点与表单状态。</p>
+      </div>
+      <div class="foundation-grid">
+        <article class="theme-card" data-theme-card="lavender">
+          <div class="tc-head"><span class="tc-dot"></span><div><h3>Lavender</h3><p>R1 / R2 · 默认主题</p></div><span class="tc-badge">默认</span></div>
+          <div class="swatches"><span style="background: var(--uk-color-background)"></span><span style="background: var(--uk-color-primary)"></span><span style="background: var(--uk-accent-pink)"></span><span style="background: var(--uk-accent-mint)"></span><span style="background: var(--uk-accent-yellow)"></span></div>
+          <p class="tc-desc">浅紫画布、白色 26px 大圆角卡片、柔和冷紫阴影；紫色主操作，粉/薄荷/黄只做点缀。</p>
+          <ul><li>画布 <code>#EEEAFB</code></li><li>主色 <code>#5B4AD6</code></li><li>卡片圆角 26px</li></ul>
+        </article>
+        <article class="theme-card" data-theme-card="playful">
+          <div class="tc-head"><span class="tc-dot"></span><div><h3>Playful</h3><p>R3 · 学习计划与激励</p></div></div>
+          <div class="swatches"><span style="background: var(--uk-color-background)"></span><span style="background: var(--uk-header-dark-bg)"></span><span style="background: var(--uk-accent-pink)"></span><span style="background: var(--uk-accent-yellow)"></span><span style="background: var(--uk-accent-cyan)"></span></div>
+          <p class="tc-desc">明亮浅紫、黑色顶栏、30px 圆角、贴纸与连接线；动效允许轻量 spring 与 60ms stagger。</p>
+          <ul><li>画布 <code>#F6F1FF</code></li><li>主色 <code>#5546E0</code></li><li>卡片圆角 30px</li></ul>
+        </article>
+        <article class="theme-card" data-theme-card="saas-blue">
+          <div class="tc-head"><span class="tc-dot"></span><div><h3>SaaS Blue</h3><p>R4 · 课程运营与排期</p></div></div>
+          <div class="swatches"><span style="background: var(--uk-color-background)"></span><span style="background: var(--uk-color-primary)"></span><span style="background: var(--uk-accent-violet)"></span><span style="background: var(--uk-accent-coral)"></span><span style="background: var(--uk-accent-yellow)"></span></div>
+          <p class="tc-desc">蓝白为主、20px 圆角、极轻阴影、更高信息密度；渐变只用于课程封面与强调卡。</p>
+          <ul><li>画布 <code>#F4F7FC</code></li><li>主色 <code>#1A5FE0</code></li><li>卡片圆角 20px</li></ul>
+        </article>
+      </div>
+      <div class="token-strip">
+        <div><span class="ts-sample ts-type">Aa</span><div><strong>字体</strong><p>系统无衬线优先，标题 700，正文 14–16px，行高 1.5–1.65，数字等宽。</p></div></div>
+        <div><span class="ts-sample ts-space"></span><div><strong>间距与圆角</strong><p>4px 基准阶梯，20px 卡片间距；控件 12–16px、卡片 20/26/30px、胶囊全圆角。</p></div></div>
+        <div><span class="ts-sample ts-shadow"></span><div><strong>阴影与层级</strong><p>冷色大扩散轻阴影；浮层用 <code>--uk-shadow-overlay</code>，层级 z-index 20/40/60/70/80/90。</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="section-head">
+        <div><p class="eyebrow">WEB COMPONENTS</p><h2 class="section-title">40 个框架无关组件，真实的交互状态</h2></div>
+        <p class="section-lead">原生 Custom Elements + TypeScript + Shadow DOM。下面是可以直接操作的实时组件。</p>
+      </div>
+
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="demo-head"><span>按钮与反馈</span><code>&lt;uk-button&gt;</code></div>
+          <div class="demo-row">
+            <uk-button variant="primary">继续学习 <span slot="end" data-site-icon="arrow-right" data-size="16"></span></uk-button>
+            <uk-button variant="secondary">查看计划</uk-button>
+            <uk-button variant="soft">加入学习</uk-button>
+          </div>
+          <div class="demo-row">
+            <uk-button id="demoLoadingBtn" variant="primary" loading>保存中…</uk-button>
+            <uk-button variant="ghost">稍后再说</uk-button>
+            <uk-button variant="danger" size="sm">删除任务</uk-button>
+            <uk-icon-button label="收藏" variant="soft"><span data-site-icon="star" data-size="18"></span></uk-icon-button>
+          </div>
+          <p class="demo-note" id="demoStatus" role="status">按钮点击会在这里给出反馈；loading 状态会阻止重复点击。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>表单与选择</span><code>&lt;uk-input&gt; &lt;uk-switch&gt;</code></div>
+          <uk-input id="demoInput" label="任务标题" placeholder="例如：整理用户访谈要点" helper="最多 60 个字，带清除按钮" clearable maxlength="60"></uk-input>
+          <div class="demo-row demo-gap">
+            <uk-checkbox label="今天完成" checked></uk-checkbox>
+            <uk-switch id="demoSwitch" label="减少动态效果" checked></uk-switch>
+          </div>
+          <div class="demo-row">
+            <uk-radio name="demo-plan" value="week" label="本周" checked></uk-radio>
+            <uk-radio name="demo-plan" value="month" label="本月"></uk-radio>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>进度与头像</span><code>&lt;uk-progress-ring&gt;</code></div>
+          <div class="demo-row demo-progress-row">
+            <uk-progress-ring id="demoRing" value="72" max="100" size="lg" tone="accent" sub="本周 6/8 项" label="示例进度"></uk-progress-ring>
+            <div class="demo-stack">
+              <uk-progress value="72" max="100" label="产品设计冲刺" size="md"></uk-progress>
+              <uk-progress value="45" max="100" tone="success" label="数据故事" size="md"></uk-progress>
+              <div class="demo-row">
+                <uk-badge tone="violet">进行中</uk-badge><uk-badge tone="success" dot>已完成</uk-badge><uk-badge tone="yellow">待复习</uk-badge>
+              </div>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="avatar-stack"><uk-avatar name="林夏" size="sm"></uk-avatar><uk-avatar name="周屿" size="sm" tone="1"></uk-avatar><uk-avatar name="陈默" size="sm" tone="2"></uk-avatar><uk-avatar name="苏禾" size="sm" tone="3"></uk-avatar><uk-avatar name="顾言" size="sm" count="2" tone="4"></uk-avatar></div>
+            <span class="demo-muted">点击下方按钮推进示例进度</span>
+            <uk-button id="demoAdvance" size="sm" variant="soft">+12%</uk-button>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>标签页与菜单</span><code>&lt;uk-tabs&gt; &lt;uk-dropdown&gt;</code></div>
+          <uk-tabs id="demoTabs" selected="0" label="学习概览">
+            <div data-tab-label="概览"><p class="demo-p">今天完成了 2 项任务，再完成 1 项就能达成本周目标。</p></div>
+            <div data-tab-label="任务"><p class="demo-p">今日任务：信息架构草图、可用性测试脚本、周复盘。</p></div>
+            <div data-tab-label="笔记"><p class="demo-p">用“观察—解释—机会”整理访谈记录，洞察会更容易验证。</p></div>
+          </uk-tabs>
+          <div class="demo-row">
+            <uk-dropdown id="demoDropdown" label="更多操作">
+              <uk-button slot="trigger" variant="secondary" size="sm">更多操作 <span slot="end" data-site-icon="chevron-down" data-size="15"></span></uk-button>
+              <button type="button" role="menuitem" data-value="edit"><span data-site-icon="edit" data-size="16"></span>重命名项目</button>
+              <button type="button" role="menuitem" data-value="export"><span data-site-icon="download" data-size="16"></span>导出进度</button>
+              <span role="separator"></span>
+              <button type="button" role="menuitem" data-value="archive"><span data-site-icon="folder" data-size="16"></span>归档项目</button>
+            </uk-dropdown>
+            <uk-tooltip content="提示：也可以用键盘方向键操作菜单"><uk-button variant="ghost" size="sm">键盘也可用</uk-button></uk-tooltip>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>任务与通知</span><code>&lt;uk-task-item&gt;</code></div>
+          <div class="demo-tasks">
+            <uk-task-item title="完成信息架构草图" meta="45 分钟 · 结构设计" due="今天" status="in-progress" priority="high" tag="项目"></uk-task-item>
+            <uk-task-item title="整理竞品访谈要点" meta="25 分钟 · 用户洞察" due="今天" status="done" checked tag="学习"></uk-task-item>
+            <uk-task-item title="提交第 2 周复盘" meta="10 分钟" due="昨天" status="overdue" priority="high" tag="复盘"></uk-task-item>
+          </div>
+          <p class="demo-note">勾选任务会触发可取消的 <code>uk-task-toggle</code> 事件，并更新状态文本。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>空状态与骨架</span><code>&lt;uk-empty-state&gt;</code></div>
+          <uk-empty-state id="demoEmpty" compact variant="no-results" title="没有找到匹配内容" description="换一个关键词，或清除筛选后再试。" primary-label="清除筛选" secondary-label="返回全部"></uk-empty-state>
+          <uk-skeleton variant="row" label="加载中的列表项"></uk-skeleton>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>路径与活动</span><code>&lt;uk-breadcrumb&gt; &lt;uk-event-card&gt;</code></div>
+          <uk-breadcrumb id="demoCrumb" label="示例路径"></uk-breadcrumb>
+          <uk-event-card title="信息架构工作坊" time="今天 19:00–20:30" location="线上 · 会议室 A" type="live" status="live" tone="coral">带上卡片分类草稿，一起复盘信息架构。</uk-event-card>
+          <uk-event-card title="第 3 章测验：信息架构" time="12月25日 23:59 截止" location="在线" type="task" status="default" tone="yellow"></uk-event-card>
+          <p class="demo-note">面包屑通过 <code>items</code> 属性传入路径，点击非当前项会派发可取消的 <code>uk-navigate</code> 事件。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>分页与翻页</span><code>&lt;uk-pagination&gt;</code></div>
+          <uk-pagination id="demoPager" page="2" total-pages="6" label="示例分页"></uk-pagination>
+          <uk-pagination compact page="1" total-pages="12" label="紧凑分页"></uk-pagination>
+          <p class="demo-note">当前页为 <code>aria-current="page"</code>；翻页事件 <code>uk-page-change</code> 可取消，取消后页码保持不变。</p>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-head"><span>统计卡与课程卡</span><code>&lt;uk-stat-card&gt; &lt;uk-course-card&gt;</code></div>
+          <uk-stat-card label="连续学习" value="12" suffix="天" delta="+3 天" trend="up" tone="warning" icon="flame" hint="本周保持 5 天"></uk-stat-card>
+          <uk-course-card title="产品设计冲刺" category="进行中" duration="24 节 · 8 周" tone="violet" status="enrolled" progress="72" meta="已学 17 / 24 节 · 下周直播" aria-label="产品设计冲刺"></uk-course-card>
+        </article>
+      </div>
+
+      <div class="component-index">
+        <div class="ci-col">
+          <h3><span>22</span> 基础组件 Primitives</h3>
+          <div class="ci-tags">
+            <code>uk-button</code><code>uk-icon-button</code><code>uk-input</code><code>uk-textarea</code><code>uk-select</code><code>uk-checkbox</code><code>uk-radio</code><code>uk-switch</code><code>uk-badge</code><code>uk-avatar</code><code>uk-progress</code><code>uk-progress-ring</code><code>uk-tooltip</code><code>uk-dropdown</code><code>uk-tabs</code><code>uk-segmented-control</code><code>uk-breadcrumb</code><code>uk-pagination</code><code>uk-skeleton</code><code>uk-toast</code><code>uk-modal</code><code>uk-drawer</code>
+          </div>
+        </div>
+        <div class="ci-col">
+          <h3><span>18</span> 复合组件 Composites</h3>
+          <div class="ci-tags">
+            <code>uk-app-shell</code><code>uk-sidebar</code><code>uk-topbar</code><code>uk-card</code><code>uk-stat-card</code><code>uk-progress-card</code><code>uk-course-card</code><code>uk-task-item</code><code>uk-notification-item</code><code>uk-week-strip</code><code>uk-schedule-timeline</code><code>uk-event-card</code><code>uk-assignment-card</code><code>uk-meeting-card</code><code>uk-upgrade-card</code><code>uk-data-table</code><code>uk-filter-bar</code><code>uk-empty-state</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quality">
+      <div class="section-head">
+        <div><p class="eyebrow">QUALITY &amp; HANDOFF</p><h2 class="section-title">每一轨交付，都有可复核的证据</h2></div>
+        <p class="section-lead">结构校验、真实构建、浏览器交互测试、三主题截图、axe 无障碍扫描与独立评审记录都归档在项目内。</p>
+      </div>
+      <div class="quality-grid">
+        <article class="quality-card"><span class="q-num">G1–G4</span><h3>参考、UX、Token 与组件</h3><p>风格 DNA、四个线框、三主题语义层、40 份组件规格与 40 个真实自定义元素实现。</p><code>docs/style-dna.md · tokens/ · docs/components/ · src/components/</code></article>
+        <article class="quality-card"><span class="q-num">G5–G6</span><h3>动效系统与页面模板</h3><p>动效 Token、reduced-motion 降级、清理辅助，以及四个可运行示例与三主题/七状态切换。</p><code>tokens/motion-tokens.json · src/motion/ · examples/</code></article>
+        <article class="quality-card"><span class="q-num">G7–G8</span><h3>视觉、无障碍与独立评审</h3><p>三主题 × 四页面 × 桌面/移动截图矩阵，axe-core 扫描，键盘测试与独立上下文评审。</p><code>evidence/screenshots/ · docs/qa/ · docs/reviews/ · docs/handoff.md</code></article>
+        <article class="quality-card quality-cta">
+          <span class="q-num">START HERE</span>
+          <h3>从一个示例开始体验</h3>
+          <p>推荐先看项目看板，再切换到 Playful 主题进入学习计划时间线。</p>
+          <div class="qc-actions"><a class="btn btn-primary btn-sm" href="./examples/project-dashboard/index.html">打开项目看板</a><a class="btn btn-secondary btn-sm" href="./docs/handoff.md">阅读交接文档</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="brand"><span class="brand-mark"><span data-site-icon="sparkles" data-size="19"></span></span><span>Lumo UI Kit</span></div>
+      <p>MIT License · 原创图标与插画，无外部素材 · 零强制运行时依赖。版本 v1.1.0。</p>
+      <div class="footer-links"><a href="./docs/handoff.md">交接</a><a href="./CHANGELOG.md">变更记录</a><a href="./LICENSE">许可证</a></div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="siteToast" aria-live="polite"></div>
+  <script type="module" src="./site/main.ts"></script>
+</body>
+</html>

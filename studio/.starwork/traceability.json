@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "用 R1–R4 的风格，为学习与项目管理产品生产一套 UI Kit：先做 UX 流程和线框，再做 Token、组件、动效和 Web Components 实现，最后给出示例与验收报告。",
+      "tasks": [
+        "output/lumo-ui-kit/docs/ux/ux-brief.md",
+        "output/lumo-ui-kit/docs/design-system/foundations.md",
+        "output/lumo-ui-kit/tokens/design-tokens.json",
+        "output/lumo-ui-kit/src/components",
+        "output/lumo-ui-kit/docs/motion/motion-system.md",
+        "output/lumo-ui-kit/index.html",
+        "output/lumo-ui-kit/docs/qa/visual-qa.md"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit",
+        "output/lumo-ui-kit/docs/ux",
+        "output/lumo-ui-kit/docs/design-system",
+        "output/lumo-ui-kit/tokens",
+        "output/lumo-ui-kit/src/components",
+        "output/lumo-ui-kit/docs/motion",
+        "output/lumo-ui-kit/examples",
+        "output/lumo-ui-kit/docs/qa"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit/evidence/checks/axe-report.json",
+        "output/lumo-ui-kit/evidence/checks/browser-tests.json",
+        "output/lumo-ui-kit/evidence/checks/domain-checks.json",
+        "output/lumo-ui-kit/evidence/checks/screenshot-manifest.json",
+        "output/lumo-ui-kit/docs/qa/visual-qa.md",
+        "output/lumo-ui-kit/docs/qa/accessibility-report.md",
+        "output/lumo-ui-kit/docs/reviews/independent-review.md"
+      ]
+    },
+    {
+      "id": "R2-1",
+      "text": "主页组件演示区间距失衡（列流布局消除空洞 + 20px token 间距）",
+      "tasks": [
+        "output/lumo-ui-kit/site/styles.css"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ]
+    },
+    {
+      "id": "R2-2",
+      "text": "看板右上角通知 A+B（tooltip 视口夹紧 + 通知面板：未读/全部已读/删除/新增/Esc/外部关闭/焦点返回，全示例铃铛一致）",
+      "tasks": [
+        "output/lumo-ui-kit/examples/shared/notifications.ts",
+        "output/lumo-ui-kit/src/components/uk-tooltip.ts"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ]
+    },
+    {
+      "id": "R2-3",
+      "text": "课程首页下方四张卡片贴边（补 20px token 间距）",
+      "tasks": [
+        "output/lumo-ui-kit/examples/learning-home/styles.css"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ]
+    },
+    {
+      "id": "R2-4",
+      "text": "课程活动右栏间隙过大（进度卡拉伸对齐 + 20px 间距）",
+      "tasks": [
+        "output/lumo-ui-kit/examples/course-activity/styles.css"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ]
+    },
+    {
+      "id": "R2-5",
+      "text": "明暗模式（三主题 × 明暗 6 套 Token、亮/暗/跟随系统三态、持久化、文档站与预览器切换）",
+      "tasks": [
+        "output/lumo-ui-kit/src/foundations/theme.css",
+        "output/lumo-ui-kit/src/utils/theme.ts"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/verify-r2.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/verify-r2.json"
+      ]
+    },
+    {
+      "id": "R2-6",
+      "text": "类推修复（--uk-on-dark、header-dark-bg 误用、暗色阴影/半透明/底纹、4 倍间距 token、文档站演示卡间距与悬浮阴影）",
+      "tasks": [
+        "output/lumo-ui-kit/src/foundations/theme.css",
+        "output/lumo-ui-kit/site/styles.css"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/axe-report.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/axe-report.json"
+      ]
+    },
+    {
+      "id": "R2-7",
+      "text": "工作区规则回写（明暗与 4 倍间距规则、6 套 Token 校验）",
+      "tasks": [
+        "scripts/check_tokens.py",
+        "prompts/design-system.md",
+        "templates/theme-spec.md"
+      ],
+      "artifacts": [
+        "config/ui-kit.contract.json"
+      ],
+      "evidence": [
+        "config/ui-kit.contract.json"
+      ]
+    },
+    {
+      "id": "R2-8",
+      "text": "补丁包自包含（manifest / apply.py / verify.py / README / rollback / RMP 产物 / 证据）",
+      "tasks": [
+        "output/lumo-ui-kit-patch-r2/manifest.json",
+        "output/lumo-ui-kit-patch-r2/apply.py",
+        "output/lumo-ui-kit-patch-r2/verify.py"
+      ],
+      "artifacts": [
+        "output/lumo-ui-kit-patch-r2/evidence/apply-report.json"
+      ],
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/apply-report.json"
+      ]
+    }
+  ],
+  "created_at": "2026-12-22T10:22:46+00:00"
+}

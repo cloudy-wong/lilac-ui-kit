@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-22T14:10:55.595Z",
+  "checks": [
+    {
+      "id": "spacing.learning-home",
+      "ok": true,
+      "detail": "{\"articleGap\":20,\"gapArtToRec\":20,\"gapRecToFocus\":20}"
+    },
+    {
+      "id": "spacing.course-activity",
+      "ok": true,
+      "detail": "{\"progressToMeeting\":20,\"topGridToLower\":20,\"sideGap\":16}"
+    },
+    {
+      "id": "spacing.home-demo-grid",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"columnCount\":\"3\",\"columnGap\":\"20px\",\"cols\":3,\"cards\":9,\"colGaps\":[20,20,20],\"cardPad\":\"20px\",\"overflowX\":false}"
+    },
+    {
+      "id": "errors.examples-no-pageerror",
+      "ok": true,
+      "detail": "pageerrors=0"
+    },
+    {
+      "id": "notifications.viewport-1280",
+      "ok": true,
+      "detail": "[{\"id\":\"project-dashboard\",\"open\":true,\"left\":846,\"right\":1206,\"top\":66,\"bottom\":564,\"vw\":1280,\"vh\":860,\"items\":3,\"within\":true},{\"id\":\"learning-home\",\"open\":true,\"left\":846,\"right\":1206,\"top\":66,\"bottom\":447,\"vw\":1280,\"vh\":860,\"items\":2,\"within\":true},{\"id\":\"learning-plan\",\"open\":true,\"left\":856,\"right\":1216,\"top\":64,\"bottom\":562,\"vw\":1280,\"vh\":860,\"items\":3,\"within\":true},{\"id\":\"course-activity\",\"open\":true,\"left\":846,\"right\":1206,\"top\":66,\"bottom\":626,\"vw\":1280,\"vh\":860,\"items\":4,\"within\":true}]"
+    },
+    {
+      "id": "notifications.viewport-1024",
+      "ok": true,
+      "detail": "[{\"id\":\"project-dashboard\",\"open\":true,\"left\":590,\"right\":950,\"top\":66,\"bottom\":564,\"vw\":1024,\"vh\":768,\"items\":3,\"within\":true},{\"id\":\"learning-home\",\"open\":true,\"left\":590,\"right\":950,\"top\":66,\"bottom\":447,\"vw\":1024,\"vh\":768,\"items\":2,\"within\":true},{\"id\":\"learning-plan\",\"open\":true,\"left\":600,\"right\":960,\"top\":64,\"bottom\":562,\"vw\":1024,\"vh\":768,\"items\":3,\"within\":true},{\"id\":\"course-activity\",\"open\":true,\"left\":590,\"right\":950,\"top\":66,\"bottom\":619,\"vw\":1024,\"vh\":768,\"items\":4,\"within\":true}]"
+    },
+    {
+      "id": "notifications.viewport-760",
+      "ok": true,
+      "detail": "[{\"id\":\"project-dashboard\",\"open\":true,\"left\":8,\"right\":368,\"top\":123,\"bottom\":617,\"vw\":760,\"vh\":900,\"items\":3,\"within\":true},{\"id\":\"learning-home\",\"open\":true,\"left\":8,\"right\":368,\"top\":123,\"bottom\":500,\"vw\":760,\"vh\":900,\"items\":2,\"within\":true},{\"id\":\"learning-plan\",\"open\":true,\"left\":344,\"right\":704,\"top\":64,\"bottom\":558,\"vw\":760,\"vh\":900,\"items\":3,\"within\":true},{\"id\":\"course-activity\",\"open\":true,\"left\":8,\"right\":368,\"top\":123,\"bottom\":683,\"vw\":760,\"vh\":900,\"items\":4,\"within\":true}]"
+    },
+    {
+      "id": "contrast.lavender.light",
+      "ok": true,
+      "detail": "6 pairs AA ok; ukMode=light; bg=rgb(238, 234, 251)"
+    },
+    {
+      "id": "contrast.lavender.dark",
+      "ok": true,
+      "detail": "6 pairs AA ok; ukMode=dark; bg=rgb(18, 16, 31)"
+    },
+    {
+      "id": "contrast.playful.light",
+      "ok": true,
+      "detail": "6 pairs AA ok; ukMode=light; bg=rgb(246, 241, 255)"
+    },
+    {
+      "id": "contrast.playful.dark",
+      "ok": true,
+      "detail": "6 pairs AA ok; ukMode=dark; bg=rgb(26, 19, 38)"
+    },
+    {
+      "id": "contrast.saas-blue.light",
+      "ok": true,
+      "detail": "6 pairs AA ok; ukMode=light; bg=rgb(244, 247, 252)"
+    },
+    {
+      "id": "contrast.saas-blue.dark",
+      "ok": true,
+      "detail": "6 pairs AA ok; ukMode=dark; bg=rgb(11, 22, 38)"
+    },
+    {
+      "id": "notifications.interaction",
+      "ok": true,
+      "detail": "{\"opened\":{\"hidden\":false,\"items\":3,\"expanded\":\"true\"},\"afterAdd\":{\"items\":4,\"count\":\"4 条未读\",\"badge\":\"4\",\"first\":\"自定义通知\"},\"afterRead\":{\"unread\":0,\"count\":\"全部已读\",\"badge\":null,\"disabled\":true},\"afterDel\":{\"items\":3},\"afterEsc\":{\"hidden\":true,\"focusReturned\":true,\"expanded\":\"false\"},\"afterOutside\":{\"hidden\":true,\"expanded\":\"false\"}}"
+    },
+    {
+      "id": "mode.preview-panel",
+      "ok": true,
+      "detail": "{\"pd\":{\"mode\":\"dark\",\"resolved\":\"dark\",\"bg\":\"rgb(18, 16, 31)\",\"pressed\":\"true\"},\"afterTheme\":{\"mode\":\"dark\",\"resolved\":\"dark\",\"theme\":\"playful\",\"stored\":\"dark\"},\"afterReload\":{\"mode\":\"dark\",\"resolved\":\"dark\",\"theme\":\"playful\"}}"
+    },
+    {
+      "id": "mode.auto-follows-system",
+      "ok": true,
+      "detail": "{\"autoDark\":{\"mode\":\"auto\",\"resolved\":\"dark\",\"bg\":\"rgb(18, 16, 31)\"},\"light\":{\"mode\":\"light\",\"resolved\":\"light\"},\"auto2\":{\"mode\":\"auto\",\"resolved\":\"dark\"}}"
+    },
+    {
+      "id": "tooltip.viewport-clamp",
+      "ok": true,
+      "detail": "[{\"left\":1032,\"right\":1272,\"top\":261,\"vw\":1280,\"within\":true},{\"left\":8,\"right\":248,\"top\":261,\"vw\":1280,\"within\":true}]"
+    }
+  ],
+  "ok": true
+}

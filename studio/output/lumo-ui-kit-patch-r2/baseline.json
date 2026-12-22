@@ -1,0 +1,1084 @@
+{
+  "schema": "lumo-patch-baseline/1",
+  "generated_at": "2026-12-22T13:54:29+00:00",
+  "package": "lumo-ui-kit-patch-r2",
+  "target_version": "1.0.0 -> 1.1.0",
+  "count": 215,
+  "targets": [
+    {
+      "path": "output/lumo-ui-kit/CHANGELOG.md",
+      "sha256": "3a660666f722028c921388b8daf104d796ed43b56f3cdf223aa6594ed754b8c0",
+      "bytes": 5815
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/inventory.md",
+      "sha256": "cb7397c6418eb67a2c5c916279af88c6b38072fb8c40d1336d500940fc6050d7",
+      "bytes": 10431
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-app-shell.md",
+      "sha256": "0fffaab045b658bc1a4f6c6528fe449c34727ce04b52983a0b6f6b4f77a69f4d",
+      "bytes": 6007
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-assignment-card.md",
+      "sha256": "8370d9a9d67afe06409c156ff1415815c62380e9284ffe7d494a4b9e8f8e2d5a",
+      "bytes": 6324
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-avatar.md",
+      "sha256": "db4f49ef824b3f4d2cc18cb156e7aa59c14b96b59f2aad6953ef1f1f36e1d71e",
+      "bytes": 6300
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-badge.md",
+      "sha256": "6d86f98a42ca02015ea98831eaa3d4481126f968fab6985881efc1efd88fc481",
+      "bytes": 6607
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-breadcrumb.md",
+      "sha256": "e0474813cd15ab892403885d081824827dbf4738e5a5c8748186d3841dc176e7",
+      "bytes": 5470
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-button.md",
+      "sha256": "550c14d218886028102ed299b3bcce248d327cd7d9c8bf039d8fcbf62e2af68c",
+      "bytes": 7024
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-card.md",
+      "sha256": "2fcdf4b7e914ca08e5ba18f3d26130b518fb34c76bfd36a70b895a70a8023a1b",
+      "bytes": 6327
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-checkbox.md",
+      "sha256": "a679ef91a89d2b604959b8bca330b662680ea0cca108068e73d15634e0a12d4a",
+      "bytes": 6892
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-course-card.md",
+      "sha256": "2024a9535f33f663e63f8ca762efec18859e60211529b68b589c2fb5fd7661cb",
+      "bytes": 6662
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-data-table.md",
+      "sha256": "c2afc6121707796468be1c28486107caee94bd07f9276ef1dfc00c4a3fa62f34",
+      "bytes": 6654
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-drawer.md",
+      "sha256": "dcf83c62bc5f6656c9ddfdb33c588ae54ce0aafce877c8427ab23227eefd2958",
+      "bytes": 5925
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-dropdown.md",
+      "sha256": "aaa7a7d033d7c01822f4d6549136be936b7a80be8370a4f6ee0871eec9972560",
+      "bytes": 6039
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-empty-state.md",
+      "sha256": "199a789d6b6816d8f4801f855309c39f83d20c4261082b2a2058b10ea8c39386",
+      "bytes": 6422
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-event-card.md",
+      "sha256": "4c61d875465a24c8eab92054fa02a7b6ed71f177691b2c90fe7e9d6a37ed51c5",
+      "bytes": 6182
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-filter-bar.md",
+      "sha256": "26d23f46f11a9adf6fd7981d372070239cc45fb73a03c07d9e30f9c616e33fa3",
+      "bytes": 6231
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-icon-button.md",
+      "sha256": "e8b14827d5f1af33c2da90f4665de6ace83eefb25317faa6a44e237fe4dfe2d0",
+      "bytes": 6620
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-input.md",
+      "sha256": "accbba8f17331acddb4a4f940331c1f412b430333185ba95e473bb4e3fa166d4",
+      "bytes": 7123
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-meeting-card.md",
+      "sha256": "dbfcb0b2107a352106c8a0d6d91941c5c3ba3e5e3127dfd5a96a91c940dbb96e",
+      "bytes": 6280
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-modal.md",
+      "sha256": "ce429619c4a71090350ab17e5bc5044dc65c0210057d14faa7082958bfaddcda",
+      "bytes": 6003
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-notification-item.md",
+      "sha256": "0c5f842c708a28881fef00fbe930d9e69f16d65dc66059c503f230aa2bfc7e09",
+      "bytes": 6182
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-pagination.md",
+      "sha256": "5090621c35bff01278a32226249363bcee2681bc0440809195d8130105122fda",
+      "bytes": 5863
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-progress-card.md",
+      "sha256": "5877fe28f796c980ce39d85bfed41868e9a28a86e47a01bae2acf65abbc01d59",
+      "bytes": 5904
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-progress-ring.md",
+      "sha256": "8bfbbea8aa6814406586e6baeec3f17952c66061f255b2e5f52aa1d09444052d",
+      "bytes": 6103
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-progress.md",
+      "sha256": "e19a46f913ce0a62d8cfbc86cbfb82627d298a0a15070f4160e4a70c408fd7b6",
+      "bytes": 6192
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-radio.md",
+      "sha256": "a65fac9c0b53c2aa4500ab9d2865839e6ec4c8471d1457da26fef1d8f641f5e4",
+      "bytes": 6548
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-schedule-timeline.md",
+      "sha256": "9be586d7455d77e3a42c989341a8187bd7e1ffd2c8ba4d93b2cddbe93a887b5c",
+      "bytes": 6674
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-segmented-control.md",
+      "sha256": "281f0640ed58d8b884941daacf1a44219651254d777d6613336655dccd83d922",
+      "bytes": 5827
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-select.md",
+      "sha256": "8cec5e05d6d8b6fe8466ed30821fead9d6c35d586a607fff55cfd6b77d4797bf",
+      "bytes": 6784
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-sidebar.md",
+      "sha256": "a946337f7b1b353be573c28aef86b10ee6b9d6a5ea451560f8cfe47a7b5f9c59",
+      "bytes": 5972
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-skeleton.md",
+      "sha256": "15eda19fe35df21fb75cf325aad9a03affb70e61eaa0c3f326b8cba13393d6b5",
+      "bytes": 5761
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-stat-card.md",
+      "sha256": "18d22fdcb84284019db377f2f5118585b6b37222ac95856267f68b29ba4976f1",
+      "bytes": 6204
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-switch.md",
+      "sha256": "4a55ef313b489ae656a57630de75fb304c346a1e47bb2b1fe4994ea814dfca8c",
+      "bytes": 6276
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-tabs.md",
+      "sha256": "df6887819d9760d39b46fb004cf6162aeb33cda1981dcbfcb8bbb8a17226975e",
+      "bytes": 6373
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-task-item.md",
+      "sha256": "cf378f90a052d86cab668789aa9f9d1554e6273c0c64dfa74d09a4b4381619e2",
+      "bytes": 6438
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-textarea.md",
+      "sha256": "849e5d3e9755da08ed3b9e9db0035d3598310d4b12181b03cb6ed88628d620b9",
+      "bytes": 6926
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-toast.md",
+      "sha256": "51ac83bf23d0f9c31d2787c1e6db8a352f58daee0a480cb75b1edafc4b175f57",
+      "bytes": 6524
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-tooltip.md",
+      "sha256": "e60df80b62cff06e4378f66e553c0f26c31cd6affa3a673851d0f426e7151c4d",
+      "bytes": 5680
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-topbar.md",
+      "sha256": "11bf29ec217e1ed527b1fb4d51e4dc6e7d9f3107cd022618a16b7958cbaa4a09",
+      "bytes": 5880
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-upgrade-card.md",
+      "sha256": "0d9ef90360d3c17fa862495a32f3cd8059792c1011940de5d74a705e4ec47b99",
+      "bytes": 5893
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/components/uk-week-strip.md",
+      "sha256": "358680f769a661bead329757efa9ce7f9338ae194eb7b48f74930009b6bb227d",
+      "bytes": 6146
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/design-system/foundations.md",
+      "sha256": "247f106d03d505fec67e969bc28630594e7cd166c8e844647da8d3fda88b2382",
+      "bytes": 6573
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/design-system/theme-spec.md",
+      "sha256": "9d8f642cfa0435357eaffb54264645f38a8c4446123fc95434e2a04739373107",
+      "bytes": 5889
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/handoff.md",
+      "sha256": "f280e241be7f0e81d2cf01373f701bd1b39c2aabc5aaebc6e75ce173fcd8a13f",
+      "bytes": 9605
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/motion/motion-system.md",
+      "sha256": "80c54409c7a5d4d56cfcdf27edeb89f933af002933fd4391335fcd0abc412bcb",
+      "bytes": 8497
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/motion/reduced-motion.md",
+      "sha256": "294234ade668d2d87978e91c99571fe71198a1b860e9a901fb96e2e0303af25f",
+      "bytes": 5066
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/pages/course-activity.md",
+      "sha256": "63dd49057d187a1d16272d62430ddee900db34e57017eac025f38b9be1acaf85",
+      "bytes": 7601
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/pages/learning-home.md",
+      "sha256": "e234605159f5764c3fd9eabb1bc168b27b3b23f6d2a129e2bdcb5d62fb88399f",
+      "bytes": 7163
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/pages/learning-plan.md",
+      "sha256": "0474d80a02ddf8e4184a07841648630f9b33cecd17760a81991e73d2558b0dae",
+      "bytes": 7492
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/pages/project-dashboard.md",
+      "sha256": "ae9572ebe9e4f54d628394fe7a24f126da2e7024f6237f493ddf8b14835ebf6b",
+      "bytes": 7775
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/qa/accessibility-report.md",
+      "sha256": "0648f40d4df8afabb750c9ecc9317905bfea0445f121ca92b62c05b16afdd288",
+      "bytes": 8459
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/qa/visual-qa.md",
+      "sha256": "9b25ed501a087f70bfdef510aa9d2a431db24b1c1b3453107c80f5e57c84b29b",
+      "bytes": 12386
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/reviews/independent-review.md",
+      "sha256": "e998ee15560d98bf553ede17ffaded921b781e65880e08570f969e510118df0e",
+      "bytes": 7693
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/style-dna.md",
+      "sha256": "2d2b56da4a383faf40ad3cd76e0fd4a9558d8b930151ffb67816653fdabc601f",
+      "bytes": 10547
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ui-kit-brief.md",
+      "sha256": "0909c59f9af8b0a0afc30e6b1e6d18821e63238338bf864723e6f263802d57bf",
+      "bytes": 5989
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/accessibility-requirements.md",
+      "sha256": "9a8b4023487d6fc17d2b084a899c75c7d23fc1dc85d37b05893e80d081df51a8",
+      "bytes": 4977
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/heuristic-review.md",
+      "sha256": "6a893adf30dabf5372492e66444736d32abd2800ff9a1dc8465d18877bd4ec54",
+      "bytes": 4391
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/ia-map.md",
+      "sha256": "2bca87cad3444f9fe031e526fb08232d226c44ef1ef75a92b15f9f963333f9f0",
+      "bytes": 3279
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/personas-jtbd.md",
+      "sha256": "71209b92d674cd4d37e56ce5a10233660ee90ed1d1fe8b669ca80570daf20502",
+      "bytes": 3436
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/traceability.md",
+      "sha256": "95540bffe7d4c20d175120d50eca7727c4332c9157b5d3a7e9133c5a974e1bef",
+      "bytes": 2978
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/usability-test-plan.md",
+      "sha256": "9ecb3fc76467a52c5863d578564fd4191096bc8c5f18125c8d9eb33cf8857d11",
+      "bytes": 4432
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/user-flows.md",
+      "sha256": "7ef18ebd5c5a1047387d6aec27fce957d76b6d394818c13503280d71e8951cb7",
+      "bytes": 12424
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/ux-brief.md",
+      "sha256": "ba5570167a99bc3f847d797e3338fbcaa4b08881b83608daa42ea2d432116606",
+      "bytes": 3559
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/ux-copy.md",
+      "sha256": "6e504aa66da8a6ba6e244b92a3011847947be112abc8ca3c806e131bc5863df9",
+      "bytes": 5053
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/wireframes/course-activity.md",
+      "sha256": "1baa2e9d36e2fbd438924c0a00512960fecf43ebaff95c332fad414eb2680d2a",
+      "bytes": 6074
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/wireframes/learning-home.md",
+      "sha256": "73b9b0b706e2cbd6eb90b99541dc788ad00adf32baa5538e027ab5fc6d828737",
+      "bytes": 6419
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/wireframes/learning-plan.md",
+      "sha256": "7a21439c9537fc04264b938434817ffef8cab3787ef03992f20709cc13474ef6",
+      "bytes": 6545
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/ux/wireframes/project-dashboard.md",
+      "sha256": "901619ea679118349ec61d928fb89ecc76c489ef37d29c48e7b8613d8b16391f",
+      "bytes": 6098
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/course-activity/index.html",
+      "sha256": "75d4794c684307357a67ad6fd5cecebb9eaf735aa551243ab4d7129ddfe21d20",
+      "bytes": 17548
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/course-activity/main.ts",
+      "sha256": "4ed276917d7292c0482c5299e573186f6f3e6ff1c60c4e9cc1368e5e11bf8e76",
+      "bytes": 19930
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/course-activity/styles.css",
+      "sha256": "9393f75ace841f9df38c0be72080429c94d124a3361943c747e9de6c3b8c6140",
+      "bytes": 6713
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-home/index.html",
+      "sha256": "43d9c63cdbb0a3ebc44900d413f41e096762ae589f84652542bc396c3448897b",
+      "bytes": 21147
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-home/main.ts",
+      "sha256": "c4570f26cc66d3429f013e6e1ab0023536c20d158a691a80e2e4c6faafd123ea",
+      "bytes": 11867
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-home/styles.css",
+      "sha256": "22642ac71a7a8ca17429217eb6fb87340729ab0cff4ee75e49da0942533b0240",
+      "bytes": 14420
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-plan/index.html",
+      "sha256": "c8e234305044ee44c0ed0abf16346d9d0dc4c49a67cc04f6f49523fe0dc34084",
+      "bytes": 19827
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-plan/main.ts",
+      "sha256": "20621b3da5d76ac1c78ba0ef560b86bf2a7ec82f76a44a38130ee2ed9fcbeb09",
+      "bytes": 13389
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-plan/styles.css",
+      "sha256": "5aea99c9a297ad9b74e8c51597e211eecc912795dd378aa1c297faefbb7ffda7",
+      "bytes": 16732
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/project-dashboard/index.html",
+      "sha256": "ab626bb5026081a5406ffdfcb26aaa6927c31dca5022d51a2ccf389ca72debc6",
+      "bytes": 18165
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/project-dashboard/main.ts",
+      "sha256": "c023759b59aa599cdb008c9e153c5c06c15909e2d6e0cb727efcfb56dffcd6c6",
+      "bytes": 13301
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/project-dashboard/styles.css",
+      "sha256": "0b1157d6d85cf0898695f233a4e8e4e1b0942a73ada3515a38b06e330894de0a",
+      "bytes": 10543
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/shared/base.css",
+      "sha256": "8e2ee8e3641d19f6303a708961ee8c392b4ca84174b6e97fae05cf85425a67e7",
+      "bytes": 4633
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/shared/preview.css",
+      "sha256": "207adce696cabd8bbf09b65e85dc4e49bc61650a4eb2bc94fd8add5cc80a393b",
+      "bytes": 5647
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/shared/preview.ts",
+      "sha256": "22abf922d1be7269d25f63670e1b81f71e4a3293682a835b1b82c4c1190d5576",
+      "bytes": 11011
+    },
+    {
+      "path": "output/lumo-ui-kit/index.html",
+      "sha256": "cbb5416be5d07a67d3df3f554e46b45c091d6a48ee3eafb320eb7980e0c62128",
+      "bytes": 25063
+    },
+    {
+      "path": "output/lumo-ui-kit/LICENSE",
+      "sha256": "646bd09f3c5488ac0d984aafebc9045de24f6f138a005aeb6af9e7b307e733d9",
+      "bytes": 1068
+    },
+    {
+      "path": "output/lumo-ui-kit/package-lock.json",
+      "sha256": "e4287f7d7058dd2c3d48885657dfeb412b8be0ceb0826621e5948443d2423be6",
+      "bytes": 56652
+    },
+    {
+      "path": "output/lumo-ui-kit/package.json",
+      "sha256": "e422203aca39b06f50ba6480be94dc5469e4dc45e3fa262fac0595ec239fc400",
+      "bytes": 2009
+    },
+    {
+      "path": "output/lumo-ui-kit/README.md",
+      "sha256": "1088a1c0602dcf783e8ae36e2fa1d34dafa170eda333efa705cc37e85861b20d",
+      "bytes": 12280
+    },
+    {
+      "path": "output/lumo-ui-kit/scripts/check_local.py",
+      "sha256": "ff48dfc9bcf0cf605df97313365f5922ed1938f3e45918837e5d3e15e11f2aba",
+      "bytes": 7320
+    },
+    {
+      "path": "output/lumo-ui-kit/scripts/generate_component_docs.py",
+      "sha256": "34a5a971515d0278408994236264684e05788a37c13c3d7342d636c51ad46b75",
+      "bytes": 48400
+    },
+    {
+      "path": "output/lumo-ui-kit/scripts/generate_page_docs.py",
+      "sha256": "1c23461d74eb32cf594c70a90952c952eef216f1cb1bb24b2b6ff659a086b9a4",
+      "bytes": 48720
+    },
+    {
+      "path": "output/lumo-ui-kit/scripts/generate_tokens.py",
+      "sha256": "6ca4b808ac1b032b252a474fd5920ea9760778e983b096508e17b4949a8f0f66",
+      "bytes": 19449
+    },
+    {
+      "path": "output/lumo-ui-kit/scripts/generate_ux_docs.py",
+      "sha256": "8e23b6afeb02e8e2c3eae1bfa5cda1b49dc0817889a900babbb504dac90ed7eb",
+      "bytes": 61550
+    },
+    {
+      "path": "output/lumo-ui-kit/site/main.ts",
+      "sha256": "5eb029707bb4eb9b3ba3f0d7c71c995584671e89a194019e0da98c17dca1d80b",
+      "bytes": 6998
+    },
+    {
+      "path": "output/lumo-ui-kit/site/styles.css",
+      "sha256": "3be2527c636c8df525da5cb510415a04b910c3be4d9b5dd4e17e279f128793d2",
+      "bytes": 25888
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-app-shell.ts",
+      "sha256": "a63eba45bef286532f81596b76f23f5f28ba1c08efd58eb905906aebb683ef40",
+      "bytes": 3282
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-assignment-card.ts",
+      "sha256": "2d9d8e822e6c7ac84aacf2bd4a974315785cdbc2b710d60cb7e58efb94c064df",
+      "bytes": 5731
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-avatar.ts",
+      "sha256": "730d226ca3db0c0012471b19cba195caf06f060f3fbfe575a53c43652fb2413e",
+      "bytes": 6050
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-badge.ts",
+      "sha256": "d8dac462f731a3b833e0d09ce126d6086c6298b694daad06c5c13f0ac35db01d",
+      "bytes": 5990
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-breadcrumb.ts",
+      "sha256": "5fc7d946d34a6d728cf7f4feaf43463596e820fa727e7fc23c48991b17130d88",
+      "bytes": 3659
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-button.ts",
+      "sha256": "7aed3a08923cd5f1b081876d980baf05c36da2e4cb45c0c14a3a38122351d632",
+      "bytes": 6757
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-card.ts",
+      "sha256": "b568e995693dff17f418519a539441c1a190035b88ce3c847f127e0d5d568272",
+      "bytes": 6111
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-checkbox.ts",
+      "sha256": "7eb15758176e9b01d6bfb77d4e4284f15b42b3bf46973ea0f90b5c562b5d4da1",
+      "bytes": 6230
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-course-card.ts",
+      "sha256": "d802883dc63cda189f68ab3b2ae00af3c5ce689cef4cf252d1e61ca51aed5556",
+      "bytes": 8866
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-data-table.ts",
+      "sha256": "2f611d85943572bc1f9e2372b95f0828c057f2cd414586d74652968bd4104d1e",
+      "bytes": 11445
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-drawer.ts",
+      "sha256": "109f4cb571607d2bf62d3aab7d3d040094e8a8ce4997933014f6ec8293e645e4",
+      "bytes": 7766
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-dropdown.ts",
+      "sha256": "484974c67daf3c07b29a6991506ae5462046e76855b1d075f0348fbd42383a49",
+      "bytes": 8592
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-empty-state.ts",
+      "sha256": "a6b9d09eb0fe9ec97ffaaa4a150353b86c03e66cc4d387d8f4cc05c0f39d4d4f",
+      "bytes": 7931
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-event-card.ts",
+      "sha256": "a976f94e0b7f391f0458d8a45b789c04216e6bd340b4598b48e51162ed7f16a7",
+      "bytes": 7565
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-filter-bar.ts",
+      "sha256": "2897dc0d02cacf54ff07b3a661161de25910777e7a284ae201970d2958b64324",
+      "bytes": 9349
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-icon-button.ts",
+      "sha256": "b9af30b07b3a8a9bba3845eaf856c6f98566d50d3e2177526b11222e86070581",
+      "bytes": 4704
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-input.ts",
+      "sha256": "1c3463c69957995700d2ba0c50ce9bff391a44d9e6100ff5e91973f8ffe16aee",
+      "bytes": 8504
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-meeting-card.ts",
+      "sha256": "81d040cc2c57fe787bb248cb3705df597283941f1f54e8b18b55a353a0e80993",
+      "bytes": 6904
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-modal.ts",
+      "sha256": "952939c98cba77292a40da9c167be0f2389f383cbd8ea677d889c71ac4f7f253",
+      "bytes": 7827
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-notification-item.ts",
+      "sha256": "620558f4e1d75fcd931e6e35032c11f23c939d304617d3d696afddf6276acc19",
+      "bytes": 6975
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-pagination.ts",
+      "sha256": "f29bafb245d6bd6e083b3f99d58cbf6d97fcf5feb2ff6901cf59f371fee8bc8d",
+      "bytes": 4987
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-progress-card.ts",
+      "sha256": "d39690c0d8cf186bc713d0e0f67bbe950ac1b1766d37a9e184855f74786365e4",
+      "bytes": 5302
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-progress-ring.ts",
+      "sha256": "5e717094e08ac23eafb27df7dacef7610690f622ab6b9ffabc3fbd4a15fb4884",
+      "bytes": 5775
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-progress.ts",
+      "sha256": "5298bcff34472e81227908107a9558b451c6ddfbb5061c0f975db3ec984167fb",
+      "bytes": 4581
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-radio.ts",
+      "sha256": "40e5867e6598da98db2689173b4e645505a7fed4116d54081a4fab4afcd8cb2b",
+      "bytes": 5740
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-schedule-timeline.ts",
+      "sha256": "4c1aa5e9bb1bbefbdf6310c3e6e76d1e4328852d979a48a8d50e6bb3622142a0",
+      "bytes": 14773
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-segmented-control.ts",
+      "sha256": "6792570574edb5be9b6bd2f4675739e1b3380a3eeb598a05bef495e7cab68c6e",
+      "bytes": 6627
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-select.ts",
+      "sha256": "9bb9da6884b485351f71c772c73076c0fe256b47bf5e24113c9d12c408d9f5ba",
+      "bytes": 6912
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-sidebar.ts",
+      "sha256": "ab9078bc24eebb0889d74b955104d8d762637ca9f4057f740fb89e7048de6160",
+      "bytes": 6090
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-skeleton.ts",
+      "sha256": "b750970d777d40d84bb64a3db6901c9cf0e6e35f6fcde4d3647f4bf96f98b145",
+      "bytes": 4737
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-stat-card.ts",
+      "sha256": "ef693fa90a7f277bc7caa5bbd6b769c41df6025a8ffc14a4c5c0feae08fb1cee",
+      "bytes": 7291
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-switch.ts",
+      "sha256": "65405b21f25c0aed458df1fe87c1395ebfc5a482e3087cced7eef8a84e11a99e",
+      "bytes": 4387
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-tabs.ts",
+      "sha256": "dbdceee8be137b2e46b90e425657feb7b6b5d826681ada8d2f440c4018925e7e",
+      "bytes": 7609
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-task-item.ts",
+      "sha256": "3b2b64af223fd704aa444f9d8dfeff634fc3b4ffd78bbb842875e80c22f12150",
+      "bytes": 7802
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-textarea.ts",
+      "sha256": "b5c6d09d553233a9eedf3db9dd159a075fc87f6426a8b02c5a493cf5c8e8552b",
+      "bytes": 6395
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-toast.ts",
+      "sha256": "0d1cc6ec2b0bbc3ee9763641b236220d8b823390244a8af1e137b92f0b08baee",
+      "bytes": 8102
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-tooltip.ts",
+      "sha256": "2af01eaca220ed2b853f474d9b7f8aa890266f4d17444d35a03371cbf49fd60e",
+      "bytes": 5963
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-topbar.ts",
+      "sha256": "ffb389fac4dee0fe92f7654e317bad64280347d1b9a7a2028875cd5da0857605",
+      "bytes": 2958
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-upgrade-card.ts",
+      "sha256": "05bda0c6e01259dad89d2ea7c69019bb063da66123b171912e2ae189e7539881",
+      "bytes": 6860
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-week-strip.ts",
+      "sha256": "9a25058eb5508d2458738adc718de9b087c7d32eedb63b3787919712534c7304",
+      "bytes": 6578
+    },
+    {
+      "path": "output/lumo-ui-kit/src/core/icons.ts",
+      "sha256": "70208318117455a76a922e9228f2a10f5afe2ec7fbf09b0f8eaf3e783d67dc6d",
+      "bytes": 5999
+    },
+    {
+      "path": "output/lumo-ui-kit/src/core/styles.ts",
+      "sha256": "d296f6f16c9f223de679bf225fe5bf7ea1a1b34b2bd781dd9ce0275e1368e2ee",
+      "bytes": 805
+    },
+    {
+      "path": "output/lumo-ui-kit/src/core/uk-element.ts",
+      "sha256": "a629e4ab75649a261a278852dd16ce3c9bf0376c649b936432c644e3db872bcd",
+      "bytes": 3857
+    },
+    {
+      "path": "output/lumo-ui-kit/src/foundations/reset.css",
+      "sha256": "0f0a3286a06a25d718d404535763b00b76886c0d5ae71062385629f5806d9dbe",
+      "bytes": 1428
+    },
+    {
+      "path": "output/lumo-ui-kit/src/foundations/theme.css",
+      "sha256": "ffc3de8518b24013d5b73bdd404c09cf7b54162b9fcf2807042effe3860a7f9f",
+      "bytes": 10066
+    },
+    {
+      "path": "output/lumo-ui-kit/src/foundations/typography.css",
+      "sha256": "de2d9fb3c6264a4864fc2b5513d09b2806f8dae55dd0361acf705c403f474688",
+      "bytes": 2068
+    },
+    {
+      "path": "output/lumo-ui-kit/src/index.ts",
+      "sha256": "853eb222ffd29e8f579b8e0674f82cefd027867769c8bb00d0cf9ae950bedd10",
+      "bytes": 3248
+    },
+    {
+      "path": "output/lumo-ui-kit/src/motion/animate.ts",
+      "sha256": "48a2058ceafd57620bf03f0489f5410669db789bfe5cb38419c40043b7b55f10",
+      "bytes": 3627
+    },
+    {
+      "path": "output/lumo-ui-kit/src/motion/motion.css",
+      "sha256": "d1871ecc061f8fb1524efba5b57bec95f998fa70eebb518b7e779240930d5638",
+      "bytes": 4320
+    },
+    {
+      "path": "output/lumo-ui-kit/src/motion/reduced-motion.ts",
+      "sha256": "b3533ce938cdb39fbe9c66d2e2ecd4f20da9584dd9f4db4cb839b199e29ff687",
+      "bytes": 1212
+    },
+    {
+      "path": "output/lumo-ui-kit/src/motion/view-transition.ts",
+      "sha256": "0cae3139c92edd4dcc759f657e045557c629889519c2cc1ccf4bbf12a4b2fe88",
+      "bytes": 1478
+    },
+    {
+      "path": "output/lumo-ui-kit/src/utils/focus.ts",
+      "sha256": "1fdcc98c9a57a657bbe432b162c5010db22c07e6797fc6b3c3a4be6e1296537c",
+      "bytes": 3994
+    },
+    {
+      "path": "output/lumo-ui-kit/src/utils/theme.ts",
+      "sha256": "76cc206f31f9062d80fd8617070f50f4fc4af4c0bbb0e9fef83801006c0e37d6",
+      "bytes": 2699
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/a11y/run-axe.mjs",
+      "sha256": "c7bac0cd8608cd3f186aca9e05b2ba8705a48c149e1f1d319318464127d654b9",
+      "bytes": 5029
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/browser/run-tests.mjs",
+      "sha256": "215704b4af9868311eba7b2c24df560a95528f8bd9f7d417958fec7a32b9868f",
+      "bytes": 36329
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/unit/components.test.ts",
+      "sha256": "6645e88f3b95adc843abee9286a4cbb7ff1712e9ba3aa046d7324c59f7c1129a",
+      "bytes": 10581
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/unit/motion.test.ts",
+      "sha256": "7d88abe076912393fc3b0cd2ab15d1316f6e8f9a0b01cca453fd17dde29e2531",
+      "bytes": 1998
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/unit/tokens.test.ts",
+      "sha256": "b469549629ba5b678fe562e7694f302e35c4b789eb964d787bba626a635e98de",
+      "bytes": 3037
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/visual/measure-dock.mjs",
+      "sha256": "709897b1f6d26fe265df75215ac9bb124d8f74000dcf11b3a18f5ba549e615a7",
+      "bytes": 7469
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/visual/run-screenshots.mjs",
+      "sha256": "03dbbc3c29ae32a03b5d32cebde38e5c601021af10d60027e38bc302ffcf2d67",
+      "bytes": 6337
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/design-tokens.json",
+      "sha256": "5c26142f86db7f178d80eba3d34a74e31d3a35183a20b4216cb28f02938a2b1d",
+      "bytes": 4693
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/motion-tokens.json",
+      "sha256": "882f923ce6e39411d3adf103816c44fd70a63f2eb5e47f0fad62c625a2e110ef",
+      "bytes": 2340
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/themes/lavender.json",
+      "sha256": "99f978bfaa7375c08f42eeaa111b99ec4a946f83689381d6881ab110ab0a7b25",
+      "bytes": 1015
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/themes/playful.json",
+      "sha256": "d43be76339bb0da19da60465debd83b9c60a3804122fe300354aa9c629c7ab25",
+      "bytes": 1017
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/themes/saas-blue.json",
+      "sha256": "f0179cd12b86b1bd8febbe2003251414d85a1852a3579b858f849d8aab01f8b0",
+      "bytes": 1021
+    },
+    {
+      "path": "output/lumo-ui-kit/tsconfig.build.json",
+      "sha256": "8ebe3d8ce6bff27cab905b78e9bf0974a01d9a66fa3ae1fee2a80dc914998750",
+      "bytes": 259
+    },
+    {
+      "path": "output/lumo-ui-kit/tsconfig.json",
+      "sha256": "3a1ed13716642ced7cad7a819a0249f2e3c9a8d056eccbfa1dcb03e85370d6fb",
+      "bytes": 503
+    },
+    {
+      "path": "output/lumo-ui-kit/vite.config.ts",
+      "sha256": "23839959fbdb3fcdba3eeadc5b86271285dd09f3eda103cd1944d2e3e4c7f1c2",
+      "bytes": 1012
+    },
+    {
+      "path": "output/lumo-ui-kit/vite.lib.config.ts",
+      "sha256": "26b582300baec6f4ad405678a515d5ac57bcde9882687d894809ede52dcde4e0",
+      "bytes": 439
+    },
+    {
+      "path": "output/lumo-ui-kit/vitest.config.ts",
+      "sha256": "00c7ccd9d9deb77d140cc343df6dec80fa06317c431f7b484f2033756ea8ec78",
+      "bytes": 194
+    },
+    {
+      "path": "templates/accessibility-checklist.md",
+      "sha256": "588f8983efdec4baf4625646e13163d19997353f5dc3b8164eaa2250ad21a67e",
+      "bytes": 1318
+    },
+    {
+      "path": "templates/component-inventory.md",
+      "sha256": "c6dba76bc681718a27276ea4d2a49b8511d84682f0dd80ad34328f0584565d23",
+      "bytes": 570
+    },
+    {
+      "path": "templates/component-spec.md",
+      "sha256": "6308c63ea898021d86ead0472789e01262546c228d746d44945ce01ee0d5daf2",
+      "bytes": 1688
+    },
+    {
+      "path": "templates/design-tokens.schema.json",
+      "sha256": "b5ee4165c552666feb6101ab429087683265cad748703453565aa929fb32c62d",
+      "bytes": 3604
+    },
+    {
+      "path": "templates/handoff-checklist.md",
+      "sha256": "3fc31ed88ede4941f6b34afd68d8e70fb6bc83c3cd7f24f7f8dbcff9ba7e0df4",
+      "bytes": 1030
+    },
+    {
+      "path": "templates/handoff.md",
+      "sha256": "8785ab3227af62326ed2957103aded8615a1566b91f189470378a658614261a2",
+      "bytes": 300
+    },
+    {
+      "path": "templates/heuristic-review.md",
+      "sha256": "f7bc9f3020e1e18ac1e041d16ce35b740adac24b2b23b6f802bdfa3fc6f13697",
+      "bytes": 850
+    },
+    {
+      "path": "templates/ia-map.md",
+      "sha256": "c54d612b256d8f1aaf4fee8cabcff302f5c6b5716a6fe1a17e9efe0cf357bfdc",
+      "bytes": 751
+    },
+    {
+      "path": "templates/motion-spec.md",
+      "sha256": "f5c3d7e00537721cbf0e2311d5011277ae013e80f8db36ad23775bbfcdabad21",
+      "bytes": 745
+    },
+    {
+      "path": "templates/motion-tokens.json",
+      "sha256": "cbd5b7ec0f8ed72a5932f09f4b02898a472d05ca82400eba9d878df55bcb3f12",
+      "bytes": 2333
+    },
+    {
+      "path": "templates/page-template-spec.md",
+      "sha256": "0ed1ae74035078985ef94784fe3632ebb9ee687ed68f269ff32df08c0ef0e9ee",
+      "bytes": 1435
+    },
+    {
+      "path": "templates/persona-jtbd.md",
+      "sha256": "08e19af4286a14758ea9948800d49ccf20afb53aa63392e20e552dd9a3e7266d",
+      "bytes": 699
+    },
+    {
+      "path": "templates/review-record.json",
+      "sha256": "152f4bd1cbb3327a3393b1012f54b2ff30c46a699a8ae20f69c111c648171de6",
+      "bytes": 295
+    },
+    {
+      "path": "templates/style-dna.md",
+      "sha256": "3f66c89178e1cf30f077ebd2585f1bd316d6052e4245c866ff95f8b9c0949f29",
+      "bytes": 1224
+    },
+    {
+      "path": "templates/task-card.md",
+      "sha256": "3b8398f2fb74243048187ebf434f73986c2d75754d7d998d84149b9e97d40273",
+      "bytes": 254
+    },
+    {
+      "path": "templates/theme-spec.md",
+      "sha256": "c0c3e1c83eaeb1c43ddb072c272dbe00fb123db800683cd2147e0fdfa5e8285a",
+      "bytes": 784
+    },
+    {
+      "path": "templates/ui-kit-brief.md",
+      "sha256": "37670f6536f4655e082a04c192f95d8dacc8a0768ab6c326c4e71bd52bcf3f18",
+      "bytes": 1180
+    },
+    {
+      "path": "templates/usability-test-plan.md",
+      "sha256": "b6698456e6bc8798921260867ec546e13814989b91f3330cc7d491933eadd316",
+      "bytes": 970
+    },
+    {
+      "path": "templates/user-flow.md",
+      "sha256": "076a83b62c529c0851f9361dc6f403925a1474379d7a3c128d5be277b412d95c",
+      "bytes": 1059
+    },
+    {
+      "path": "templates/ux-brief.md",
+      "sha256": "366ef65a7e46e317c7f0aee18300d9960f13fd95c1136538bb18f5eb7ee6dae7",
+      "bytes": 728
+    },
+    {
+      "path": "templates/ux-copy.md",
+      "sha256": "61548f5cd1d6e219b192e9e261d723a9523f02771a5c64c6b2440339e54c251d",
+      "bytes": 1188
+    },
+    {
+      "path": "templates/visual-qa-report.md",
+      "sha256": "e5af36582a4e38ef3aed86df1291a795c795c75f530abe5dba7cb07a076ef2a6",
+      "bytes": 1129
+    },
+    {
+      "path": "templates/wireframe-spec.md",
+      "sha256": "c5dfe3fb116c3927cf40878e9e277581c195d5d8fbf991aa30992c3faa31706d",
+      "bytes": 943
+    },
+    {
+      "path": "prompts/component-spec.md",
+      "sha256": "4a227669ca1cb78a570a47b0405a4c1e609b423071ed507c0bcca22facc936f5",
+      "bytes": 2202
+    },
+    {
+      "path": "prompts/concurrency.md",
+      "sha256": "4849d40c44d9959e616bfd9e12adcb160cf73f677e0f28c7b4a3e6a4f91d78b8",
+      "bytes": 2061
+    },
+    {
+      "path": "prompts/control.md",
+      "sha256": "51c5299748636bb4e159820338cb1a0f788c7e4ba2a5fc84f63ee24312568972",
+      "bytes": 5998
+    },
+    {
+      "path": "prompts/design-system.md",
+      "sha256": "7c103c9f3a7212dd888cb84aa908de6016f03723ff29d4ae40ca68bb3b8e45f1",
+      "bytes": 2275
+    },
+    {
+      "path": "prompts/governance.md",
+      "sha256": "2e578252b523025919a60944d80e2fb14627ff4c662e8ac7b5dcdd384bb9a663",
+      "bytes": 2660
+    },
+    {
+      "path": "prompts/handoff.md",
+      "sha256": "81ecbf544d690037b0eb01487ce9f964480de1b28116454eaaf93742a1541e9e",
+      "bytes": 1431
+    },
+    {
+      "path": "prompts/index.json",
+      "sha256": "3b26fc9edfd0abc755923d3c1f2f3026613ba79692a4fe3d4ed702eca6bc6448",
+      "bytes": 3186
+    },
+    {
+      "path": "prompts/inheritance.md",
+      "sha256": "b76ac21191971fae8cdc4f99980b0173b9ab34e16d581710f43b3a30d5b78162",
+      "bytes": 2862
+    },
+    {
+      "path": "prompts/memory.md",
+      "sha256": "78ee5b581017e5b0e8b158cabc78286da43851d8dadb39b68b2b4d971d0745ce",
+      "bytes": 1747
+    },
+    {
+      "path": "prompts/motion-system.md",
+      "sha256": "09dd1782d9cff3ab5203b2b3e495a7798e8ebee7ba4cdcf6574db053f84afd9e",
+      "bytes": 2916
+    },
+    {
+      "path": "prompts/orchestration.md",
+      "sha256": "7296a21fe907775ef53106c6b180c24ba89cc3ad825cf1843909cd5512068db5",
+      "bytes": 2105
+    },
+    {
+      "path": "prompts/page-templates.md",
+      "sha256": "c46515fe82e0aa78aea16dfc2b641e5b7a01092e3a10b44d36aff7f72747b281",
+      "bytes": 2447
+    },
+    {
+      "path": "prompts/preflight.md",
+      "sha256": "475c5641a9486586eee4ada8c522a5f095042a11fb615cc44fd06c72c798afae",
+      "bytes": 2025
+    },
+    {
+      "path": "prompts/quality.md",
+      "sha256": "fc8bf4d50303a60763bf621be542a8a9441ff7858d55ef9ba0c0aee648293e1d",
+      "bytes": 1447
+    },
+    {
+      "path": "prompts/reference-analysis.md",
+      "sha256": "4bf8b947f0552721472500d38c448a3fcbb17d5891d417902161d195b35bd7a8",
+      "bytes": 1838
+    },
+    {
+      "path": "prompts/requirements.md",
+      "sha256": "8341358cb2d1a1c8c7125551ce006b9ffd242b1c91c5792e1bf8797338f0bcd9",
+      "bytes": 2702
+    },
+    {
+      "path": "prompts/ux-design.md",
+      "sha256": "50b3dff46d99888fdb9092d6bc6cde01004021c7c59097e1d149a8c37a192deb",
+      "bytes": 2859
+    },
+    {
+      "path": "prompts/verification.md",
+      "sha256": "a8296d74659b8bf4fa357fd15d3fd6b5bc37e97f2c5c7f693ea7812704fcb6aa",
+      "bytes": 2686
+    },
+    {
+      "path": "prompts/visual-qa.md",
+      "sha256": "98398bb745d29f7a036ef2a6c83f061e0fedccd121d7a011076d5477717d62c7",
+      "bytes": 2022
+    },
+    {
+      "path": "prompts/web-components.md",
+      "sha256": "87d97d1f0e2e6e0b244c4c98d63aceaaa3c4e9c26622f4b9301bfc457567613e",
+      "bytes": 3113
+    },
+    {
+      "path": "scripts/check_contract.py",
+      "sha256": "96c08bb10ea02a8b9099d42db74999f6c594ef77dd6e38582bd93385198a3ab2",
+      "bytes": 11527
+    },
+    {
+      "path": "scripts/check_motion.py",
+      "sha256": "d07821c4c0141de847596879d5b044275cb2afa009afe0e3fc0576ad4833f10c",
+      "bytes": 7927
+    },
+    {
+      "path": "scripts/check_tokens.py",
+      "sha256": "1c2270df26f8e0981a89665fd5cd4b0189f302669ea247601df5c1b5f190e228",
+      "bytes": 6601
+    },
+    {
+      "path": "scripts/check_ux.py",
+      "sha256": "d40de6ed7ce2124f0316d33937a747c279b3d4346878eef3205013ed0a0fc48f",
+      "bytes": 5948
+    },
+    {
+      "path": "scripts/common.py",
+      "sha256": "303a9b9920b5ff7c8841426a8f6ba9bd278f1b042e51e5552f0957333aec1258",
+      "bytes": 3313
+    },
+    {
+      "path": "scripts/run_checks.py",
+      "sha256": "fa5e41a09582900fbe7edd976c1832a9df631a7cf35efac896970acc555a228d",
+      "bytes": 2419
+    }
+  ]
+}

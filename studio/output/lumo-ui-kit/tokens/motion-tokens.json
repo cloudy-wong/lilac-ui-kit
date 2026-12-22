@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "name": "lumo-motion-tokens",
+  "description": "Lumo 的语义动效 Token：时长、缓动、距离、缩放、编排与降级策略。",
+  "duration": {
+    "instant": "80ms",
+    "fast": "140ms",
+    "normal": "200ms",
+    "slow": "320ms",
+    "page": "420ms"
+  },
+  "easing": {
+    "standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "enter": "cubic-bezier(0, 0, 0.2, 1)",
+    "exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "emphasized": "cubic-bezier(0.2, 0, 0, 1.12)",
+    "spring": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+  },
+  "distance": {
+    "xs": "2px",
+    "sm": "4px",
+    "md": "8px",
+    "lg": "16px",
+    "xl": "24px"
+  },
+  "scale": {
+    "press": 0.97,
+    "enter": 0.98,
+    "emphasis": 1.02
+  },
+  "stagger": {
+    "tight": "40ms",
+    "normal": "50ms",
+    "relaxed": "60ms"
+  },
+  "delay": {
+    "tooltip": "300ms",
+    "toast": "0ms",
+    "hover": "0ms",
+    "search": "120ms"
+  },
+  "spring": {
+    "soft": {
+      "stiffness": 180,
+      "damping": 20
+    },
+    "snappy": {
+      "stiffness": 260,
+      "damping": 24
+    }
+  },
+  "themes": {
+    "lavender": {
+      "tone": "gentle",
+      "defaultDuration": "normal",
+      "defaultEasing": "standard",
+      "lift": "2px",
+      "stagger": "50ms"
+    },
+    "playful": {
+      "tone": "bouncy",
+      "defaultDuration": "normal",
+      "defaultEasing": "spring",
+      "lift": "4px",
+      "stagger": "60ms"
+    },
+    "saas-blue": {
+      "tone": "restrained",
+      "defaultDuration": "fast",
+      "defaultEasing": "standard",
+      "lift": "1px",
+      "stagger": "30ms"
+    }
+  },
+  "reducedMotion": {
+    "strategy": "remove-transform-and-loop",
+    "keep": [
+      "opacity",
+      "color",
+      "background-color",
+      "border-color",
+      "instant-state-change"
+    ],
+    "mediaQuery": "(prefers-reduced-motion: reduce)"
+  },
+  "performance": {
+    "allowedProperties": [
+      "transform",
+      "opacity",
+      "color",
+      "background-color",
+      "border-color",
+      "box-shadow",
+      "stroke-dashoffset"
+    ],
+    "forbiddenProperties": [
+      "width",
+      "height",
+      "top",
+      "left",
+      "margin",
+      "padding"
+    ],
+    "cleanupRequired": true,
+    "pauseInfiniteOnHidden": true
+  }
+}

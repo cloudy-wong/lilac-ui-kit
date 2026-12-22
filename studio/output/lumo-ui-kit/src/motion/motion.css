@@ -1,0 +1,86 @@
+/* Lumo motion tokens + keyframes. 所有动效只使用 transform / opacity / 颜色 / stroke-dashoffset。 */
+:root {
+  --uk-duration-instant: 80ms;
+  --uk-duration-fast: 140ms;
+  --uk-duration-normal: 200ms;
+  --uk-duration-slow: 320ms;
+  --uk-duration-page: 420ms;
+  --uk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --uk-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --uk-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --uk-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.12);
+  --uk-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --uk-stagger-tight: 40ms;
+  --uk-stagger-normal: 50ms;
+  --uk-stagger-relaxed: 60ms;
+  --uk-distance-xs: 2px;
+  --uk-distance-sm: 4px;
+  --uk-distance-md: 8px;
+  --uk-distance-lg: 16px;
+  --uk-distance-xl: 24px;
+}
+
+[data-uk-theme="playful"] {
+  --uk-motion-theme-ease: var(--uk-ease-spring);
+  --uk-motion-theme-duration: var(--uk-duration-normal);
+  --uk-motion-lift: 4px;
+}
+[data-uk-theme="lavender"] {
+  --uk-motion-theme-ease: var(--uk-ease-standard);
+  --uk-motion-theme-duration: var(--uk-duration-normal);
+  --uk-motion-lift: 3px;
+}
+[data-uk-theme="saas-blue"] {
+  --uk-motion-theme-ease: var(--uk-ease-standard);
+  --uk-motion-theme-duration: var(--uk-duration-fast);
+  --uk-motion-lift: 2px;
+}
+
+@keyframes uk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes uk-fade-up { from { opacity: 0; transform: translateY(var(--uk-distance-md)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes uk-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes uk-slide-in-right { from { opacity: 0.4; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes uk-slide-in-left { from { opacity: 0.4; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes uk-slide-in-up { from { opacity: 0.4; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes uk-slide-in-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes uk-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes uk-spin { to { transform: rotate(360deg); } }
+@keyframes uk-pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.82); } }
+@keyframes uk-float { 0%, 100% { transform: translateY(0) rotate(var(--uk-float-rotate, 0deg)); } 50% { transform: translateY(-6px) rotate(var(--uk-float-rotate, 0deg)); } }
+@keyframes uk-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes uk-check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes uk-ring-breathe { 0%, 100% { box-shadow: 0 0 0 0 var(--uk-primary-soft); } 50% { box-shadow: 0 0 0 6px transparent; } }
+
+.uk-animate-enter { animation: uk-fade-up var(--uk-duration-normal) var(--uk-ease-enter) both; }
+.uk-animate-pop { animation: uk-pop var(--uk-duration-normal) var(--uk-ease-emphasized) both; }
+.uk-animate-fade { animation: uk-fade-in var(--uk-duration-normal) var(--uk-ease-enter) both; }
+
+/* 主题切换过渡：仅颜色与阴影，由 theme-switch.ts 短暂添加类。 */
+.uk-theme-transition, .uk-theme-transition *, .uk-theme-transition *::before, .uk-theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: var(--uk-duration-normal);
+  transition-timing-function: var(--uk-ease-standard);
+}
+
+/* 降级：系统偏好或页面显式设置。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-uk-motion="reduced"] *, html[data-uk-motion="reduced"] *::before, html[data-uk-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-uk-motion="reduced"] .uk-decor-float,
+html[data-uk-motion="reduced"] .uk-live-dot {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .uk-decor-float, .uk-live-dot { animation: none !important; }
+}

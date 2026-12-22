@@ -1,0 +1,385 @@
+{
+  "generatedAt": "2026-12-22T14:11:41.648Z",
+  "browser": "159.0.8154.110",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "scans": [
+    {
+      "label": "project-dashboard/lavender",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/lavender",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/lavender",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/lavender",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/playful",
+      "theme": "playful",
+      "state": "default",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/playful",
+      "theme": "playful",
+      "state": "default",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/playful",
+      "theme": "playful",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/playful",
+      "theme": "playful",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/saas-blue",
+      "theme": "saas-blue",
+      "state": "default",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/saas-blue",
+      "theme": "saas-blue",
+      "state": "default",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/saas-blue",
+      "theme": "saas-blue",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/saas-blue",
+      "theme": "saas-blue",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/loading",
+      "theme": "lavender",
+      "state": "loading",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/empty",
+      "theme": "lavender",
+      "state": "empty",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/error",
+      "theme": "lavender",
+      "state": "error",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/no-permission",
+      "theme": "lavender",
+      "state": "no-permission",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/long-content",
+      "theme": "lavender",
+      "state": "long-content",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "project-dashboard/many-items",
+      "theme": "lavender",
+      "state": "many-items",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/loading",
+      "theme": "lavender",
+      "state": "loading",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/empty",
+      "theme": "lavender",
+      "state": "empty",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/error",
+      "theme": "lavender",
+      "state": "error",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/no-permission",
+      "theme": "lavender",
+      "state": "no-permission",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/long-content",
+      "theme": "lavender",
+      "state": "long-content",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-home/many-items",
+      "theme": "lavender",
+      "state": "many-items",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/loading",
+      "theme": "lavender",
+      "state": "loading",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/empty",
+      "theme": "lavender",
+      "state": "empty",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/error",
+      "theme": "lavender",
+      "state": "error",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/no-permission",
+      "theme": "lavender",
+      "state": "no-permission",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/long-content",
+      "theme": "lavender",
+      "state": "long-content",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/many-items",
+      "theme": "lavender",
+      "state": "many-items",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/loading",
+      "theme": "lavender",
+      "state": "loading",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/empty",
+      "theme": "lavender",
+      "state": "empty",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/error",
+      "theme": "lavender",
+      "state": "error",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/no-permission",
+      "theme": "lavender",
+      "state": "no-permission",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/long-content",
+      "theme": "lavender",
+      "state": "long-content",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/many-items",
+      "theme": "lavender",
+      "state": "many-items",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "home/lavender",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 34,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "home/playful",
+      "theme": "playful",
+      "state": "default",
+      "violations": [],
+      "passes": 34,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "home/saas-blue",
+      "theme": "saas-blue",
+      "state": "default",
+      "violations": [],
+      "passes": 34,
+      "incomplete": 3,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "course-activity/mobile",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 4,
+      "seriousOrCritical": 0
+    },
+    {
+      "label": "learning-plan/mobile",
+      "theme": "lavender",
+      "state": "default",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 2,
+      "seriousOrCritical": 0
+    }
+  ],
+  "totalViolations": 0,
+  "serious": 0,
+  "critical": 0,
+  "totalScans": 41
+}

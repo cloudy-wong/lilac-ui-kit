@@ -1,0 +1,23 @@
+PASS pages load without runtime errors — 5 pages, 0 console/page errors, no desktop overflow
+PASS mobile 360px pages have no page-level horizontal overflow — 5 pages fit in 360px viewport (container scroll only)
+PASS all four examples render 7 preview states without errors — 24 page×state combinations verified
+PASS dashboard: task toggle updates count, ring and toast; toggle back restores — toggle done → 3/5, ring 83, toast; rollback → pending, 72
+PASS dashboard: modal validates title, blocks duplicate submit, adds task and restores focus — validation error shown; task added; total 6; focus restored to trigger
+PASS dashboard: week strip arrow keys change selected date and summary — ArrowRight → 12-23, End → 12-27, summary updated
+PASS learning-home: course switch, search filter and enroll flow — switch updates hero/ring; search empty + 1 match; enroll → enrolled + label
+PASS learning-plan: drawer validates, creates node and restores focus; Esc closes — nodes 3 → 4; focus restored; Esc closes
+PASS learning-plan: mark all read, dismiss + undo, range toggle and focus timer — unread→0; dismiss→-1; undo restores; day view 1 node; timer starts/pauses
+PASS learning-plan: search filters nodes and clears on preview state change — filter 1 node, no-result hint, state reset works
+PASS course-activity: tabs, table rows, pagination and sorting — 9 events; table 4 rows/page; pagination 5–8; sort aria-sort set
+PASS course-activity: filter chips, no-results, clear; day view; event detail — live=3; no-result overlay; clear=9; day view=2; detail shown
+PASS course-activity: create activity validates, inserts into timeline/table and updates detail — validation error; new event inserted; 9 → 10; detail selected
+PASS theme, URL state and localStorage persistence work without reload loss — URL params applied; panel switches theme/state; reload keeps saas-blue
+PASS reduced motion disables decorative animation and transition durations — system reduced-motion → data-uk-motion=reduced; decor animation=none; host transition-duration=1e-05s
+PASS home: dropdown keyboard, tabs arrow keys, empty state action — dropdown open/first focus/ArrowDown/Esc return; tabs ArrowRight; empty action feedback
+PASS preview dock covers no interactive controls or desktop text; plan toolbar covers no interactive controls — 8 page×viewport combinations: 0 interactive covered; desktop preview dock covers 0 text; floating toolbar text overlaps desktop=2 mobile=7 (by-design floating dock, see docs/qa/visual-qa.md)
+PASS focused controls scroll clear of fixed docks (scroll-padding-bottom) — scroll-padding-bottom=140px; focused control bottom 754 <= toolbar top 878
+PASS axe-core: no serious/critical violations across pages, themes and dialog/list states — home-lavender:0(0) dashboard-lavender:0(0) home-learning-lavender:0(0) learning-plan-playful:0(0) course-activity-saas:0(0) dashboard-modal:0(0) course-activity-table:0(0) learning-home-error:0(0)
+PASS build artifacts exist for ESM library and type declarations — ESM lib 236 KB + types + 5 HTML entries
+
+BROWSER TESTS: 20/20 passed, failed=0
+AXE pages scanned: 8; serious/critical: 0; total violations: 0

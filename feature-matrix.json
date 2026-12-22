@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Lilac UI Kit",
+  "version": "1.0.0",
+  "evidence_default": "evidence/check-report.txt",
+  "features": [
+    {"id": "F1", "name": "Design tokens single source", "implementation": "tokens/tokens.json + tools/build_tokens.py -> tokens/tokens.css", "test": "tools/check.py:tokens.sync", "evidence": "evidence/check-report.txt", "main_flow": "edit tokens.json -> build_tokens.py -> tokens.css -> pages"},
+    {"id": "F2", "name": "3 themes x light/dark semantic tokens", "implementation": "tokens/tokens.json themes(lilac/azure/cream) + tokens.css selectors", "test": "tools/check.py:tokens.theme_coverage", "evidence": "evidence/check-report.txt", "main_flow": "data-theme + data-mode on <html> -> UIK.setTheme/setMode -> uik:themechange"},
+    {"id": "F3", "name": "WCAG AA contrast calibration", "implementation": "tokens.json semantic colors + --uik-border-control", "test": "tools/check.py:tokens.contrast_wcag", "evidence": "evidence/check-report.json", "main_flow": "token pairs audited in check.py; live check in preview/theme-lab.html"},
+    {"id": "F4", "name": "Base styles and layout utilities", "implementation": "css/base.css", "test": "tools/check.py:css.class_usage", "evidence": "evidence/check-report.txt", "main_flow": "include base.css -> reset, type, layout helpers, reduced motion"},
+    {"id": "F5", "name": "Base components 35+", "implementation": "css/components.css", "test": "tools/check.py:css.hardcoded_colors", "evidence": "evidence/screenshots/preview-components.png", "main_flow": "copy component markup from COMPONENTS.md / preview/components.html"},
+    {"id": "F6", "name": "Composite components 21", "implementation": "css/composites.css", "test": "tools/check.py:css.token_refs", "evidence": "evidence/screenshots/preview-components.png", "main_flow": "compose AppShell, cards, calendar, timeline, palette, dock, frame"},
+    {"id": "F7", "name": "Original SVG icon set (47)", "implementation": "js/icons.js sprite injection", "test": "tools/check.py:html.icons", "evidence": "evidence/check-report.txt", "main_flow": "<svg class='uik-icon'><use href='#i-home'></use></svg>"},
+    {"id": "F8", "name": "Five page templates", "implementation": "templates/*.html", "test": "tools/check.py:html.links", "evidence": "evidence/screenshots/project-dashboard.png", "main_flow": "open template -> switch theme from dock -> copy structure"},
+    {"id": "F9", "name": "Preview and documentation site", "implementation": "preview/index.html, foundations.html, components.html, theme-lab.html, preview.css", "test": "tools/check.py:html.a11y", "evidence": "evidence/screenshots/preview-index.png", "main_flow": "double-click preview/index.html offline"},
+    {"id": "F10", "name": "Theme Lab with CSS export and contrast checker", "implementation": "preview/theme-lab.html inline module", "test": "tools/check.py:html.safe_script", "evidence": "evidence/screenshots/preview-theme-lab.png", "main_flow": "pick colors -> live preview -> copy :root override block"},
+    {"id": "F11", "name": "Runtime interactions (theme, menu, tabs, modal, toast, copy)", "implementation": "js/components.js", "test": "tools/check.py:html.safe_script", "evidence": "evidence/final-verification.md", "main_flow": "data-uik-* attributes delegated via document listeners"},
+    {"id": "F12", "name": "Documentation set", "implementation": "README.md DESIGN.md TOKENS.md COMPONENTS.md CHANGELOG.md DELIVERY.md LICENSE", "test": "tools/check.py:files.required", "evidence": "evidence/check-report.txt", "main_flow": "read README -> DESIGN -> TOKENS -> COMPONENTS"},
+    {"id": "F13", "name": "Runtime size budget", "implementation": "tokens + css + js (97.7 KB)", "test": "tools/check.py:size.budget", "evidence": "evidence/check-report.txt", "main_flow": "tools/check.py reports core runtime KB under 250 KB budget"}
+  ]
+}

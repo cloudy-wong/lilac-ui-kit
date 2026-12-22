@@ -25,7 +25,11 @@ COMPOSITES_CSS = ROOT / "css" / "composites.css"
 PREVIEW_CSS = ROOT / "preview" / "preview.css"
 ICONS_JS = ROOT / "js" / "icons.js"
 COMPONENTS_JS = ROOT / "js" / "components.js"
-HTML_FILES = sorted(p for p in ROOT.rglob("*.html") if ".starwork" not in p.parts and "evidence" not in p.parts)
+# 仅检查 Lilac UI Kit 自身的页面；studio/ 是独立工作区，其产物有自己的检查脚本
+HTML_FILES = sorted(
+    p for p in [ROOT / "index.html", *ROOT.glob("templates/*.html"), *ROOT.glob("preview/*.html")]
+    if p.is_file()
+)
 
 REQUIRED_FILES = [
     "tokens/tokens.json", "tokens/tokens.css",

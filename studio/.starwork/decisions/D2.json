@@ -1,0 +1,12 @@
+{
+  "id": "D2",
+  "question": "后续 UI Kit 技术栈",
+  "options": "React+TS+Tailwind|React+TS+CSS Variables|Vue 3+TS+Vite|Web Components",
+  "impact": "决定组件模型、构建与测试方式",
+  "critical": true,
+  "status": "answered",
+  "created_at": "2026-12-22T08:37:06+00:00",
+  "answer": "框架无关 Web Components",
+  "answered_by": "user",
+  "answered_at": "2026-12-22T08:37:07+00:00"
+}

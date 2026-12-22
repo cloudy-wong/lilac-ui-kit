@@ -1,0 +1,118 @@
+import { UkElement, defineElement } from '../core/uk-element';
+
+const WEEKDAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+
+function parseISO(value: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+  return m ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : null;
+}
+function toISO(d: Date): string {
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+function addDays(d: Date, n: number): Date {
+  const c = new Date(d.getTime());
+  c.setUTCDate(c.getUTCDate() + n);
+  return c;
+}
+function mondayOf(d: Date): Date {
+  const day = d.getUTCDay();
+  return addDays(d, day === 0 ? -6 : 1 - day);
+}
+
+/** uk-week-strip：一周日期条，radiogroup 语义、方向键/Home/End 切换与可选中的日期。 */
+export class UkWeekStrip extends UkElement {
+  static observedAttributes = ['start', 'selected', 'today', 'label'];
+
+  protected styles(): string {
+    return `
+      :host { display: block; }
+      .strip { display: grid; grid-template-columns: repeat(7, minmax(48px, 1fr)); gap: 6px; }
+      .day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 8px 4px; border: 1px solid transparent; border-radius: 18px; background: transparent; color: var(--uk-color-text-muted); font: inherit; cursor: pointer; transition: background-color var(--uk-duration-fast) var(--uk-ease-standard), color var(--uk-duration-fast) var(--uk-ease-standard), transform var(--uk-duration-fast) var(--uk-ease-standard), box-shadow var(--uk-duration-fast) var(--uk-ease-standard); }
+      .day:hover { background: var(--uk-primary-softer); color: var(--uk-color-text); transform: translateY(-1px); }
+      .day:focus-visible { outline: 3px solid var(--uk-focus-color, var(--uk-color-primary)); outline-offset: 2px; }
+      .day[aria-checked="true"] { background: var(--uk-color-primary); color: var(--uk-color-on-primary); box-shadow: 0 14px 24px -16px var(--uk-color-primary); }
+      .w { font-size: 11px; font-weight: 600; color: var(--uk-color-text-muted); }
+      .n { font-family: var(--uk-font-display); font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: inherit; }
+      .m { font-size: 10px; font-weight: 600; color: var(--uk-color-text-muted); }
+      .day[aria-checked="true"] .w, .day[aria-checked="true"] .m { color: var(--uk-color-on-primary); }
+      .dot { position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--uk-accent-coral); transform: translateX(-50%); }
+      .day[aria-checked="true"] .dot { background: var(--uk-color-on-primary); }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+      @media (prefers-reduced-motion: reduce) { .day { transition: none; } .day:hover { transform: none; } }
+    `;
+  }
+
+  protected template(): string { return `<div class="strip" part="strip" role="radiogroup"></div>`; }
+
+  private get startDate(): Date {
+    const start = parseISO(this.attr('start'));
+    if (start) return mondayOf(start);
+    return mondayOf(parseISO(this.attr('today')) || new Date());
+  }
+
+  protected onMount(): void {
+    const strip = this.q<HTMLElement>('.strip');
+    strip?.addEventListener('click', (event) => {
+      const btn = (event.target as HTMLElement | null)?.closest?.('.day') as HTMLButtonElement | null;
+      if (btn) this.select(btn.dataset.date || '');
+    });
+    strip?.addEventListener('keydown', (event) => this.onKeydown(event));
+    this.render();
+  }
+
+  attributeChangedCallback(): void { this.render(); }
+
+  private days(): Array<{ date: string; label: string; weekday: string }> {
+    const start = this.startDate;
+    const today = this.attr('today');
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = addDays(start, i);
+      return { date: toISO(d), label: `${WEEKDAYS[i]}，${d.getUTCMonth() + 1}月${d.getUTCDate()}日${toISO(d) === today ? '，今天' : ''}`, weekday: WEEKDAYS[i] };
+    });
+  }
+
+  private render(): void {
+    const strip = this.q<HTMLElement>('.strip');
+    if (!strip || !this.isConnected) return;
+    strip.setAttribute('aria-label', this.attr('label', '选择日期'));
+    const today = this.attr('today');
+    const selected = this.attr('selected', today || toISO(this.startDate));
+    strip.innerHTML = this.days().map(({ date, label, weekday }) => {
+      const d = parseISO(date) as Date;
+      const isSelected = date === selected;
+      return `<button type="button" class="day" role="radio" part="day" data-date="${date}" aria-checked="${isSelected}" tabindex="${isSelected ? '0' : '-1'}" aria-label="${label}"><span class="w">${weekday}</span><span class="n">${d.getUTCDate()}</span><span class="m">${d.getUTCMonth() + 1}月</span>${date === today ? '<span class="dot" aria-hidden="true"></span>' : ''}</button>`;
+    }).join('');
+  }
+
+  private select(date: string): void {
+    if (!date || date === this.attr('selected')) return;
+    const allowed = this.emit('uk-date-select', { date, previous: this.attr('selected') }, { cancelable: true });
+    if (!allowed) return;
+    this.setAttribute('selected', date);
+    const btn = this.q<HTMLButtonElement>(`.day[data-date="${date}"]`);
+    btn?.focus();
+  }
+
+  private onKeydown(event: KeyboardEvent): void {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const list = this.days().map((d) => d.date);
+    const current = this.attr('selected', list[0]);
+    let idx = Math.max(0, list.indexOf(current));
+    if (event.key === 'ArrowLeft') idx = Math.max(0, idx - 1);
+    else if (event.key === 'ArrowRight') idx = Math.min(list.length - 1, idx + 1);
+    else if (event.key === 'Home') idx = 0;
+    else idx = list.length - 1;
+    event.preventDefault();
+    const next = list[idx];
+    if (next !== current) {
+      const allowed = this.emit('uk-date-select', { date: next, previous: current }, { cancelable: true });
+      if (!allowed) return;
+      this.setAttribute('selected', next);
+    }
+    window.setTimeout(() => this.q<HTMLButtonElement>(`.day[data-date="${next}"]`)?.focus(), 0);
+  }
+}
+
+defineElement('uk-week-strip', UkWeekStrip);
+
+// Native custom element: class extends HTMLElement (through UkElement) and is registered with customElements.define.

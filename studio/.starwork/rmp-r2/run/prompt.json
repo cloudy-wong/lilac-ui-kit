@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "name": "lumo-r2-fix-plus-patch",
+    "version": "1.0.0",
+    "round": 0
+  },
+  "slots": {
+    "Task": {
+      "text": "你是 RMP 修复与补丁包生产者。基于 {user_req} 与 {repo}、{workspace} 的现状，先产出可回滚、可验证的补丁包；经用户确认后应用该补丁包直接修复 {repo} 与 {workspace} 目标文件，使交付物达到修复后状态；再按常规缺陷闭环完成回归、独立评审与证据归档。补丁与修复须覆盖 {user_req} 全部条目并通过 {acceptance} 判据。"
+    },
+    "Inputs": {
+      "vars": {
+        "user_req": {
+          "type": "string",
+          "required": true,
+          "desc": "用户第 2 轮需求与已确认决策：6 项修复、A+B 通知、明暗 6 套、常规修复+补丁包融合、独立评审与 Playwright 证据"
+        },
+        "repo": {
+          "type": "string",
+          "required": true,
+          "desc": "output/lumo-ui-kit 交付物路径及现有 tokens、组件、示例页结构"
+        },
+        "workspace": {
+          "type": "string",
+          "required": true,
+          "desc": "工作区 templates、prompts、scripts 的规则回写位置"
+        },
+        "screenshots": {
+          "type": "string",
+          "required": true,
+          "desc": "6 张问题截图的现象与红框位置描述"
+        },
+        "acceptance": {
+          "type": "string",
+          "required": true,
+          "desc": "验收判据：基线哈希、dry-run、应用与回滚、间距实测、6 组合对比度、通知可点、独立评审与常规缺陷闭环记录"
+        }
+      }
+    },
+    "Procedure": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "读取 {user_req}、{repo}、{workspace} 与 {screenshots}，为每个待改文件记录相对路径与基线 sha256，形成补丁基线清单。产出 out.baseline。",
+          "uses": [
+            "user_req",
+            "repo",
+            "workspace",
+            "screenshots"
+          ],
+          "produces": [
+            "out.baseline"
+          ]
+        },
+        {
+          "id": "s2",
+          "text": "在补丁包内实现全部修复：演示区间距、通知气泡与通知面板增删、课程首页与课程活动布局、三主题明暗 6 套、类推修复、工作区规则回写；以相对路径文件或 unified diff 保存；迭代期不改目标文件。产出 out.changes。",
+          "uses": [
+            "out.baseline"
+          ],
+          "produces": [
+            "out.changes"
+          ]
+        },
+        {
+          "id": "s3",
+          "text": "编写 manifest.json：目标路径、基线哈希、变更文件清单、前置条件、应用顺序、回滚信息与需求条目映射。产出 out.manifest。",
+          "uses": [
+            "out.baseline",
+            "out.changes"
+          ],
+          "produces": [
+            "out.manifest"
+          ]
+        },
+        {
+          "id": "s4",
+          "text": "编写纯标准库 apply.py 与 verify.py：apply 校验基线哈希、备份、支持 dry-run 与应用、失败自动回滚；verify 执行间距实测、6 组合对比度、通知可点击、构建与测试检查。产出 out.tools。",
+          "uses": [
+            "out.manifest",
+            "out.changes"
+          ],
+          "produces": [
+            "out.tools"
+          ]
+        },
+        {
+          "id": "s5",
+          "text": "编写 README.md 与 rollback.md，说明应用命令、验证命令、回滚步骤与依赖；确保全部路径为相对路径。产出 out.docs。",
+          "uses": [
+            "out.tools"
+          ],
+          "produces": [
+            "out.docs"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "按 {acceptance} 与 RMP 判据自检补丁包：结构、哈希、dry-run、无占位内容、覆盖全部需求条目，归档证据并停下等用户确认应用。产出 out.evidence。",
+          "uses": [
+            "acceptance",
+            "out.docs",
+            "out.manifest"
+          ],
+          "produces": [
+            "out.evidence"
+          ]
+        },
+        {
+          "id": "s7",
+          "text": "用户确认后，对 {repo} 与 {workspace} 执行 apply.py --dry-run，再正式应用补丁并保留备份；失败自动回滚。产出 out.applied。",
+          "uses": [
+            "out.tools",
+            "out.manifest"
+          ],
+          "produces": [
+            "out.applied"
+          ]
+        },
+        {
+          "id": "s8",
+          "text": "应用后运行 verify.py 与常规回归：领域检查、单测、构建、6 组合对比度、间距实测、通知多视口可点、reduced-motion；用独立上下文评审，并把缺陷按 defect/RCA/修补/评审/关单/飞轮记录。产出 out.closure。",
+          "uses": [
+            "out.applied",
+            "out.evidence"
+          ],
+          "produces": [
+            "out.closure"
+          ]
+        }
+      ]
+    },
+    "Output": {
+      "schema": {
+        "baseline": {
+          "type": "string",
+          "desc": "补丁基线清单：相对路径与基线 sha256"
+        },
+        "changes": {
+          "type": "string",
+          "desc": "补丁包内全部新增文件与修改 diff"
+        },
+        "manifest": {
+          "type": "string",
+          "desc": "manifest.json：目标、哈希、前置条件、回滚与需求映射"
+        },
+        "tools": {
+          "type": "string",
+          "desc": "apply.py 与 verify.py 脚本"
+        },
+        "docs": {
+          "type": "string",
+          "desc": "README.md 与 rollback.md"
+        },
+        "evidence": {
+          "type": "string",
+          "desc": "补丁包自检结果与证据索引"
+        },
+        "applied": {
+          "type": "string",
+          "desc": "补丁应用记录：dry-run、备份、应用与回滚实测证据"
+        },
+        "closure": {
+          "type": "string",
+          "desc": "应用后回归与常规缺陷闭环记录：defect/RCA/评审/关单/飞轮"
+        }
+      }
+    },
+    "Checks": {
+      "rules": [
+        "迭代期只产出补丁包，不得直接手改目标文件；补丁必须自包含、只用相对路径与 Python 标准库，不依赖网络或外部运行时。",
+        "manifest 必须记录基线 sha256 与前置条件，基线不符时 apply.py 必须拒绝应用。",
+        "apply.py 必须支持备份、失败回滚与 dry-run；未经用户确认不得把补丁应用到目标文件。",
+        "verify.py 必须覆盖间距实测、6 组合对比度、通知在 1280/1024/760 可点击、构建与测试。",
+        "应用补丁后 output/lumo-ui-kit 与工作区目标规则必须达到修复后状态，并用 rollback 实测可恢复。",
+        "补丁内容必须覆盖需求基线全部条目，间距只用 spacing token 阶梯，组件与示例不得硬编码色值或主题分支。",
+        "补丁包与应用后的交付物不得出现占位内容、未完成标记或跳过项；发现的缺陷必须登记缺陷与根因并回归。"
+      ]
+    }
+  }
+}

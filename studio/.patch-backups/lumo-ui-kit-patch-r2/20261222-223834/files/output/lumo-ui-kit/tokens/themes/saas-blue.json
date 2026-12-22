@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "id": "saas-blue",
+  "name": "SaaS Blue",
+  "default": false,
+  "intent": "蓝白主色、克制的圆角与阴影、清晰的数据排期与较高信息密度，用于课程活动与运营后台。",
+  "color": {
+    "semantic": {
+      "background": "#F4F7FC",
+      "surface": "#FFFFFF",
+      "surface-alt": "#EEF4FF",
+      "text": "#10213A",
+      "text-muted": "#52617B",
+      "primary": "#1A5FE0",
+      "on-primary": "#FFFFFF",
+      "border": "#DDE8F7",
+      "border-strong": "#627590",
+      "success": "#157A52",
+      "warning": "#8A5100",
+      "danger": "#B9382B",
+      "info": "#1A5FE0"
+    }
+  },
+  "accents": {
+    "pink": "#F58BC4",
+    "mint": "#63D6B2",
+    "peach": "#FFAE7A",
+    "yellow": "#F6C453",
+    "blue": "#5A9BFF",
+    "violet": "#7C4DFF",
+    "coral": "#F26B5E",
+    "cyan": "#38C6DA"
+  },
+  "shape": {
+    "card_radius": 20,
+    "control_radius": 12
+  },
+  "density": "compact",
+  "motion_tone": "restrained"
+}

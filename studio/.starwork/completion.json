@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "results": {
+    "requirements_confirmed": {
+      "ok": true
+    },
+    "traceability": {
+      "ok": true,
+      "gaps": []
+    },
+    "process": {
+      "ok": true,
+      "gaps": []
+    },
+    "feature_matrix": {
+      "ok": true,
+      "gaps": []
+    },
+    "adlc": {
+      "ok": true,
+      "rounds": 5
+    },
+    "substance": {
+      "ok": true,
+      "issues": []
+    },
+    "decisions": {
+      "ok": true,
+      "pending_critical": []
+    },
+    "rca": {
+      "ok": true,
+      "gaps": []
+    },
+    "defects": {
+      "ok": true,
+      "open": []
+    },
+    "usage_actual": {
+      "ok": true,
+      "actual_rows": 1,
+      "self_reported_rows": 0,
+      "reason": "ok"
+    },
+    "quality_floor": {
+      "ok": true
+    }
+  },
+  "at": "2026-12-22T17:23:33+00:00"
+}

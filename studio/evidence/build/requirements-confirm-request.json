@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "requires_confirmation": true,
+  "error": "需求基线确认必须由人类外部签名回执（fail-closed，禁止 agent 以 --by user 自确认）",
+  "payload_fields": {
+    "action": "requirements-confirm",
+    "requirements_sha256": "b16fc9176cb986438fc26fa7789d4014804b1a08f21d8fedfe1cd9ec10d2d8e6",
+    "scope": "requirements",
+    "detail": "确认需求基线（raw/baseline/completion 摘要）",
+    "requested_at": "2026-12-22T10:05:34+00:00"
+  },
+  "request_file": "D:\\Test-work\\ui-kit-studio\\.starwork\\requirements-confirm-request.json"
+}

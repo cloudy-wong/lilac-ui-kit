@@ -1,0 +1,8 @@
+{"at": "2026-12-22T06:41:33+00:00", "project": "ui-kit-devkit", "type": "init"}
+{"at": "2026-12-22T06:41:59+00:00", "event_id": null, "reason": "需求基线已获签名回执确认；进入发现与方案规划", "to": "discovery", "type": "transition"}
+{"at": "2026-12-22T06:42:00+00:00", "event_id": null, "reason": "方案与任务拆解：令牌/基础样式/组件/模板/文档预览站/工具与验证", "to": "design", "type": "transition"}
+{"at": "2026-12-22T06:42:01+00:00", "event_id": null, "reason": "开工实现 UI Kit 开发套件", "to": "build", "type": "transition"}
+{"at": "2026-12-22T07:41:31+00:00", "event_id": null, "reason": "12 项机械检查、3 轮独立评审与浏览器实测闭环，进入验收阶段", "to": "verify", "type": "transition"}
+{"at": "2026-12-22T07:41:31+00:00", "event_id": null, "reason": "产物与证据归档完成，进入发布归档", "to": "release", "type": "transition"}
+{"at": "2026-12-22T07:41:32+00:00", "event_id": null, "reason": "复盘：对比度体系/面板语义/工具盲区三类根因已泛化并纳入自动检查", "to": "retro", "type": "transition"}
+{"at": "2026-12-22T07:41:33+00:00", "event_id": null, "reason": "交付完成；usage_actual 与 feature 测试名耦合作为待用户确认项披露", "to": "done", "type": "transition"}

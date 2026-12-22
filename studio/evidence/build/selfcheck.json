@@ -1,0 +1,422 @@
+{
+  "ok": true,
+  "version": "1.0.0",
+  "root": "D:\\Test-work\\ui-kit-studio",
+  "checks": [
+    {
+      "id": "delivery.exists",
+      "ok": true,
+      "detail": "D:\\Test-work\\ui-kit-studio\\DELIVERY.md"
+    },
+    {
+      "id": "delivery.section[0]",
+      "ok": true,
+      "detail": "定位与范围"
+    },
+    {
+      "id": "delivery.section[1]",
+      "ok": true,
+      "detail": "入口：用户需求即入口"
+    },
+    {
+      "id": "delivery.section[2]",
+      "ok": true,
+      "detail": "快速开始与入口"
+    },
+    {
+      "id": "delivery.section[3]",
+      "ok": true,
+      "detail": "架构与设计原则"
+    },
+    {
+      "id": "delivery.section[4]",
+      "ok": true,
+      "detail": "工作区与文件契约"
+    },
+    {
+      "id": "delivery.section[5]",
+      "ok": true,
+      "detail": "控制流、状态与恢复"
+    },
+    {
+      "id": "delivery.section[6]",
+      "ok": true,
+      "detail": "上下文、记忆与渐进加载"
+    },
+    {
+      "id": "delivery.section[7]",
+      "ok": true,
+      "detail": "需求 intake 与需求补全"
+    },
+    {
+      "id": "delivery.section[8]",
+      "ok": true,
+      "detail": "需求追踪与流程完整性"
+    },
+    {
+      "id": "delivery.section[9]",
+      "ok": true,
+      "detail": "任务编排与多会话"
+    },
+    {
+      "id": "delivery.section[10]",
+      "ok": true,
+      "detail": "并发、共享与项目隔离"
+    },
+    {
+      "id": "delivery.section[11]",
+      "ok": true,
+      "detail": "质量、验证与确认闸门"
+    },
+    {
+      "id": "delivery.section[12]",
+      "ok": true,
+      "detail": "安全、隔离与权限"
+    },
+    {
+      "id": "delivery.section[13]",
+      "ok": true,
+      "detail": "自保护、升级与插件"
+    },
+    {
+      "id": "delivery.section[14]",
+      "ok": true,
+      "detail": "代码库与选择性继承"
+    },
+    {
+      "id": "delivery.section[15]",
+      "ok": true,
+      "detail": "通用性与 harness 适配"
+    },
+    {
+      "id": "delivery.section[16]",
+      "ok": true,
+      "detail": "ADLC 调优循环"
+    },
+    {
+      "id": "delivery.section[17]",
+      "ok": true,
+      "detail": "动态编排与关键决策确认"
+    },
+    {
+      "id": "delivery.section[18]",
+      "ok": true,
+      "detail": "根因分析与举一反三"
+    },
+    {
+      "id": "delivery.section[19]",
+      "ok": true,
+      "detail": "质量底线与反偷懒/反形式化"
+    },
+    {
+      "id": "delivery.section[20]",
+      "ok": true,
+      "detail": "特性矩阵与落地证据"
+    },
+    {
+      "id": "delivery.section[21]",
+      "ok": true,
+      "detail": "可移植性与路径解耦"
+    },
+    {
+      "id": "delivery.section[22]",
+      "ok": true,
+      "detail": "缺陷关闭与回归"
+    },
+    {
+      "id": "delivery.section[23]",
+      "ok": true,
+      "detail": "验收与证据"
+    },
+    {
+      "id": "delivery.chars",
+      "ok": true,
+      "detail": "chars=19732"
+    },
+    {
+      "id": "delivery.no_placeholders",
+      "ok": true,
+      "detail": "无占位符行"
+    },
+    {
+      "id": "delivery.no_unsafe_claims",
+      "ok": true,
+      "detail": "无绕过人类/绝对化措辞"
+    },
+    {
+      "id": "manifest.parse",
+      "ok": true,
+      "detail": "starwork.json 可解析"
+    },
+    {
+      "id": "manifest.schema_version",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.name",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.entry",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.adapters",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.selfcheck",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.tests",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.plugins",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.code_library",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.acceptance",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.feature_matrix",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.entry_mode",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.inheritance",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.concurrency",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.quality_policy",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.adlc",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.rmp_inheritance",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.d1",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "manifest.windows",
+      "ok": true,
+      "detail": "字段存在"
+    },
+    {
+      "id": "entry.exists",
+      "ok": true,
+      "detail": "ENTRY.md"
+    },
+    {
+      "id": "adapters.ok",
+      "ok": true,
+      "detail": "1 个适配器"
+    },
+    {
+      "id": "manifest.feature_matrix",
+      "ok": true,
+      "detail": "feature-matrix.json"
+    },
+    {
+      "id": "manifest.entry_mode",
+      "ok": true,
+      "detail": "user-requirement"
+    },
+    {
+      "id": "manifest.inheritance",
+      "ok": true,
+      "detail": "selective-composition"
+    },
+    {
+      "id": "manifest.concurrency",
+      "ok": true,
+      "detail": "shared-readonly-core-per-session-state"
+    },
+    {
+      "id": "manifest.quality_policy",
+      "ok": true,
+      "detail": "hard-floor"
+    },
+    {
+      "id": "manifest.adlc",
+      "ok": true,
+      "detail": "mandatory"
+    },
+    {
+      "id": "manifest.rmp_inheritance",
+      "ok": true,
+      "detail": "selective-full-process-toolchain"
+    },
+    {
+      "id": "manifest.d1",
+      "ok": true,
+      "detail": "external-verifier-readonly-adapter"
+    },
+    {
+      "id": "manifest.windows",
+      "ok": true,
+      "detail": "sync-code-docs-no-native-acceptance"
+    },
+    {
+      "id": "governance.present",
+      "ok": true,
+      "detail": "bin/governance.py"
+    },
+    {
+      "id": "rmp.module",
+      "ok": true,
+      "detail": "modules/rmp-system/manifest.json"
+    },
+    {
+      "id": "rmp.module_manifest_hashes",
+      "ok": true,
+      "detail": "modules/*/manifest.json files 哈希与磁盘一致"
+    },
+    {
+      "id": "windows.sync",
+      "ok": true,
+      "detail": "独立副本未随附同级 Windows 目录，跳过同步比对"
+    },
+    {
+      "id": "d1.external_verify",
+      "ok": true,
+      "detail": "tools/external_verify.py"
+    },
+    {
+      "id": "d1.readonly_adapter",
+      "ok": true,
+      "detail": "adapters/*/readonly.py"
+    },
+    {
+      "id": "windows.cmd",
+      "ok": true,
+      "detail": "bin/sw.cmd"
+    },
+    {
+      "id": "windows.sign_helper",
+      "ok": true,
+      "detail": "tools/human_sign_receipt.py"
+    },
+    {
+      "id": "windows.doc",
+      "ok": true,
+      "detail": "WINDOWS.md"
+    },
+    {
+      "id": "selfcheck.delivery_sections",
+      "ok": true,
+      "detail": "24 个章节"
+    },
+    {
+      "id": "selfcheck.windows_policy",
+      "ok": true,
+      "detail": "sync-code-docs-no-native-acceptance"
+    },
+    {
+      "id": "selfcheck.architecture",
+      "ok": true,
+      "detail": "薄入口/清单存在（适配层可移除）"
+    },
+    {
+      "id": "selfcheck.cli",
+      "ok": true,
+      "detail": "CLI 与治理脚本存在"
+    },
+    {
+      "id": "selfcheck.entry",
+      "ok": true,
+      "detail": "ENTRY.md"
+    },
+    {
+      "id": "selfcheck.governance_present",
+      "ok": true,
+      "detail": "bin/governance.py"
+    },
+    {
+      "id": "feature_matrix.complete",
+      "ok": true,
+      "detail": "20 条特性；缺口=[]"
+    },
+    {
+      "id": "plugins.kinds",
+      "ok": true,
+      "detail": "kinds=['prompt-plugin', 'requirements-loader']"
+    },
+    {
+      "id": "plugins.dirs",
+      "ok": true,
+      "detail": "插件路径存在"
+    },
+    {
+      "id": "library.manifest",
+      "ok": true,
+      "detail": "library/manifest.json"
+    },
+    {
+      "id": "limits.10gb",
+      "ok": true,
+      "detail": "代码库上限已声明"
+    },
+    {
+      "id": "config.model_tiers",
+      "ok": true,
+      "detail": "模型推理档位配置存在且含 max"
+    },
+    {
+      "id": "prompts.index",
+      "ok": true,
+      "detail": "19 个按需模块"
+    },
+    {
+      "id": "no_symlinks",
+      "ok": true,
+      "detail": "无符号链接（继承为选择性组合继承，复制组件而非引用）"
+    },
+    {
+      "id": "plugins.validate",
+      "ok": true,
+      "detail": "issues=0"
+    },
+    {
+      "id": "approval.anchor",
+      "ok": true,
+      "detail": "外部审批锚点公钥固定：c6b39ffa0ed72a99…"
+    }
+  ]
+}

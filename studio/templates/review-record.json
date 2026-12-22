@@ -1,0 +1,20 @@
+{
+  "round": 0,
+  "reviewer": "independent-context",
+  "criteria": [
+    {
+      "id": "c1",
+      "verdict": "pass",
+      "reason": "",
+      "evidence": []
+    }
+  ],
+  "defects": [
+    {
+      "location": "",
+      "summary": "",
+      "affected_checks": []
+    }
+  ],
+  "overall": "pass"
+}

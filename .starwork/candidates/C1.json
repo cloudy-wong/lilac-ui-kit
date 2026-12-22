@@ -1,0 +1,52 @@
+{
+  "id": "C1",
+  "title": "零依赖静态 UI Kit 方案",
+  "approach": "tokens.json 单一来源生成 tokens.css；CSS 分层 + 原生 JS 渐进增强；3 主题 × 深浅模式；4 模板 + 预览站 + 主题工作台 + check.py",
+  "maker": "lead",
+  "scores": {
+    "coverage": 0.95,
+    "reuse": 0.95,
+    "accessibility": 0.9,
+    "token_cost": 0.85
+  },
+  "paths": [
+    "tokens/",
+    " css/",
+    " js/",
+    " templates/",
+    " preview/",
+    " tools/",
+    " evidence/"
+  ],
+  "status": "active",
+  "reviews": [
+    {
+      "target": "C1",
+      "reviewer": "independent-subagent-r1",
+      "maker": "lead",
+      "verdict": "upheld",
+      "finding": "独立评审 FAIL：7 major + 3 minor（对比度、按钮重置、Tabs 语义、Modal+Toast、文档失真等）",
+      "evidence": "D:/Test-work/ui-kit-devkit/evidence/review-round1.md:1",
+      "at": "2026-12-22T07:39:54+00:00"
+    },
+    {
+      "target": "C1",
+      "reviewer": "independent-subagent-r2",
+      "maker": "lead",
+      "verdict": "upheld",
+      "finding": "复审：5 FIXED / 4 PARTIAL（course desc、模板 Tabs 空转、搜索框与控件边框、小目标、btn--soft hover）",
+      "evidence": "D:/Test-work/ui-kit-devkit/evidence/review-round2.md:1",
+      "at": "2026-12-22T07:39:55+00:00"
+    },
+    {
+      "target": "C1",
+      "reviewer": "independent-subagent-r3",
+      "maker": "lead",
+      "verdict": "upheld",
+      "finding": "终审：course-activity 面板嵌套错位与 dock 遮挡；其余 FIXED",
+      "evidence": "D:/Test-work/ui-kit-devkit/evidence/review-round3.md:1",
+      "at": "2026-12-22T07:39:56+00:00"
+    }
+  ],
+  "created_at": "2026-12-22T07:39:14+00:00"
+}

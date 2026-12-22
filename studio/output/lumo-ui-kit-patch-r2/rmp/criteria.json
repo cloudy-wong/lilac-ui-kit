@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "frozen": true,
+  "source": "derived",
+  "spec": "run/output-spec.json",
+  "spec_hash": "c7a6ce9d9df213f7",
+  "criteria": [
+    {
+      "id": "c1",
+      "name": "声明目标仓库路径",
+      "clause": "include[0]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c2",
+      "name": "记录基线 sha256",
+      "clause": "include[1]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c3",
+      "name": "声明变更文件清单",
+      "clause": "include[2]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c4",
+      "name": "声明 apply 入口",
+      "clause": "include[3]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c5",
+      "name": "声明 verify 入口",
+      "clause": "include[4]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c6",
+      "name": "声明回滚信息",
+      "clause": "include[5]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c7",
+      "name": "声明需求条目映射",
+      "clause": "include[6]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c8",
+      "name": "声明工作区规则回写",
+      "clause": "include[7]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c9",
+      "name": "不含占位内容",
+      "clause": "exclude[0]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c10",
+      "name": "不含跳过或暂不修复",
+      "clause": "exclude[1]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c11",
+      "name": "不含绝对路径",
+      "clause": "exclude[2]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c12",
+      "name": "chars >= 500",
+      "clause": "measures[0]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    },
+    {
+      "id": "c13",
+      "name": "lines >= 15",
+      "clause": "measures[1]",
+      "judge_artifact": "program",
+      "judge_prompt": "model",
+      "weight": 0.0769,
+      "provisional": false,
+      "support": null
+    }
+  ]
+}

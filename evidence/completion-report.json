@@ -1,0 +1,182 @@
+{
+  "ok": false,
+  "results": {
+    "requirements_confirmed": {
+      "ok": true
+    },
+    "traceability": {
+      "ok": true,
+      "gaps": []
+    },
+    "process": {
+      "ok": true,
+      "gaps": []
+    },
+    "feature_matrix": {
+      "ok": false,
+      "gaps": [
+        {
+          "id": "F1",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F2",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F3",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F4",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F5",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F6",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F7",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F8",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F9",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F10",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F11",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F12",
+          "missing": [
+            "unknown-test"
+          ]
+        },
+        {
+          "id": "F13",
+          "missing": [
+            "unknown-test"
+          ]
+        }
+      ]
+    },
+    "adlc": {
+      "ok": true,
+      "rounds": 3
+    },
+    "substance": {
+      "ok": false,
+      "issues": [
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F1:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F2:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F3:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F4:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F5:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F6:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F7:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F8:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F9:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F10:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F11:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F12:unknown-test"
+        },
+        {
+          "file": "feature-matrix.json",
+          "issue": "feature-gap:F13:unknown-test"
+        }
+      ]
+    },
+    "decisions": {
+      "ok": true,
+      "pending_critical": []
+    },
+    "rca": {
+      "ok": true,
+      "gaps": []
+    },
+    "defects": {
+      "ok": true,
+      "open": []
+    },
+    "usage_actual": {
+      "ok": false,
+      "actual_rows": 0,
+      "self_reported_rows": 0,
+      "reason": "缺少实际用量（usage import 的真实 harness usage）；不可用时 fail-closed，需停下向用户确认"
+    },
+    "quality_floor": {
+      "ok": true
+    }
+  },
+  "at": "2026-12-22T07:41:11+00:00"
+}

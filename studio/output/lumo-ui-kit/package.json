@@ -1,0 +1,55 @@
+{
+  "name": "lumo-ui-kit",
+  "version": "1.1.0",
+  "description": "Lumo UI Kit — framework-agnostic Web Components for learning and project management, with UX, design tokens, motion and accessible examples.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "main": "./dist/lib/lumo-ui-kit.js",
+  "module": "./dist/lib/lumo-ui-kit.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/lib/lumo-ui-kit.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./tokens/design-tokens.json": "./tokens/design-tokens.json",
+    "./tokens/motion-tokens.json": "./tokens/motion-tokens.json",
+    "./tokens/themes/*": "./tokens/themes/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tokens",
+    "docs",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build:app": "vite build",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "build": "tsc --noEmit && npm run build:app && npm run build:lib",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:unit": "vitest run",
+    "test:browser": "node tests/browser/run-tests.mjs",
+    "test:a11y": "node tests/a11y/run-axe.mjs",
+    "test:visual": "node tests/visual/run-screenshots.mjs",
+    "test:dock": "node tests/visual/measure-dock.mjs",
+    "test": "npm run test:unit && npm run build && node tests/browser/run-tests.mjs",
+    "test:all": "npm run test:unit && npm run build && node tests/browser/run-tests.mjs && node tests/a11y/run-axe.mjs && node tests/visual/measure-dock.mjs && node tests/verify-r2.mjs && node tests/visual/run-screenshots.mjs",
+    "check:tokens": "python3 scripts/check_local.py",
+    "test:r2": "node tests/verify-r2.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "axe-core": "^4.10.2",
+    "happy-dom": "^16.7.0",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

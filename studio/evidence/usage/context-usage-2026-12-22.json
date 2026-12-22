@@ -1,0 +1,66 @@
+{
+  "source": "workbuddy-context-usage-panel",
+  "captured_at": "2026-12-22T16:34:21+00:00",
+  "note": "来源：用户提供的上下文用量面板截图（只读读数，非模型自报）。面板显示总上下文占用 380.4K / 1000.0K（38.0%），并按 5 类给出比例：系统提示词 1.2%、工具及子智能体 5.1%、对话消息 25.7%、连接器及 MCP 5.6%、技能 0.4%。百分比为面板显示值（四舍五入），直接换算合计为 380.0K，与面板总量 380.4K 相差 400 token；故按 380400/380000 比例缩放各类，使合计精确等于面板读数 380400，各分类占比仍与面板显示一致。面板统计的是上下文驻留量（全部为上下文侧内容），未单独区分生成侧 token，故 outputTokens 记 0，inputTokens 与 totalTokens 同值。",
+  "context_window": 1000000,
+  "context_used": 380400,
+  "context_used_ratio": 0.38,
+  "scale_applied": 1.0010526315789473,
+  "events": [
+    {
+      "type": "context.usage.system_prompt",
+      "label": "系统提示词",
+      "panel_ratio": 0.012,
+      "usage": {
+        "inputTokens": 12013,
+        "outputTokens": 0,
+        "totalTokens": 12013,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "type": "context.usage.tools_and_subagents",
+      "label": "工具及子智能体",
+      "panel_ratio": 0.051,
+      "usage": {
+        "inputTokens": 51054,
+        "outputTokens": 0,
+        "totalTokens": 51054,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "type": "context.usage.conversation_messages",
+      "label": "对话消息",
+      "panel_ratio": 0.257,
+      "usage": {
+        "inputTokens": 257270,
+        "outputTokens": 0,
+        "totalTokens": 257270,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "type": "context.usage.connectors_and_mcp",
+      "label": "连接器及 MCP",
+      "panel_ratio": 0.056,
+      "usage": {
+        "inputTokens": 56059,
+        "outputTokens": 0,
+        "totalTokens": 56059,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "type": "context.usage.skills",
+      "label": "技能",
+      "panel_ratio": 0.004,
+      "usage": {
+        "inputTokens": 4004,
+        "outputTokens": 0,
+        "totalTokens": 4004,
+        "cacheReadTokens": 0
+      }
+    }
+  ]
+}

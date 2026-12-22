@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "budget": null,
+  "calibration_period": 5,
+  "global_period": 5,
+  "tie_epsilon": 0.02,
+  "locality_mu": 1,
+  "min_coverage": 0.8
+}

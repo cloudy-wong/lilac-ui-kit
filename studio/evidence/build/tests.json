@@ -1,0 +1,492 @@
+{
+  "ok": true,
+  "passed": 97,
+  "total": 97,
+  "tests": [
+    {
+      "name": "preflight.clean",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "preflight.existing_target",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "preflight.gates",
+      "ok": true,
+      "detail": "rc=3"
+    },
+    {
+      "name": "state.init",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "state.transition",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "state.illegal",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "state.checkpoint",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "state.restore",
+      "ok": true,
+      "detail": "rc=0,0 phase=discovery"
+    },
+    {
+      "name": "state.rebuild",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "state.idempotent_event",
+      "ok": true,
+      "detail": "rc=0,0 rev=2 dup=True"
+    },
+    {
+      "name": "state.rebuild_event_sourced",
+      "ok": true,
+      "detail": "rc=0 phase=discovery rev=1"
+    },
+    {
+      "name": "state.rebuild_missing_state",
+      "ok": true,
+      "detail": "rc=0 phase=discovery"
+    },
+    {
+      "name": "gate.check",
+      "ok": true,
+      "detail": "rc=3"
+    },
+    {
+      "name": "gate.external_anchor",
+      "ok": true,
+      "detail": "rc_no_receipt=3 rc_tty=3 rc_fake_env=3 rc_wrong_decision=1 rc_signed=0"
+    },
+    {
+      "name": "gate.path_hijack_reject",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "memory.write",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "memory.read",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "memory.forget",
+      "ok": true,
+      "detail": "rc=0,1"
+    },
+    {
+      "name": "memory.restore",
+      "ok": true,
+      "detail": "rc=0,0"
+    },
+    {
+      "name": "memory.manage",
+      "ok": true,
+      "detail": "rc=0,0,0,0,0"
+    },
+    {
+      "name": "plugin.validate",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "selfcheck",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "requirements.chunk",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "requirements.search",
+      "ok": true,
+      "detail": "rc=0 hits=1"
+    },
+    {
+      "name": "requirements.load",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "requirements.mixed_classify",
+      "ok": true,
+      "detail": "rc=0 chunks=40 cats={'security': 20, 'data': 20}"
+    },
+    {
+      "name": "prompt.list",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "trace.append",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "plan.create",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "plan.show",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "context.compact",
+      "ok": true,
+      "detail": "rc=0 18/389"
+    },
+    {
+      "name": "tier.max",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "tier.record",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "delegate.brief",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "delegate.accept",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "prompt.load_trace",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "candidate.add_select",
+      "ok": true,
+      "detail": "rc=0,0,0 front=['c1', 'c2']"
+    },
+    {
+      "name": "review.independent_reject",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "review.maker_spoof_reject",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "review.falsify_excludes",
+      "ok": true,
+      "detail": "rc=0,0"
+    },
+    {
+      "name": "repair.verified_patch",
+      "ok": true,
+      "detail": "rc=0,1,0,1 before=[1] after=[0]"
+    },
+    {
+      "name": "repair.rollback_on_failed_check",
+      "ok": true,
+      "detail": "rc=1 rolled_back=True"
+    },
+    {
+      "name": "flywheel.improved",
+      "ok": true,
+      "detail": "rc=0,0,0"
+    },
+    {
+      "name": "workspace.isolation",
+      "ok": true,
+      "detail": "rc=0,0,0,1"
+    },
+    {
+      "name": "workspace.preflight_reject",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "preflight.unwritable",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "preflight.risk_request",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "preflight.contradiction",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "task.dag",
+      "ok": true,
+      "detail": "order=['T1', 'T2', 'T3']"
+    },
+    {
+      "name": "task.done_requires_deps",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "task.ready",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "task.run",
+      "ok": true,
+      "detail": "rc=0,1 attempts=2"
+    },
+    {
+      "name": "capability.probe",
+      "ok": true,
+      "detail": "rc=0,1"
+    },
+    {
+      "name": "capability.fallback_gate",
+      "ok": true,
+      "detail": "rc=3"
+    },
+    {
+      "name": "capability.fallback_approved",
+      "ok": true,
+      "detail": "rc=0,0"
+    },
+    {
+      "name": "capability.scope_binding",
+      "ok": true,
+      "detail": "rc=3"
+    },
+    {
+      "name": "gate.forged_event",
+      "ok": true,
+      "detail": "rc_forged=3 rc_signed=0 rc_after=0"
+    },
+    {
+      "name": "session.handoff",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "inherit.full_copy_adjust_rollback",
+      "ok": true,
+      "detail": "rc=0,0,0,0,0,0,0"
+    },
+    {
+      "name": "library.governance",
+      "ok": true,
+      "detail": "rc=0,3,0,0,0,0,0 ver=1.0.0"
+    },
+    {
+      "name": "protect.backup.restore",
+      "ok": true,
+      "detail": "rc_req=3 rc=0,0,1,0,0,1,0 reset_rc=3"
+    },
+    {
+      "name": "upgrade.gated_and_rollback",
+      "ok": true,
+      "detail": "rc=0,0,0 ver=9.9.9->1.0.0"
+    },
+    {
+      "name": "plugin.lifecycle",
+      "ok": true,
+      "detail": "rc=0,0,1,0,0,1"
+    },
+    {
+      "name": "plugin.disabled_load",
+      "ok": true,
+      "detail": "disabled_load_rc=1 enabled_load_rc=0"
+    },
+    {
+      "name": "plugin.bad_isolated",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "budget.guard",
+      "ok": true,
+      "detail": "rc=0,3,3,0"
+    },
+    {
+      "name": "approval_anchor.rotate",
+      "ok": true,
+      "detail": "rc=3,0 new=6c69e4fe1dfa"
+    },
+    {
+      "name": "approval_anchor.init_refused",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "governance.entry_requirements",
+      "ok": true,
+      "detail": "rc=0,0,0,3,0,0 out4b={\n  \"ok\": true,\n  \"confirmed\": true,\n  \"confirmed_by\": \"user\",\n  \"requirements_sha256\": \"a3a4dd72dbbf353bf2a96a4bd6b21756b3cd78663381e470e7607ce7c71c1026\"\n}\n err4b="
+    },
+    {
+      "name": "entry.zero_docs",
+      "ok": true,
+      "detail": "entry show"
+    },
+    {
+      "name": "governance.traceability_process",
+      "ok": true,
+      "detail": "rc=0,1,0,0,0,0"
+    },
+    {
+      "name": "governance.requirements_receipt",
+      "ok": true,
+      "detail": "rc=3,1"
+    },
+    {
+      "name": "governance.feature_substance",
+      "ok": true,
+      "detail": "rc=0,2,0,0,1,0"
+    },
+    {
+      "name": "governance.decision_rca_adlc",
+      "ok": true,
+      "detail": "rc=3,0,0,0,0,0,0,0,0"
+    },
+    {
+      "name": "governance.defect_close",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "governance.completion",
+      "ok": true,
+      "detail": "rc=0 "
+    },
+    {
+      "name": "governance.sampling_review",
+      "ok": true,
+      "detail": "rc=0 sample=5 issues=0"
+    },
+    {
+      "name": "governance.windows_sync",
+      "ok": true,
+      "detail": "standalone copy: sibling windows dir absent"
+    },
+    {
+      "name": "governance.seal_usage",
+      "ok": true,
+      "detail": "rc=0,0,1,3"
+    },
+    {
+      "name": "usage.import_dedup",
+      "ok": true,
+      "detail": "rc=0 objects=1 tokens=11"
+    },
+    {
+      "name": "governance.usage_fail_closed",
+      "ok": true,
+      "detail": "rc=3"
+    },
+    {
+      "name": "inherit.selective_compose",
+      "ok": true,
+      "detail": "rc=0,0,0,1"
+    },
+    {
+      "name": "inherit.rmp_module",
+      "ok": true,
+      "detail": "rc=0,0,0,0,0"
+    },
+    {
+      "name": "inherit.prompt_plugin_selective",
+      "ok": true,
+      "detail": "rc=0,0,0,0,0,0"
+    },
+    {
+      "name": "adapter.removable_core_works",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "requirements.loader_mixed_large",
+      "ok": true,
+      "detail": "rc=0,0,0"
+    },
+    {
+      "name": "governance.d1_d14",
+      "ok": true,
+      "detail": "rc=0,1"
+    },
+    {
+      "name": "quality.anti_laziness",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "governance.portability_concurrency",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "governance.portability",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "ui_kit.domain_checks",
+      "ok": true,
+      "detail": "rc=0 err="
+    },
+    {
+      "name": "ui_kit.contract",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ui_kit.tokens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ui_kit.ux",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ui_kit.motion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ui_kit.unit_tests",
+      "ok": true,
+      "detail": "run=12 failures=0 errors=0"
+    },
+    {
+      "name": "acceptance.external_review",
+      "ok": true,
+      "detail": "D:\\Test-work\\ui-kit-studio\\evidence\\build\\external-review.json"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "loop": "write-manage-read",
+  "dimensions": {
+    "function": {
+      "meaning": "功能记忆 = 认知机制（记忆承担什么功能）",
+      "values": ["working", "episodic", "semantic", "procedural"]
+    },
+    "form": {
+      "meaning": "形式记忆 = 记忆基质/载体（记忆以什么形式存在）",
+      "values": ["text-record", "structured-store", "index"]
+    },
+    "subject": {
+      "meaning": "记忆主体（谁的记忆）",
+      "values": ["agent", "user"]
+    }
+  },
+  "operations": ["store", "index", "load", "retrieve", "update", "refresh", "compress", "summarize", "forget", "retain"],
+  "store": {
+    "index": ".starwork/memory/index.json",
+    "records": ".starwork/memory/records",
+    "forgotten": ".starwork/memory/forgotten"
+  },
+  "rules": [
+    "记忆不能替代权威文件；关键事实必须能回溯到来源与证据。",
+    "读取动作应可审计；遗忘保留可恢复的归档。",
+    "压缩/摘要后保留来源指针与原记录，避免不可追溯的改写。"
+  ]
+}

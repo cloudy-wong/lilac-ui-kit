@@ -1,0 +1,19 @@
+PASS spacing.learning-home — {"articleGap":20,"gapArtToRec":20,"gapRecToFocus":20}
+PASS spacing.course-activity — {"progressToMeeting":20,"topGridToLower":20,"sideGap":16}
+PASS spacing.home-demo-grid — {"display":"block","columnCount":"3","columnGap":"20px","cols":3,"cards":9,"colGaps":[20,20,20],"cardPad":"20px","overflowX":false}
+PASS errors.examples-no-pageerror — pageerrors=0
+PASS notifications.viewport-1280 — [{"id":"project-dashboard","open":true,"left":846,"right":1206,"top":66,"bottom":564,"vw":1280,"vh":860,"items":3,"within":true},{"id":"learning-home","open":true,"left":846,"right":1206,"top":66,"bottom":447,"vw":1280,"vh":860,"items":2,"within":true},{"id":"learning-plan","open":true,"left":856,"right":1216,"top":64,"bottom":562,"vw":1280,"vh":860,"items":3,"within":true},{"id":"course-activity","open":true,"left":846,"right":1206,"top":66,"bottom":626,"vw":1280,"vh":860,"items":4,"within":true}]
+PASS notifications.viewport-1024 — [{"id":"project-dashboard","open":true,"left":590,"right":950,"top":66,"bottom":564,"vw":1024,"vh":768,"items":3,"within":true},{"id":"learning-home","open":true,"left":590,"right":950,"top":66,"bottom":447,"vw":1024,"vh":768,"items":2,"within":true},{"id":"learning-plan","open":true,"left":600,"right":960,"top":64,"bottom":562,"vw":1024,"vh":768,"items":3,"within":true},{"id":"course-activity","open":true,"left":590,"right":950,"top":66,"bottom":619,"vw":1024,"vh":768,"items":4,"within":true}]
+PASS notifications.viewport-760 — [{"id":"project-dashboard","open":true,"left":8,"right":368,"top":123,"bottom":617,"vw":760,"vh":900,"items":3,"within":true},{"id":"learning-home","open":true,"left":8,"right":368,"top":123,"bottom":500,"vw":760,"vh":900,"items":2,"within":true},{"id":"learning-plan","open":true,"left":344,"right":704,"top":64,"bottom":558,"vw":760,"vh":900,"items":3,"within":true},{"id":"course-activity","open":true,"left":8,"right":368,"top":123,"bottom":683,"vw":760,"vh":900,"items":4,"within":true}]
+PASS contrast.lavender.light — 6 pairs AA ok; ukMode=light; bg=rgb(238, 234, 251)
+PASS contrast.lavender.dark — 6 pairs AA ok; ukMode=dark; bg=rgb(18, 16, 31)
+PASS contrast.playful.light — 6 pairs AA ok; ukMode=light; bg=rgb(246, 241, 255)
+PASS contrast.playful.dark — 6 pairs AA ok; ukMode=dark; bg=rgb(26, 19, 38)
+PASS contrast.saas-blue.light — 6 pairs AA ok; ukMode=light; bg=rgb(244, 247, 252)
+PASS contrast.saas-blue.dark — 6 pairs AA ok; ukMode=dark; bg=rgb(11, 22, 38)
+PASS notifications.interaction — {"opened":{"hidden":false,"items":3,"expanded":"true"},"afterAdd":{"items":4,"count":"4 条未读","badge":"4","first":"自定义通知"},"afterRead":{"unread":0,"count":"全部已读","badge":null,"disabled":true},"afterDel":{"items":3},"afterEsc":{"hidden":true,"focusReturned":true,"expanded":"false"},"afterOutside":{"hidden":true,"expanded":"false"}}
+PASS mode.preview-panel — {"pd":{"mode":"dark","resolved":"dark","bg":"rgb(18, 16, 31)","pressed":"true"},"afterTheme":{"mode":"dark","resolved":"dark","theme":"playful","stored":"dark"},"afterReload":{"mode":"dark","resolved":"dark","theme":"playful"}}
+PASS mode.auto-follows-system — {"autoDark":{"mode":"auto","resolved":"dark","bg":"rgb(18, 16, 31)"},"light":{"mode":"light","resolved":"light"},"auto2":{"mode":"auto","resolved":"dark"}}
+PASS tooltip.viewport-clamp — [{"left":1032,"right":1272,"top":261,"vw":1280,"within":true},{"left":8,"right":248,"top":261,"vw":1280,"within":true}]
+
+R2 VERIFY: 17/17 passed

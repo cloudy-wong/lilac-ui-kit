@@ -1,0 +1,31 @@
+/* Lumo reset — 仅使用语义变量，不写裸色值。 */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:focus-within { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--uk-color-background);
+  color: var(--uk-color-text);
+  font-family: var(--uk-font-sans);
+  font-size: var(--uk-text-md);
+  line-height: var(--uk-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+::selection { background: var(--uk-primary-soft); color: var(--uk-color-text); }
+:focus-visible { outline: 3px solid var(--uk-focus-color, var(--uk-color-primary)); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.uk-skip-link {
+  position: fixed; left: 16px; top: -80px; z-index: 200;
+  padding: 10px 16px; border-radius: var(--uk-radius-pill);
+  background: var(--uk-color-primary); color: var(--uk-color-on-primary);
+  font-weight: 600; transition: transform var(--uk-duration-fast) var(--uk-ease-enter);
+}
+.uk-skip-link:focus { transform: translateY(96px); }

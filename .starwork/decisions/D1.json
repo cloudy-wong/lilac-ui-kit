@@ -1,0 +1,12 @@
+{
+  "id": "D1",
+  "question": "套件技术栈与主题组织方式如何选择？",
+  "options": "零依赖HTML/CSS/JS + 统一主风格+多主题(lilac/azure/cream)|React+TS+Tailwind|Vue3+TS|单主题",
+  "impact": "决定交付形态、复用范围与主题能力",
+  "critical": true,
+  "status": "answered",
+  "created_at": "2026-12-22T07:37:18+00:00",
+  "answer": "零依赖 HTML/CSS/JS；统一主风格 + 多主题预设（lilac / azure / cream × light/dark）；用户 2026-12-22 已确认",
+  "answered_by": "用户",
+  "answered_at": "2026-12-22T07:37:19+00:00"
+}

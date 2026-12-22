@@ -1,0 +1,11 @@
+{
+  "payload_fields": {
+    "action": "requirements-confirm",
+    "requirements_sha256": "550b4da00dee521034c28a1ae70debeee5295abd4c680084024819daf47e5432",
+    "scope": "requirements",
+    "detail": "确认需求基线（raw/baseline/completion 摘要）",
+    "requested_at": "2026-12-22T13:33:58+00:00"
+  },
+  "requirements_sha256": "550b4da00dee521034c28a1ae70debeee5295abd4c680084024819daf47e5432",
+  "note": "由人类在受控终端用 tools/human_sign_receipt.py 签名，再运行 requirements confirm --receipt <回执>"
+}

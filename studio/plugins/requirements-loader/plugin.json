@@ -1,0 +1,9 @@
+{
+  "id": "requirements-loader",
+  "kind": "requirements-loader",
+  "version": "0.1.0",
+  "description": "大需求加载插件：把大量需求切割、分类、建索引，并按任务按需检索与加载片段，避免一次性塞满上下文。",
+  "entry": "loader.py",
+  "commands": ["chunk", "search", "load", "stats"],
+  "when": "需求文本较大或跨多个主题时使用；先建索引，再按当前任务检索并只加载命中的片段。"
+}

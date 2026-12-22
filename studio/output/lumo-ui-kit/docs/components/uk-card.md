@@ -1,0 +1,81 @@
+# 组件规格：uk-card（Card）
+
+> 层级：composite · 实现：`src/components/uk-card.ts` · 示例与覆盖：course-activity / learning-home / learning-plan / project-dashboard 示例 · 目录要求状态：default、interactive、selected、loading。
+
+## purpose
+- 解决什么问题：通用卡片容器，统一圆角、阴影、内边距与加载/选中/交互状态。
+- 使用场景：学习与项目管理工作台中的对应任务；示例页与组件陈列直接使用。
+- 不使用场景：不要用它替代具有更具体语义的原生控件，也不要在没有业务含义时堆叠装饰。
+
+## anatomy
+- 根元素：`uk-card`（自定义元素，Shadow DOM 封装）。
+- 内部结构（Shadow DOM）：article.card（loader + inner：media/header/content/footer 插槽）。
+- 视觉分区：内容区、操作区与状态层通过 `part` 暴露，装饰元素 `aria-hidden="true"`。
+
+## api
+| 名称 | 类型 | 默认值 | 反射 | 说明 |
+|---|---|---|---|---|
+| attributes | string/boolean | 见下 | 是 | variant（default/tinted/flat/outline/primary/dark）、padding（none/sm/md/lg）、interactive、selected、loading、label |
+| 属性（property） | 视组件 | — | 部分 | 复杂数据（items / events / rows / columns）优先使用 property；布尔属性按 HTML 语义反射 |
+- **CSS Custom Properties**：只消费 `--uk-*` 语义变量（如 `--uk-color-primary`、`--uk-radius-card`、`--uk-duration-fast`、`--uk-shadow-card`），不硬编码色值或时长。
+- **`::part()`**：见 anatomy 与各组件的 `part` 约定；不暴露内部状态类名作为公共 API。
+- **表单关联**：`uk-input`、`uk-textarea`、`uk-select`、`uk-checkbox`、`uk-radio`、`uk-switch` 使用 ElementInternals（不可用时静默降级）并派发 `uk-*` 事件。
+
+## states
+| 状态 | 触发 | 视觉 | 交互 | 动效 | 无障碍 |
+|---|---|---|---|---|---|
+| default | 属性/交互触发 | 默认视觉；正常交互 | 按组件事件处理 | hover-lift 140ms | 默认视觉；正常交互 |
+| interactive | 属性/交互触发 | interactive 状态：按语义 Token 呈现并同步 ARIA | 按组件事件处理 | hover-lift 140ms | interactive 状态：按语义 Token 呈现并同步 ARIA |
+| selected | 属性/交互触发 | 选中：主色底/环 + aria-pressed 或 aria-current | 按组件事件处理 | hover-lift 140ms | 选中：主色底/环 + aria-pressed 或 aria-current |
+| loading | 属性/交互触发 | 加载：spinner + aria-busy + 阻止重复点击 | 按组件事件处理 | hover-lift 140ms | 加载：spinner + aria-busy + 阻止重复点击 |
+- 状态变化通过属性与 ARIA 同步，不以重建 DOM 的方式切换状态，避免丢失焦点。
+
+## variants
+- 变体：default / tinted / flat / outline / primary / dark
+- 语气/主题差异：只通过语义 Token 与 `data-uk-theme` 变量覆盖实现，组件代码中无主题分支。
+- 状态与语义保持跨主题一致：default、interactive、selected、loading。
+
+## sizes
+- 尺寸：padding sm 16px / md 24px / lg 28px
+- 密度：遵循主题 `--uk-space-*` 与 `--uk-radius-card`；移动端触控目标不小于 44px（小型工具按钮在移动布局中通过间距扩大命中区）。
+
+## slots
+- 插槽：default、media、header、footer
+- 空插槽隐藏逻辑由 `watchSlot` 监听 `slotchange` 处理；没有 slotted 内容时不保留空白占位。
+
+## events
+- 事件：uk-card-activate（仅 interactive 且键盘触发；业务操作由插槽内按钮处理）
+- 事件命名统一 `uk-*`，默认 `bubbles: true, composed: true`；可取消事件在调用 `preventDefault()` 时保持原状态。
+
+## accessibility
+- 静态卡片不强加 tabindex；interactive 时制表位与 Enter/Space；loading 时 aria-busy=true。
+- 通用：可见焦点环、`aria-*` 状态同步、装饰图标/插画 `aria-hidden="true"`、文本与背景对比度由 Token 脚本与 axe 校验。
+- 内容顺序与 DOM 顺序一致；不设置正数 `tabindex`。
+
+## motion
+- 动效：hover-lift 140ms; selected-ring 160ms。
+- 进入/退出：浮层使用 opacity + transform（scale/translate）组合；不使用 width/height/top/left 动画。
+- reduced-motion：`prefers-reduced-motion: reduce` 或 `[data-uk-motion="reduced"]` 下移除位移、缩放、弹跳、无限循环，保留即时状态变化。
+- 清理：WAAPI 动画、计时器与监听在 `disconnectedCallback` 或操作结束时取消/移除。
+
+## content
+- 标题与说明放在 content；操作放 footer 插槽。
+- 空/错/加载：空状态说明下一步；错误说明发生了什么且不责怪用户；加载使用进行时短语。
+- 文案长度：标题 ≤ 2 行（约 16–20 个汉字），按钮 2–6 字，标签 2–8 字。
+
+## do_dont
+**Do**
+- 大圆角卡片承载一个主题；加载骨架与最终内容尺寸接近。
+- 使用语义 Token、slot 与 `part` 扩展；保持键盘可操作与状态文本等价。
+
+**Don't**
+- 不要在静态卡片上伪造焦点；不要用 primary 变体放低对比度正文。
+- 不要在组件内硬编码 `#hex`、`rgb()`、`hsl()` 或主题分支；不要跨 Shadow DOM 用全局选择器查找内部节点。
+
+## testing
+- **单元测试（未单独覆盖）**：当前单元测试未直接挂载 `uk-card`；其行为由所在示例页与浏览器交互测试验证，补充用例时请断言属性反射、事件 detail 与默认状态。
+- **浏览器交互**：Playwright 在 Chromium 中驱动四个示例页（本组件所在页见文件头“示例与覆盖”），校验点击/键盘/焦点与 `aria-*` 状态（`tests/browser/run-tests.mjs`）。
+- **视觉回归**：`evidence/screenshots/` 的页面级矩阵（三主题 × 四页面 × 桌面/移动 + 六状态）覆盖其所在示例页（见文件头“示例与覆盖”）；不提供单组件独立截图。
+- **无障碍**：axe-core 扫描无 serious/critical；文本与边界对比度由 `scripts/check_local.py` 与 Token 单测校验。
+- **主题与 reduced-motion**：三主题下只通过变量变化；`prefers-reduced-motion` 与 `data-uk-motion=reduced` 下无位移动画。
+- **规格测试要点**：插槽显隐、loading 骨架、交互键盘触发与 selected 阴影。

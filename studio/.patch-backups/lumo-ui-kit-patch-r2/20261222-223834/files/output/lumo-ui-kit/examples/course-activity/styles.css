@@ -1,0 +1,92 @@
+/* 课程活动与排期 · R4 / SaaS Blue 参考气质 */
+.mobile-nav { display: flex; align-items: center; gap: 6px; }
+.mobile-brand { margin-right: 4px; }
+.mobile-link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: var(--uk-text-sm); font-weight: 600; color: var(--uk-color-text-muted); white-space: nowrap; }
+.mobile-link.is-active { background: var(--uk-color-primary); color: var(--uk-color-on-primary); }
+.top-avatar { display: inline-flex; margin-left: 2px; }
+.ca-profile { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 14px; background: var(--uk-color-surface-alt); }
+.ca-profile div { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.ca-profile strong { font-size: var(--uk-text-sm); font-weight: 700; }
+.ca-profile span { font-size: 11px; color: var(--uk-color-text-muted); white-space: nowrap; }
+
+.ca-page { padding-top: 4px; }
+.ca-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.ca-eyebrow { color: var(--uk-color-primary); margin-bottom: 8px; }
+.ca-head h1 { margin-bottom: 6px; }
+.ca-sub { font-size: var(--uk-text-md); }
+.ca-head-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.ca-page uk-filter-bar { display: block; margin-bottom: 18px; }
+
+/* 顶部：课程卡 + 进度 */
+.ca-top-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.ca-courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.ca-courses > uk-course-card { min-width: 0; }
+.ca-courses > uk-course-card[hidden] { display: none !important; }
+.ca-top-side { min-width: 0; }
+.ca-progress-card { height: 100%; }
+.ca-progress-card::part(card) { padding: 18px 20px; }
+.ca-progress-card .section-title { font-size: var(--uk-text-md); }
+.ca-progress-main { display: flex; align-items: center; gap: 16px; margin-top: 2px; }
+.ca-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.legend-row { display: flex; align-items: center; gap: 7px; font-size: var(--uk-text-xs); min-width: 0; }
+.lg-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.lg-dot.violet { background: var(--uk-accent-violet); } .lg-dot.blue { background: var(--uk-accent-blue); } .lg-dot.coral { background: var(--uk-accent-coral); }
+.lg-name { flex: 1; min-width: 0; color: var(--uk-color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend-row strong { font-variant-numeric: tabular-nums; font-weight: 700; }
+.ca-progress-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--uk-border-subtle); font-size: 11px; color: var(--uk-color-text-muted); }
+.ca-progress-foot strong { color: var(--uk-color-text); }
+.ca-progress-foot .good { color: var(--uk-color-success); }
+.ca-progress-foot .dot-sep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+
+/* 下部：排期 + 右侧栏 */
+.ca-lower-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; margin-top: 20px; }
+.ca-schedule-card { min-width: 0; }
+.ca-schedule-card::part(card) { padding: 20px; }
+.ca-schedule-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ca-range { margin-top: 3px; font-size: var(--uk-text-xs); color: var(--uk-color-text-muted); line-height: 1.5; }
+.ca-tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.timeline-wrap { margin-top: 14px; border-radius: 18px; border: 1px solid var(--uk-color-border); overflow: hidden; background: var(--uk-color-surface); }
+.event-detail { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: var(--uk-primary-softer); border: 1px solid var(--uk-color-border); }
+.ed-ico { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px; background: var(--uk-color-primary); color: var(--uk-color-on-primary); flex: none; }
+.ed-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.ed-copy strong { font-size: var(--uk-text-sm); font-weight: 700; overflow-wrap: anywhere; }
+.ed-copy span { font-size: 11px; color: var(--uk-color-text-muted); line-height: 1.45; }
+.ed-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+
+.table-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.table-head .section-title { font-size: var(--uk-text-lg); }
+.table-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: var(--uk-text-xs); color: var(--uk-color-text-muted); }
+
+.ca-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* 骨架屏 */
+.ca-sk-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.ca-sk-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+.ca-sk-lower { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; margin-top: 20px; }
+
+@media (max-width: 1220px) {
+  .ca-top-grid, .ca-lower-grid, .ca-sk-lower { grid-template-columns: minmax(0, 1fr); }
+  .ca-top-side { order: 2; }
+  .ca-progress-main { max-width: 520px; }
+  .ca-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ca-sk-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ca-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ca-head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .ca-head-actions { align-self: flex-start; }
+}
+@media (max-width: 760px) {
+  .ca-courses { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ca-courses::-webkit-scrollbar { display: none; }
+  .ca-courses > uk-course-card { flex: 0 0 78%; scroll-snap-align: start; }
+  .ca-head-actions { width: 100%; }
+  .ca-head-actions uk-button { flex: 1; }
+  .ca-schedule-card::part(card) { padding: 14px; }
+  .ca-schedule-head { flex-direction: column; align-items: stretch; }
+  .ca-tools { flex-wrap: wrap; }
+  .ca-side { grid-template-columns: 1fr; }
+  .ca-sk-top { grid-template-columns: 1fr; }
+  .table-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ed-actions { margin-left: 0; width: 100%; }
+}

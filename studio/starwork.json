@@ -1,0 +1,131 @@
+{
+  "schema_version": "0.2.0",
+  "name": "ui-kit-studio",
+  "display_name": "UI Kit Studio",
+  "version": "1.0.0",
+  "kind": "starwork-workspace",
+  "specialization": "ui-kit-development",
+  "description": "面向 UI Kit 开发的生产型 StarWork 工作区：覆盖 UX 设计、UI 系统、动效规范与框架无关 Web Components 代码四轨交付。",
+  "entry": "ENTRY.md",
+  "entry_mode": "user-requirement",
+  "adapters": [
+    {
+      "name": "dsh",
+      "entry": "AGENTS.md",
+      "notes": "薄适配层：只把当前 harness 的入口/工具映射到用户需求入口与确定性 CLI；可移除或替换。"
+    }
+  ],
+  "modules": [
+    {
+      "id": "rmp-system",
+      "kind": "rmp-system",
+      "path": "modules/rmp-system",
+      "manifest": "modules/rmp-system/manifest.json",
+      "notes": "RMP 全流程与工具链的选择性继承模块；不含某次 run 的记录、历史或会话。"
+    },
+    {
+      "id": "ui-kit-system",
+      "kind": "ui-kit-system",
+      "path": "modules/ui-kit-system",
+      "manifest": "modules/ui-kit-system/manifest.json",
+      "notes": "UI Kit Studio 领域模块：四轨交付剧本、主题策略、组件目录、输出布局与质量闸门。"
+    }
+  ],
+  "domains": [
+    "ux-design",
+    "ui-system",
+    "motion-design",
+    "web-components",
+    "design-ops"
+  ],
+  "deliverable_tracks": [
+    "ux",
+    "ui",
+    "motion",
+    "code"
+  ],
+  "themes": [
+    "lavender",
+    "playful",
+    "saas-blue"
+  ],
+  "stack": {
+    "component_model": "native-web-components",
+    "language": "typescript",
+    "styling": "css-custom-properties-and-shadow-dom",
+    "build": "vite",
+    "docs": "storybook-or-static-docs",
+    "runtime_dependency_policy": "framework-agnostic; no mandatory runtime dependency"
+  },
+  "ui_kit_contract": "config/ui-kit.contract.json",
+  "feature_matrix": "feature-matrix.json",
+  "inheritance": "selective-composition",
+  "concurrency": "shared-readonly-core-per-session-state",
+  "quality_policy": "hard-floor",
+  "adlc": "mandatory",
+  "rmp_inheritance": "selective-full-process-toolchain",
+  "d1": "external-verifier-readonly-adapter",
+  "windows": "sync-code-docs-no-native-acceptance",
+  "selfcheck": {
+    "command": [
+      "python3",
+      "bin/sw",
+      "selfcheck"
+    ]
+  },
+  "tests": {
+    "command": [
+      "python3",
+      "bin/sw",
+      "tests"
+    ]
+  },
+  "domain_checks": {
+    "command": [
+      "python3",
+      "scripts/run_checks.py",
+      "--json"
+    ]
+  },
+  "plugins": [
+    {
+      "id": "rmp-original-prompt-plugin",
+      "kind": "prompt-plugin",
+      "path": "plugins/prompt-plugin"
+    },
+    {
+      "id": "requirements-loader",
+      "kind": "requirements-loader",
+      "path": "plugins/requirements-loader"
+    }
+  ],
+  "memory": {
+    "schema": "memory/schema.json",
+    "root": ".starwork/memory"
+  },
+  "code_library": {
+    "manifest": "library/manifest.json",
+    "max_bytes": 10737418240
+  },
+  "limits": {
+    "code_library_max_bytes": 10737418240
+  },
+  "acceptance": {
+    "runner": "python3 scripts/run_checks.py --json",
+    "selfcheck": "python3 bin/sw selfcheck",
+    "tests": "python3 bin/sw tests",
+    "feature_matrix_checker": "python3 bin/sw feature check --state .starwork --file feature-matrix.json",
+    "portability": "python3 bin/sw portability check --root .",
+    "scenarios": "ACCEPTANCE.md",
+    "evidence_dir": "evidence"
+  },
+  "produced_by": {
+    "builder": "ui-kit-studio-builder",
+    "builder_version": "1.0.0",
+    "inheritance": "selective-composition",
+    "inherit_manifest": ".inherit/manifest.json",
+    "inherited_from": "StarWork 构造工作区 v0.12.0",
+    "produced_for": "用户需求：生产一个可复用的 UI Kit 开发套件工作区，覆盖 UX、UI 系统、组件、动效与 Web Components 实现。"
+  },
+  "notes": "由 StarWork 核心选择性组合继承并改写为 UI Kit Studio 专用工作区：保留入口、治理、继承、插件、RMP 模块与确定性检查能力；领域层覆盖 UX 设计、UI 系统、动效规范与框架无关 Web Components 代码四轨交付。"
+}

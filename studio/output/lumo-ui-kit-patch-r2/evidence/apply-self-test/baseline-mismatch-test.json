@@ -1,0 +1,15 @@
+{
+  "rc": 1,
+  "ok": false,
+  "action": "precheck",
+  "at": "2026-12-22T14:17:22+00:00",
+  "root": "D:\\Test-work\\ui-kit-studio\\.starwork\\r2-staging\\apply-test",
+  "issues": [
+    "output/lumo-ui-kit/index.html: 基线 sha256 不匹配（当前 69d427dfda5d… ≠ 基线 cbb5416be5d0…）"
+  ],
+  "counts": {
+    "modify": 37,
+    "add": 2,
+    "noop": 0
+  }
+}

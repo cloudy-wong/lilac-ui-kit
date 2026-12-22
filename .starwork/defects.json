@@ -1,0 +1,54 @@
+{
+  "DEF1": {
+    "id": "DEF1",
+    "criterion": "WCAG AA 对比度（文字 ≥4.5 / 控件边界 ≥3）",
+    "location": "tokens/tokens.json",
+    "check": "tools/check.py:tokens.contrast_wcag",
+    "summary": "浅色状态色在 -soft 底 2.11–3.87；text-subtle 2.94–3.57；azure primary 3.96–4.20；派生文字透明度与控件边框不足；已用 700 阶 + border-control + 实测文字色修复",
+    "status": "closed",
+    "at": "2026-12-22T07:39:04+00:00",
+    "closed_at": "2026-12-22T07:39:51+00:00",
+    "closed_by": "lead",
+    "resolution_evidence": "D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:5",
+    "resolution_note": "修复完成；tools/check.py 12/12 与独立评审复核见 evidence/review-fixes.md"
+  },
+  "DEF2": {
+    "id": "DEF2",
+    "criterion": "组件样式与布局（UA 重置 / 目标尺寸 / 遮挡 / 溢出）",
+    "location": "css/composites.css",
+    "check": "tools/check.py:css.class_usage",
+    "summary": "<button> 使用 .uik-tile/.uik-course__link 未重置默认样式；swatch/关闭钮/复制钮 <32px 或热区重叠；starter 顶栏被 dock 遮挡；theme-lab 导出长行溢出；已全部修复",
+    "status": "closed",
+    "at": "2026-12-22T07:39:06+00:00",
+    "closed_at": "2026-12-22T07:39:51+00:00",
+    "closed_by": "lead",
+    "resolution_evidence": "D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:14",
+    "resolution_note": "修复完成；tools/check.py 12/12 与独立评审复核见 evidence/review-fixes.md"
+  },
+  "DEF3": {
+    "id": "DEF3",
+    "criterion": "交互与语义（Modal→Toast、Tabs 键盘与真实面板、HTML 嵌套）",
+    "location": "js/components.js",
+    "check": "tools/check.py:html.safe_script",
+    "summary": "modal-close 提前 return 吞掉同按钮 toast；Tabs 缺键盘导航与 roving tabindex；模板 tabs 无面板空转；course-activity 面板嵌套错位；已修复并 headless 实测",
+    "status": "closed",
+    "at": "2026-12-22T07:39:07+00:00",
+    "closed_at": "2026-12-22T07:39:52+00:00",
+    "closed_by": "lead",
+    "resolution_evidence": "D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:22",
+    "resolution_note": "修复完成；tools/check.py 12/12 与独立评审复核见 evidence/review-fixes.md"
+  },
+  "DEF4": {
+    "id": "DEF4",
+    "criterion": "文档、合规与校验盲区",
+    "location": "tools/check.py",
+    "check": "tools/check.py:html.icons",
+    "summary": "check.py 未校验图标引用 / 对比度 / DOM 嵌套导致 #i-layout、#i-rotate 失效逃逸；文档计数与描述失真；模板文案照搬参考图；已改写文案、补校验、修文档",
+    "status": "closed",
+    "at": "2026-12-22T07:39:09+00:00",
+    "closed_at": "2026-12-22T07:39:53+00:00",
+    "closed_by": "lead",
+    "resolution_evidence": "D:/Test-work/ui-kit-devkit/evidence/review-fixes.md:30",
+    "resolution_note": "修复完成；tools/check.py 12/12 与独立评审复核见 evidence/review-fixes.md"
+  }
+}

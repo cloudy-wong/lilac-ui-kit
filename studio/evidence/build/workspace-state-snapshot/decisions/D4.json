@@ -1,0 +1,12 @@
+{
+  "id": "D4",
+  "question": "四张参考图的主题策略",
+  "options": "统一语言+3套主题|严格复刻紫系|严格复刻SaaS蓝白|四图各一套",
+  "impact": "决定主题结构与Token语义层",
+  "critical": true,
+  "status": "answered",
+  "created_at": "2026-12-22T08:37:09+00:00",
+  "answer": "统一语言+3套主题（Lavender默认/Playful/SaaS Blue）",
+  "answered_by": "user",
+  "answered_at": "2026-12-22T08:37:10+00:00"
+}

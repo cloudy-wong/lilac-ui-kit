@@ -1,0 +1,43 @@
+{
+  "id": "rmp-original-prompt-plugin",
+  "kind": "prompt-plugin",
+  "version": "0.1.0",
+  "description": "以 RMP 为原始（基础）提示词插件：提供提示词演化循环与运行卡提示，可被 StarWork 的产物按组件选择性继承并按规则调整。",
+  "origin": {
+    "system": "RMP",
+    "workspace": "RMP-Recursive-Evolver",
+    "mode": "selective-composition",
+    "snapshot": "2026-12-20",
+    "source_workspace": "RMP-Recursive-Evolver",
+    "source_files_sha256": {
+      "run/runcard.md": "1176ff27589ca7ba131a8277e2fb0c0097f157be0c66aefa647596359e47a5ea",
+      "run/criteria.json": "d084cce89d7130c5d161b72cad6732a4be15252ab8f3a278cfec53b760489fa6",
+      "run/criteria.lock.json": "ba2e917c2abe8d323a4d8eed9e5f3317d53ca786425089d7823517672e5bf4f1",
+      "run/output-spec.json": "137bea8865282a670ae97fff55c03be56d70bd7d90757e3f8fb17cafa81e1328"
+    },
+    "snapshot_files": {
+      "prompts/rmp-runcard.md": "derived from run/runcard.md (title/header normalized)",
+      "provenance/rmp-runcard.source.md": "byte-identical copy of run/runcard.md",
+      "prompts/rmp-core.md": "derived prompt summary (not byte-identical original)"
+    },
+    "captured_at": "2026-12-20T05:20:00+00:00"
+  },
+  "prompts": [
+    "prompts/rmp-core.md",
+    "prompts/rmp-runcard.md"
+  ],
+  "inheritance": {
+    "mode": "selective-composition",
+    "adjustable": true,
+    "allowed_adjustments": [
+      "trim",
+      "override",
+      "extend"
+    ],
+    "requires_provenance": true,
+    "requires_rollback": true,
+    "provenance_note": "调整后可记录来源、版本、理由与回退；来源信息仅作溯源，不得变成运行时引用。",
+    "component_plan": "使用 inherit plan/compose 选择 prompts/、README.md、plugin.json 等组件；不整包复制本体。"
+  },
+  "load_when": "需要提示词演化、验收判据、评审/改稿循环，或项目需要补充提示词时按需加载。"
+}

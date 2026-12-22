@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "features": [
+    {
+      "id": "F01",
+      "name": "用户需求即入口",
+      "implementation": "ENTRY.md；prompts/control.md；prompts/requirements.md",
+      "test": "governance.entry_requirements",
+      "evidence": "evidence/build/selfcheck.json",
+      "main_flow": "control.md 第1步；entry start / requirements intake",
+      "at": "2026-12-22T08:47:42+00:00"
+    },
+    {
+      "id": "F02",
+      "name": "参考图分析与风格 DNA",
+      "implementation": "prompts/reference-analysis.md；reference/visual-dna.md；templates/style-dna.md",
+      "test": "ui_kit.contract",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第2步；reference-analysis",
+      "at": "2026-12-22T08:47:43+00:00"
+    },
+    {
+      "id": "F03",
+      "name": "全链路 UX 设计",
+      "implementation": "prompts/ux-design.md；templates/ux-brief.md；templates/persona-jtbd.md",
+      "test": "ui_kit.ux",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第3步；ux-design",
+      "at": "2026-12-22T08:47:44+00:00"
+    },
+    {
+      "id": "F04",
+      "name": "信息架构与任务流",
+      "implementation": "prompts/ux-design.md；templates/ia-map.md；templates/user-flow.md",
+      "test": "ui_kit.ux",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "ux-design 第3-4步",
+      "at": "2026-12-22T08:47:46+00:00"
+    },
+    {
+      "id": "F05",
+      "name": "线框、状态与微文案",
+      "implementation": "templates/wireframe-spec.md；templates/ux-copy.md；templates/page-template-spec.md",
+      "test": "ui_kit.ux",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "ux-design 第5-6步",
+      "at": "2026-12-22T08:47:47+00:00"
+    },
+    {
+      "id": "F06",
+      "name": "可用性与无障碍验证",
+      "implementation": "templates/usability-test-plan.md；templates/heuristic-review.md；templates/accessibility-checklist.md",
+      "test": "ui_kit.contract",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "ux-design 第7-8步；visual-qa",
+      "at": "2026-12-22T08:47:48+00:00"
+    },
+    {
+      "id": "F07",
+      "name": "设计 Token 与三主题",
+      "implementation": "config/ui-kit.contract.json；templates/design-tokens.schema.json；modules/ui-kit-system/theme-strategy.json",
+      "test": "ui_kit.tokens",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第4步；design-system",
+      "at": "2026-12-22T08:47:50+00:00"
+    },
+    {
+      "id": "F08",
+      "name": "设计基础规范",
+      "implementation": "prompts/design-system.md；reference/theme-mapping.md；templates/theme-spec.md",
+      "test": "ui_kit.contract",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "design-system 第4步",
+      "at": "2026-12-22T08:47:51+00:00"
+    },
+    {
+      "id": "F09",
+      "name": "组件清单与组件规格",
+      "implementation": "modules/ui-kit-system/component-catalog.json；prompts/component-spec.md；templates/component-spec.md",
+      "test": "ui_kit.contract",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第5步；component-spec",
+      "at": "2026-12-22T08:47:53+00:00"
+    },
+    {
+      "id": "F10",
+      "name": "动效系统与动效 Token",
+      "implementation": "prompts/motion-system.md；templates/motion-tokens.json；templates/motion-spec.md",
+      "test": "ui_kit.motion",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第5步；motion-system",
+      "at": "2026-12-22T08:47:55+00:00"
+    },
+    {
+      "id": "F11",
+      "name": "reduced-motion 与动效性能",
+      "implementation": "prompts/motion-system.md；scripts/check_motion.py；templates/motion-tokens.json",
+      "test": "ui_kit.motion",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "motion-system 第5-8步；check_motion.py",
+      "at": "2026-12-22T08:47:56+00:00"
+    },
+    {
+      "id": "F12",
+      "name": "框架无关 Web Components 规范",
+      "implementation": "prompts/web-components.md；config/ui-kit.contract.json",
+      "test": "ui_kit.contract",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第6步；web-components",
+      "at": "2026-12-22T08:47:58+00:00"
+    },
+    {
+      "id": "F13",
+      "name": "四类页面模板",
+      "implementation": "prompts/page-templates.md；templates/page-template-spec.md；config/ui-kit.contract.json",
+      "test": "ui_kit.ux",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第7步；page-templates",
+      "at": "2026-12-22T08:48:00+00:00"
+    },
+    {
+      "id": "F14",
+      "name": "视觉 QA 与一致性检查",
+      "implementation": "prompts/visual-qa.md；templates/visual-qa-report.md；scripts/run_checks.py",
+      "test": "ui_kit.domain_checks",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 第8步；visual-qa",
+      "at": "2026-12-22T08:48:01+00:00"
+    },
+    {
+      "id": "F15",
+      "name": "文档、示例与交接",
+      "implementation": "prompts/handoff.md；templates/handoff-checklist.md；docs/handoff.md",
+      "test": "ui_kit.unit_tests",
+      "evidence": "evidence/build/handoff.md",
+      "main_flow": "control.md 第9步；handoff",
+      "at": "2026-12-22T08:48:02+00:00"
+    },
+    {
+      "id": "F16",
+      "name": "选择性继承与来源追溯",
+      "implementation": ".inherit/manifest.json；evidence/build/inherit-plan.json；bin/sw",
+      "test": "inherit.selective_compose",
+      "evidence": "evidence/build/inherit-verify.json",
+      "main_flow": "inherit plan/compose/adjust/verify",
+      "at": "2026-12-22T08:48:04+00:00"
+    },
+    {
+      "id": "F17",
+      "name": "确定性检查与证据链",
+      "implementation": "scripts/run_checks.py；scripts/check_contract.py；scripts/check_tokens.py；scripts/check_ux.py；scripts/check_motion.py",
+      "test": "ui_kit.domain_checks",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 领域检查；sw tests",
+      "at": "2026-12-22T08:48:05+00:00"
+    },
+    {
+      "id": "F18",
+      "name": "质量底线与节省 token",
+      "implementation": "prompts/quality.md；prompts/index.json；scripts/run_checks.py",
+      "test": "ui_kit.unit_tests",
+      "evidence": "evidence/build/domain-checks.json",
+      "main_flow": "control.md 硬约束；substance audit",
+      "at": "2026-12-22T08:48:06+00:00"
+    },
+    {
+      "id": "F19",
+      "name": "独立评审与 ADLC 调优",
+      "implementation": "docs/handoff.md；.starwork/flywheel.jsonl；evidence/build/external-review.md",
+      "test": "acceptance.external_review",
+      "evidence": "evidence/build/external-review.json",
+      "main_flow": "control.md 第8步；ADLC",
+      "at": "2026-12-22T08:48:08+00:00"
+    },
+    {
+      "id": "F20",
+      "name": "可移植性与 Windows 兼容",
+      "implementation": "bin/sw；WINDOWS.md；scripts/common.py",
+      "test": "governance.portability",
+      "evidence": "evidence/build/portability.json",
+      "main_flow": "portability check；Windows 使用说明",
+      "at": "2026-12-22T08:48:09+00:00"
+    }
+  ],
+  "created_at": "2026-12-22T08:47:40+00:00"
+}

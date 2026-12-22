@@ -1,0 +1,167 @@
+/* Lumo theme tokens. 这是唯一允许出现原始色值的地方（加上 tokens/*.json）。组件只消费变量。 */
+
+:root,
+[data-uk-theme="lavender"] {
+  --uk-font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --uk-font-display: "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --uk-font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --uk-text-xs: 12px; --uk-text-sm: 13px; --uk-text-md: 14px; --uk-text-lg: 16px; --uk-text-xl: 18px;
+  --uk-text-2xl: 22px; --uk-text-3xl: 28px; --uk-text-4xl: 34px; --uk-text-5xl: 44px; --uk-text-6xl: 56px;
+  --uk-leading-tight: 1.15; --uk-leading-snug: 1.3; --uk-leading-normal: 1.5; --uk-leading-relaxed: 1.65;
+  --uk-weight-regular: 400; --uk-weight-medium: 500; --uk-weight-semibold: 600; --uk-weight-bold: 700;
+  --uk-space-1: 4px; --uk-space-2: 8px; --uk-space-3: 12px; --uk-space-4: 16px; --uk-space-5: 20px;
+  --uk-space-6: 24px; --uk-space-7: 28px; --uk-space-8: 32px; --uk-space-10: 40px; --uk-space-12: 48px;
+  --uk-space-14: 56px; --uk-space-16: 64px; --uk-space-20: 80px;
+  --uk-radius-xs: 8px; --uk-radius-sm: 12px; --uk-radius-md: 16px; --uk-radius-lg: 24px;
+  --uk-radius-xl: 28px; --uk-radius-2xl: 32px; --uk-radius-pill: 999px;
+  --uk-z-sticky: 20; --uk-z-dropdown: 40; --uk-z-overlay: 60; --uk-z-modal: 70; --uk-z-drawer: 80; --uk-z-toast: 90;
+  --uk-accent-ink: #241A3A;
+
+  color-scheme: light;
+  --uk-color-background: #EEEAFB;
+  --uk-color-surface: #FFFFFF;
+  --uk-color-surface-alt: #F7F5FE;
+  --uk-color-text: #17152B;
+  --uk-color-text-muted: #5F5B78;
+  --uk-color-primary: #5B4AD6;
+  --uk-color-on-primary: #FFFFFF;
+  --uk-color-border: #E1DBF5;
+  --uk-color-border-strong: #776F96;
+  --uk-color-success: #157A52;
+  --uk-color-warning: #8A5100;
+  --uk-color-danger: #B9382B;
+  --uk-color-info: #2F5FD0;
+  --uk-accent-pink: #FF8FD8; --uk-accent-mint: #9EE7C3; --uk-accent-peach: #FFB27A;
+  --uk-accent-yellow: #FFD166; --uk-accent-blue: #8AB8FF; --uk-accent-violet: #8C7BFF;
+  --uk-accent-coral: #FF8A7A; --uk-accent-cyan: #6FD6E8;
+
+  --uk-primary-soft: #EAE5FC; --uk-primary-softer: #F3F0FE; --uk-success-soft: #DDF5E9;
+  --uk-warning-soft: #FFF0D6; --uk-danger-soft: #FCE4E1; --uk-info-soft: #E4EDFF; --uk-neutral-soft: #F2F1F7;
+  --uk-border-subtle: #EFEBFA; --uk-primary-hover: #4C3CC4; --uk-focus-color: #5B4AD6;
+  --uk-focus-ring: 0 0 0 3px rgba(91,74,214,0.28);
+  --uk-header-dark-bg: #1A162E; --uk-header-dark-text: #FFFFFF; --uk-header-dark-muted: #C5BEDF;
+  --uk-gradient-primary: linear-gradient(135deg, #5B4AD6 0%, #7B5CFF 55%, #9D7BFF 100%);
+  --uk-gradient-hero: linear-gradient(125deg, #5B4AD6 0%, #7A5CFF 42%, #A984FF 72%, #FF9BDC 100%);
+  --uk-gradient-hero-2: linear-gradient(150deg, #FFD1EC 0%, #E6D8FF 48%, #C9D8FF 100%);
+  --uk-gradient-violet: linear-gradient(140deg, #6A4CFF 0%, #9B7BFF 55%, #D6BEFF 100%);
+  --uk-gradient-blue: linear-gradient(140deg, #4D7DFF 0%, #6E9BFF 55%, #B7D0FF 100%);
+  --uk-gradient-coral: linear-gradient(140deg, #FF7A6E 0%, #FF9D7E 55%, #FFD0A8 100%);
+  --uk-gradient-mint: linear-gradient(140deg, #2EBF96 0%, #6EDDBD 55%, #D4F8EA 100%);
+  --uk-gradient-yellow: linear-gradient(140deg, #F2A93B 0%, #FFCC5C 55%, #FFE7B0 100%);
+  --uk-gradient-pink: linear-gradient(140deg, #F56BC1 0%, #FF93D8 55%, #FFD4F0 100%);
+  --uk-gradient-dark: linear-gradient(140deg, #211B3A 0%, #3A2C68 60%, #5A469E 100%);
+  --uk-gradient-upgrade: linear-gradient(140deg, #241D46 0%, #43318A 52%, #6C4FE0 100%);
+  --uk-card-bg: #FFFFFF; --uk-radius-card: 26px; --uk-radius-control: 14px;
+  --uk-shadow-sm: 0 8px 24px -18px rgba(58,42,130,0.30);
+  --uk-shadow-md: 0 20px 48px -28px rgba(58,42,130,0.34);
+  --uk-shadow-lg: 0 32px 76px -36px rgba(58,42,130,0.40);
+  --uk-shadow-card: 0 16px 40px -26px rgba(64,48,140,0.30);
+  --uk-shadow-card-hover: 0 26px 56px -28px rgba(64,48,140,0.40);
+  --uk-shadow-overlay: 0 28px 72px -24px rgba(24,18,52,0.42);
+  --uk-page-pattern: none;
+  --uk-card-border: 1px solid rgba(225,219,245,0.72);
+  --uk-hover-lift: -3px;
+  --uk-font-display-weight: 700;
+  --uk-illustration-opacity: 1;
+  --uk-on-dark: #FFFFFF;
+}
+
+[data-uk-theme="playful"] {
+  color-scheme: light;
+  --uk-color-background: #F6F1FF;
+  --uk-color-surface: #FFFFFF;
+  --uk-color-surface-alt: #FBF8FF;
+  --uk-color-text: #14121F;
+  --uk-color-text-muted: #5D5776;
+  --uk-color-primary: #5546E0;
+  --uk-color-on-primary: #FFFFFF;
+  --uk-color-border: #E8E1FA;
+  --uk-color-border-strong: #776F96;
+  --uk-color-success: #157A52;
+  --uk-color-warning: #8A5100;
+  --uk-color-danger: #B9382B;
+  --uk-color-info: #2F5FD0;
+  --uk-accent-pink: #FF7AD9; --uk-accent-mint: #7BE0C3; --uk-accent-peach: #FFA56B;
+  --uk-accent-yellow: #FFD166; --uk-accent-blue: #7FB2FF; --uk-accent-violet: #8A6CFF;
+  --uk-accent-coral: #FF8A73; --uk-accent-cyan: #67D8EA;
+
+  --uk-primary-soft: #ECE8FD; --uk-primary-softer: #F4F1FE; --uk-success-soft: #DDF5E9;
+  --uk-warning-soft: #FFF0D6; --uk-danger-soft: #FCE4E1; --uk-info-soft: #E4EDFF; --uk-neutral-soft: #F3F0F9;
+  --uk-border-subtle: #F0ECFA; --uk-primary-hover: #4738CC; --uk-focus-color: #5546E0;
+  --uk-focus-ring: 0 0 0 3px rgba(85,70,224,0.30);
+  --uk-header-dark-bg: #161320; --uk-header-dark-text: #FFFFFF; --uk-header-dark-muted: #B9B2D2;
+  --uk-gradient-primary: linear-gradient(135deg, #5546E0 0%, #7A5DFF 55%, #A78BFF 100%);
+  --uk-gradient-hero: linear-gradient(125deg, #5B49E8 0%, #8C62FF 40%, #FF7AD9 78%, #FFD166 100%);
+  --uk-gradient-hero-2: linear-gradient(150deg, #FFE0F5 0%, #E7D9FF 50%, #FFF0C2 100%);
+  --uk-gradient-violet: linear-gradient(140deg, #5B45F0 0%, #906EFF 55%, #D9C6FF 100%);
+  --uk-gradient-blue: linear-gradient(140deg, #3E7BFF 0%, #70A6FF 55%, #C5DEFF 100%);
+  --uk-gradient-coral: linear-gradient(140deg, #FF6F7C 0%, #FF9B72 55%, #FFD47E 100%);
+  --uk-gradient-mint: linear-gradient(140deg, #18B894 0%, #67DCC2 55%, #D6F8EE 100%);
+  --uk-gradient-yellow: linear-gradient(140deg, #F1A72F 0%, #FFD166 55%, #FFF0B8 100%);
+  --uk-gradient-pink: linear-gradient(140deg, #F25DC4 0%, #FF86DB 55%, #FFD2F1 100%);
+  --uk-gradient-dark: linear-gradient(140deg, #171321 0%, #2E2550 60%, #56409F 100%);
+  --uk-gradient-upgrade: linear-gradient(140deg, #1D1830 0%, #43307E 50%, #7653E8 100%);
+  --uk-card-bg: #FFFFFF; --uk-radius-card: 30px; --uk-radius-control: 16px;
+  --uk-shadow-sm: 0 10px 26px -18px rgba(46,30,110,0.32);
+  --uk-shadow-md: 0 20px 46px -24px rgba(46,30,110,0.38);
+  --uk-shadow-lg: 0 34px 78px -34px rgba(46,30,110,0.44);
+  --uk-shadow-card: 0 16px 0 -6px rgba(85,70,224,0.08), 0 22px 44px -28px rgba(46,30,110,0.34);
+  --uk-shadow-card-hover: 0 18px 0 -6px rgba(85,70,224,0.10), 0 30px 56px -28px rgba(46,30,110,0.42);
+  --uk-shadow-overlay: 0 30px 76px -24px rgba(12,9,26,0.50);
+  --uk-page-pattern: radial-gradient(circle at 1px 1px, rgba(85,70,224,0.11) 1px, transparent 1.2px);
+  --uk-card-border: 1px solid rgba(232,225,250,0.85);
+  --uk-hover-lift: -4px;
+  --uk-font-display-weight: 800;
+  --uk-illustration-opacity: 1;
+  --uk-on-dark: #FFFFFF;
+}
+
+[data-uk-theme="saas-blue"] {
+  color-scheme: light;
+  --uk-color-background: #F4F7FC;
+  --uk-color-surface: #FFFFFF;
+  --uk-color-surface-alt: #EEF4FF;
+  --uk-color-text: #10213A;
+  --uk-color-text-muted: #52617B;
+  --uk-color-primary: #1A5FE0;
+  --uk-color-on-primary: #FFFFFF;
+  --uk-color-border: #DDE8F7;
+  --uk-color-border-strong: #627590;
+  --uk-color-success: #157A52;
+  --uk-color-warning: #8A5100;
+  --uk-color-danger: #B9382B;
+  --uk-color-info: #1A5FE0;
+  --uk-accent-pink: #F58BC4; --uk-accent-mint: #63D6B2; --uk-accent-peach: #FFAE7A;
+  --uk-accent-yellow: #F6C453; --uk-accent-blue: #5A9BFF; --uk-accent-violet: #7C4DFF;
+  --uk-accent-coral: #F26B5E; --uk-accent-cyan: #38C6DA;
+
+  --uk-primary-soft: #E6EEFD; --uk-primary-softer: #F0F5FE; --uk-success-soft: #DDF5E9;
+  --uk-warning-soft: #FFF0D6; --uk-danger-soft: #FCE4E1; --uk-info-soft: #E4EDFF; --uk-neutral-soft: #F0F3F8;
+  --uk-border-subtle: #EAF1FA; --uk-primary-hover: #1552C7; --uk-focus-color: #1A5FE0;
+  --uk-focus-ring: 0 0 0 3px rgba(26,95,224,0.28);
+  --uk-header-dark-bg: #10213A; --uk-header-dark-text: #FFFFFF; --uk-header-dark-muted: #AFC0DA;
+  --uk-gradient-primary: linear-gradient(135deg, #1A5FE0 0%, #3B82F6 58%, #6FB1FF 100%);
+  --uk-gradient-hero: linear-gradient(125deg, #1A5FE0 0%, #3F88FF 42%, #6FC5FF 76%, #9BE7F5 100%);
+  --uk-gradient-hero-2: linear-gradient(150deg, #DDEBFF 0%, #E9F5FF 55%, #DDF8FB 100%);
+  --uk-gradient-violet: linear-gradient(140deg, #6A3FE8 0%, #8D64FF 55%, #C6B4FF 100%);
+  --uk-gradient-blue: linear-gradient(140deg, #1A5FE0 0%, #3F86FF 55%, #9BC6FF 100%);
+  --uk-gradient-coral: linear-gradient(140deg, #F05C52 0%, #FF8A6B 55%, #FFC39C 100%);
+  --uk-gradient-mint: linear-gradient(140deg, #19B393 0%, #4BD6BA 55%, #B8F2E6 100%);
+  --uk-gradient-yellow: linear-gradient(140deg, #E9A62F 0%, #F7C655 55%, #FFE4A6 100%);
+  --uk-gradient-pink: linear-gradient(140deg, #E55BB2 0%, #F58BCB 55%, #FFD1EA 100%);
+  --uk-gradient-dark: linear-gradient(140deg, #0F2039 0%, #1D3D6E 60%, #2C63B8 100%);
+  --uk-gradient-upgrade: linear-gradient(140deg, #10213A 0%, #1D4380 55%, #2F72E8 100%);
+  --uk-card-bg: #FFFFFF; --uk-radius-card: 20px; --uk-radius-control: 12px;
+  --uk-shadow-sm: 0 6px 18px -14px rgba(20,50,100,0.26);
+  --uk-shadow-md: 0 14px 34px -22px rgba(20,50,100,0.28);
+  --uk-shadow-lg: 0 26px 60px -32px rgba(20,50,100,0.32);
+  --uk-shadow-card: 0 10px 28px -22px rgba(22,56,112,0.26);
+  --uk-shadow-card-hover: 0 18px 40px -24px rgba(22,56,112,0.32);
+  --uk-shadow-overlay: 0 26px 68px -24px rgba(8,24,50,0.38);
+  --uk-page-pattern: linear-gradient(180deg, rgba(26,95,224,0.04), transparent 320px);
+  --uk-card-border: 1px solid rgba(221,232,247,0.9);
+  --uk-hover-lift: -2px;
+  --uk-font-display-weight: 700;
+  --uk-illustration-opacity: 1;
+  --uk-on-dark: #FFFFFF;
+}

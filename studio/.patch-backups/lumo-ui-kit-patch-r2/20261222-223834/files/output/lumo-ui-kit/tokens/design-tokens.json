@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "name": "Lumo UI Kit",
+    "version": "1.0.0",
+    "default_theme": "lavender",
+    "themes": [
+      "lavender",
+      "playful",
+      "saas-blue"
+    ],
+    "accessibility": "WCAG 2.2 AA",
+    "layers": [
+      "palette",
+      "semantic",
+      "component"
+    ]
+  },
+  "color": {
+    "palette": {
+      "lavender": {
+        "50": "#F7F5FE",
+        "100": "#EEEAFB",
+        "200": "#E1DBF5",
+        "400": "#8C7BFF",
+        "500": "#6C5CE0",
+        "600": "#5B4AD6",
+        "700": "#4636B4",
+        "900": "#17152B"
+      },
+      "playful": {
+        "50": "#FBF8FF",
+        "100": "#F6F1FF",
+        "200": "#E8E1FA",
+        "400": "#8A6CFF",
+        "500": "#6B59EC",
+        "600": "#5546E0",
+        "700": "#4033B8",
+        "900": "#14121F"
+      },
+      "saas": {
+        "50": "#EEF4FF",
+        "100": "#DDE8F7",
+        "400": "#5A9BFF",
+        "500": "#2F78EC",
+        "600": "#1A5FE0",
+        "700": "#1448AD",
+        "900": "#10213A"
+      },
+      "neutrals": {
+        "0": "#FFFFFF",
+        "25": "#FCFCFE",
+        "100": "#F4F5F9",
+        "300": "#CBD0DC",
+        "500": "#7A8195",
+        "700": "#3D4254",
+        "900": "#14131F"
+      },
+      "accents": {
+        "pink": "#FF8FD8",
+        "mint": "#9EE7C3",
+        "peach": "#FFB27A",
+        "yellow": "#FFD166",
+        "blue": "#8AB8FF",
+        "violet": "#8C7BFF",
+        "coral": "#FF8A7A",
+        "cyan": "#6FD6E8"
+      }
+    },
+    "semantic": {
+      "background": "#EEEAFB",
+      "surface": "#FFFFFF",
+      "surface-alt": "#F7F5FE",
+      "text": "#17152B",
+      "text-muted": "#5F5B78",
+      "primary": "#5B4AD6",
+      "on-primary": "#FFFFFF",
+      "border": "#E1DBF5",
+      "border-strong": "#776F96",
+      "success": "#157A52",
+      "warning": "#8A5100",
+      "danger": "#B9382B",
+      "info": "#2F5FD0"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "Segoe UI Variable, Segoe UI, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, Noto Sans SC, system-ui, sans-serif",
+      "display": "Segoe UI Variable Display, Segoe UI, PingFang SC, Microsoft YaHei UI, Microsoft YaHei, system-ui, sans-serif",
+      "mono": "Cascadia Code, JetBrains Mono, Consolas, monospace"
+    },
+    "fontSize": {
+      "xs": "12px",
+      "sm": "13px",
+      "md": "14px",
+      "lg": "16px",
+      "xl": "18px",
+      "2xl": "22px",
+      "3xl": "28px",
+      "4xl": "34px",
+      "5xl": "44px",
+      "6xl": "56px"
+    },
+    "fontWeight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "heavy": 800
+    },
+    "lineHeight": {
+      "tight": 1.15,
+      "snug": 1.3,
+      "normal": 1.5,
+      "relaxed": 1.65
+    },
+    "letterSpacing": {
+      "tight": "-0.02em",
+      "snug": "-0.01em",
+      "normal": "0",
+      "wide": "0.04em"
+    }
+  },
+  "spacing": {
+    "0": "0",
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "7": "28px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "14": "56px",
+    "16": "64px",
+    "20": "80px"
+  },
+  "radius": {
+    "xs": "8px",
+    "sm": "12px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "28px",
+    "2xl": "32px",
+    "card": "26px",
+    "control": "14px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "sm": "0 8px 24px -16px rgba(52,40,120,0.28)",
+    "md": "0 18px 44px -24px rgba(52,40,120,0.34)",
+    "lg": "0 30px 70px -32px rgba(52,40,120,0.38)",
+    "overlay": "0 24px 64px -24px rgba(22,17,48,0.38)"
+  },
+  "grid": {
+    "container": "1440px",
+    "columns": 12,
+    "gap": "20px",
+    "breakpoints": {
+      "sm": "480px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "2xl": "1536px"
+    }
+  },
+  "icon": {
+    "size": {
+      "sm": 16,
+      "md": 20,
+      "lg": 24,
+      "xl": 32
+    },
+    "strokeWidth": 1.8,
+    "lineCap": "round",
+    "lineJoin": "round"
+  },
+  "motion": {
+    "token_ref": "tokens/motion-tokens.json",
+    "duration": {
+      "instant": "80ms",
+      "fast": "140ms",
+      "normal": "200ms",
+      "slow": "320ms",
+      "page": "420ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "enter": "cubic-bezier(0, 0, 0.2, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "spring": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    }
+  },
+  "zIndex": {
+    "base": 1,
+    "sticky": 20,
+    "dropdown": 40,
+    "overlay": 60,
+    "modal": 70,
+    "drawer": 80,
+    "toast": 90
+  }
+}

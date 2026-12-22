@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "stages": {
+    "entry": {
+      "status": "done",
+      "evidence": [
+        ".starwork/requirements-input-r2-fused.md"
+      ],
+      "at": "2026-12-22T16:02:59+00:00"
+    },
+    "requirements_intake": {
+      "status": "done",
+      "evidence": [
+        ".starwork/requirements.json"
+      ],
+      "at": "2026-12-22T16:03:00+00:00"
+    },
+    "requirements_completion": {
+      "status": "done",
+      "evidence": [
+        ".starwork/requirements-input-r2.md"
+      ],
+      "at": "2026-12-22T16:03:01+00:00"
+    },
+    "requirements_confirm": {
+      "status": "done",
+      "evidence": [
+        ".starwork/requirements-confirm-request.json"
+      ],
+      "at": "2026-12-22T16:03:01+00:00"
+    },
+    "preflight": {
+      "status": "done",
+      "evidence": [
+        ".starwork/trace.jsonl"
+      ],
+      "at": "2026-12-22T16:03:02+00:00"
+    },
+    "plan": {
+      "status": "done",
+      "evidence": [
+        ".starwork/rmp-r2/run/prompt.json"
+      ],
+      "at": "2026-12-22T16:03:03+00:00"
+    },
+    "design": {
+      "status": "done",
+      "evidence": [
+        "output/lumo-ui-kit/docs/design-system/foundations.md"
+      ],
+      "at": "2026-12-22T16:03:04+00:00"
+    },
+    "build": {
+      "status": "done",
+      "evidence": [
+        "output/lumo-ui-kit/dist/lib/lumo-ui-kit.js"
+      ],
+      "at": "2026-12-22T16:03:04+00:00"
+    },
+    "verify": {
+      "status": "done",
+      "evidence": [
+        "output/lumo-ui-kit-patch-r2/evidence/r2-r2-verify.json"
+      ],
+      "at": "2026-12-22T16:03:05+00:00"
+    },
+    "independent_review": {
+      "status": "done",
+      "evidence": [
+        "output/lumo-ui-kit/docs/reviews/independent-review.md"
+      ],
+      "at": "2026-12-22T16:03:06+00:00"
+    },
+    "adlc": {
+      "status": "done",
+      "evidence": [
+        ".starwork/flywheel.jsonl"
+      ],
+      "at": "2026-12-22T16:03:07+00:00"
+    },
+    "traceability": {
+      "status": "done",
+      "evidence": [
+        ".starwork/traceability.json"
+      ],
+      "at": "2026-12-22T16:03:07+00:00"
+    },
+    "completion": {
+      "status": "done",
+      "evidence": [
+        ".starwork/completion.json"
+      ],
+      "at": "2026-12-22T16:03:08+00:00"
+    },
+    "archive": {
+      "status": "done",
+      "evidence": [
+        "output/lumo-ui-kit/docs/handoff.md"
+      ],
+      "at": "2026-12-22T16:03:09+00:00"
+    }
+  },
+  "created_at": "2026-12-22T10:22:47+00:00"
+}

@@ -1,0 +1,592 @@
+{
+  "name": "lumo-ui-kit-patch-r2",
+  "version": "1.1.0",
+  "base_version": "1.0.0",
+  "created_at": "2026-12-22T14:16:49+00:00",
+  "description": "Lumo UI Kit 第 2 轮修复补丁包：常规修复 + 补丁包融合模式（交付物直接修复 + 可回滚补丁包）",
+  "root_layout": "目标路径相对工作区根目录：output/lumo-ui-kit/... 与 templates/、prompts/、scripts/",
+  "deliverable": "output/lumo-ui-kit",
+  "counts": {
+    "modified": 46,
+    "added": 2,
+    "total": 48
+  },
+  "files": [
+    {
+      "path": "output/lumo-ui-kit/tokens/design-tokens.json",
+      "action": "modify",
+      "baseline_sha256": "5c26142f86db7f178d80eba3d34a74e31d3a35183a20b4216cb28f02938a2b1d",
+      "baseline_bytes": 4693,
+      "patch": "files/output/lumo-ui-kit/tokens/design-tokens.json",
+      "bytes": 6790,
+      "sha256": "0975705e3a4249960c5e0f66a91d3b012267b9c760aa3ebf4afdd4f3c1787026"
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/themes/lavender.json",
+      "action": "modify",
+      "baseline_sha256": "99f978bfaa7375c08f42eeaa111b99ec4a946f83689381d6881ab110ab0a7b25",
+      "baseline_bytes": 1015,
+      "patch": "files/output/lumo-ui-kit/tokens/themes/lavender.json",
+      "bytes": 1756,
+      "sha256": "14af21d02902c521051efa6df5bd5f806d9044c5e4272a4b4c1106f521c08be7"
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/themes/playful.json",
+      "action": "modify",
+      "baseline_sha256": "d43be76339bb0da19da60465debd83b9c60a3804122fe300354aa9c629c7ab25",
+      "baseline_bytes": 1017,
+      "patch": "files/output/lumo-ui-kit/tokens/themes/playful.json",
+      "bytes": 1758,
+      "sha256": "68385a98ce31f5585744031ffad1df6a0fc4dc8b8b06db722a2b211e14f04086"
+    },
+    {
+      "path": "output/lumo-ui-kit/tokens/themes/saas-blue.json",
+      "action": "modify",
+      "baseline_sha256": "f0179cd12b86b1bd8febbe2003251414d85a1852a3579b858f849d8aab01f8b0",
+      "baseline_bytes": 1021,
+      "patch": "files/output/lumo-ui-kit/tokens/themes/saas-blue.json",
+      "bytes": 1762,
+      "sha256": "44d604636a2458f9581b3929001f2d19a2c17b17c467549dd890dd8c8c68b337"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/foundations/theme.css",
+      "action": "modify",
+      "baseline_sha256": "ffc3de8518b24013d5b73bdd404c09cf7b54162b9fcf2807042effe3860a7f9f",
+      "baseline_bytes": 10066,
+      "patch": "files/output/lumo-ui-kit/src/foundations/theme.css",
+      "bytes": 15768,
+      "sha256": "efff208a21b3b04f027c7617117da0e3d1978867d1fdf002cc5176925653900e"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/utils/theme.ts",
+      "action": "modify",
+      "baseline_sha256": "76cc206f31f9062d80fd8617070f50f4fc4af4c0bbb0e9fef83801006c0e37d6",
+      "baseline_bytes": 2699,
+      "patch": "files/output/lumo-ui-kit/src/utils/theme.ts",
+      "bytes": 4964,
+      "sha256": "9a7e34f0b7b822238007b05cdaeef340478ad4904f21fc7bdd8c74c748e822f3"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/shared/notifications.ts",
+      "action": "add",
+      "baseline_sha256": null,
+      "baseline_bytes": 0,
+      "patch": "files/output/lumo-ui-kit/examples/shared/notifications.ts",
+      "bytes": 8927,
+      "sha256": "dfe180ace1d42304ff99bee6241d3b185c4cc93b29aa1c33bb884a7c149e2e6d"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-avatar.ts",
+      "action": "modify",
+      "baseline_sha256": "730d226ca3db0c0012471b19cba195caf06f060f3fbfe575a53c43652fb2413e",
+      "baseline_bytes": 6050,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-avatar.ts",
+      "bytes": 6038,
+      "sha256": "e01ad6cbd6fc25e8c181ac1247cee6237c1e558ed973cd76d74c77a0bb1c8c37"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-badge.ts",
+      "action": "modify",
+      "baseline_sha256": "d8dac462f731a3b833e0d09ce126d6086c6298b694daad06c5c13f0ac35db01d",
+      "baseline_bytes": 5990,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-badge.ts",
+      "bytes": 6001,
+      "sha256": "df01947d8147466094db57ad34f411935dc073a9730a68327b10451dd128775a"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-course-card.ts",
+      "action": "modify",
+      "baseline_sha256": "d802883dc63cda189f68ab3b2ae00af3c5ce689cef4cf252d1e61ca51aed5556",
+      "baseline_bytes": 8866,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-course-card.ts",
+      "bytes": 8854,
+      "sha256": "a9814901bad27e20190639bdaaa3b6007977856facaf3e2c1d4dd7f8edb6807d"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-tooltip.ts",
+      "action": "modify",
+      "baseline_sha256": "2af01eaca220ed2b853f474d9b7f8aa890266f4d17444d35a03371cbf49fd60e",
+      "baseline_bytes": 5963,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-tooltip.ts",
+      "bytes": 7601,
+      "sha256": "895b9a11dc5ba2bcb2e9c8a1058eefd84bc0ee5d479640f841ce92636b7ea32a"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-upgrade-card.ts",
+      "action": "modify",
+      "baseline_sha256": "05bda0c6e01259dad89d2ea7c69019bb063da66123b171912e2ae189e7539881",
+      "baseline_bytes": 6860,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-upgrade-card.ts",
+      "bytes": 6818,
+      "sha256": "f2ac65cc78a7942aa04a87c4c5695d2a474b04fb2b63c4004f01162dabc89a65"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/course-activity/index.html",
+      "action": "modify",
+      "baseline_sha256": "75d4794c684307357a67ad6fd5cecebb9eaf735aa551243ab4d7129ddfe21d20",
+      "baseline_bytes": 17548,
+      "patch": "files/output/lumo-ui-kit/examples/course-activity/index.html",
+      "bytes": 17710,
+      "sha256": "ddca581ce6c51f00a77e7792c5cac9bb277310f69cd3e51e41c5db310c6d8f9f"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/course-activity/main.ts",
+      "action": "modify",
+      "baseline_sha256": "4ed276917d7292c0482c5299e573186f6f3e6ff1c60c4e9cc1368e5e11bf8e76",
+      "baseline_bytes": 19930,
+      "patch": "files/output/lumo-ui-kit/examples/course-activity/main.ts",
+      "bytes": 20833,
+      "sha256": "cd5c355fadf40bda298abd1ee06802ccc942d3097df1cf1e4e4ed4e0acd88aca"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/course-activity/styles.css",
+      "action": "modify",
+      "baseline_sha256": "9393f75ace841f9df38c0be72080429c94d124a3361943c747e9de6c3b8c6140",
+      "baseline_bytes": 6713,
+      "patch": "files/output/lumo-ui-kit/examples/course-activity/styles.css",
+      "bytes": 6939,
+      "sha256": "6998d20f38792c3bd2058cf21e7f6222197f6f0f3a9e3e151a36ddce6c1f5936"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-home/index.html",
+      "action": "modify",
+      "baseline_sha256": "43d9c63cdbb0a3ebc44900d413f41e096762ae589f84652542bc396c3448897b",
+      "baseline_bytes": 21147,
+      "patch": "files/output/lumo-ui-kit/examples/learning-home/index.html",
+      "bytes": 21268,
+      "sha256": "60694e85b26ef447bfe7ef10fdeb3a160b772db955fbf91039a2b45a5f82fecd"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-home/main.ts",
+      "action": "modify",
+      "baseline_sha256": "c4570f26cc66d3429f013e6e1ab0023536c20d158a691a80e2e4c6faafd123ea",
+      "baseline_bytes": 11867,
+      "patch": "files/output/lumo-ui-kit/examples/learning-home/main.ts",
+      "bytes": 12241,
+      "sha256": "d08d2c56f86ad18bb3ab379d7310cba5aa222864532d1471b35ce376c4f8f1d6"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-home/styles.css",
+      "action": "modify",
+      "baseline_sha256": "22642ac71a7a8ca17429217eb6fb87340729ab0cff4ee75e49da0942533b0240",
+      "baseline_bytes": 14420,
+      "patch": "files/output/lumo-ui-kit/examples/learning-home/styles.css",
+      "bytes": 14572,
+      "sha256": "11284b54d0c6eb968ab18aae351659496beb942724021bb5715366d42fd552d1"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-plan/index.html",
+      "action": "modify",
+      "baseline_sha256": "c8e234305044ee44c0ed0abf16346d9d0dc4c49a67cc04f6f49523fe0dc34084",
+      "baseline_bytes": 19827,
+      "patch": "files/output/lumo-ui-kit/examples/learning-plan/index.html",
+      "bytes": 20006,
+      "sha256": "d853d94a52c6987d71e6fbe044df80f876a060c9c5ffd921ccd360adf8b386c9"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-plan/main.ts",
+      "action": "modify",
+      "baseline_sha256": "20621b3da5d76ac1c78ba0ef560b86bf2a7ec82f76a44a38130ee2ed9fcbeb09",
+      "baseline_bytes": 13389,
+      "patch": "files/output/lumo-ui-kit/examples/learning-plan/main.ts",
+      "bytes": 14055,
+      "sha256": "dfddff7fbb6e5046e35f0199c64663178da10604b56fb30ba175c0c6c851e90e"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/learning-plan/styles.css",
+      "action": "modify",
+      "baseline_sha256": "5aea99c9a297ad9b74e8c51597e211eecc912795dd378aa1c297faefbb7ffda7",
+      "baseline_bytes": 16732,
+      "patch": "files/output/lumo-ui-kit/examples/learning-plan/styles.css",
+      "bytes": 16906,
+      "sha256": "d77ae1e08120784cd97078e851e2cac532e2d441e3a38b2786200b7c1b99b182"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/project-dashboard/index.html",
+      "action": "modify",
+      "baseline_sha256": "ab626bb5026081a5406ffdfcb26aaa6927c31dca5022d51a2ccf389ca72debc6",
+      "baseline_bytes": 18165,
+      "patch": "files/output/lumo-ui-kit/examples/project-dashboard/index.html",
+      "bytes": 18340,
+      "sha256": "5bfd178453fc90c7c33e06445b245feeb81c227072e6f5dde18df8077d6aaca5"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/project-dashboard/main.ts",
+      "action": "modify",
+      "baseline_sha256": "c023759b59aa599cdb008c9e153c5c06c15909e2d6e0cb727efcfb56dffcd6c6",
+      "baseline_bytes": 13301,
+      "patch": "files/output/lumo-ui-kit/examples/project-dashboard/main.ts",
+      "bytes": 13948,
+      "sha256": "3bef6f7b02ff3c68bfbe7dc19d114aaa342bbf35a08fd33b04b30139ce88d852"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/shared/base.css",
+      "action": "modify",
+      "baseline_sha256": "8e2ee8e3641d19f6303a708961ee8c392b4ca84174b6e97fae05cf85425a67e7",
+      "baseline_bytes": 4633,
+      "patch": "files/output/lumo-ui-kit/examples/shared/base.css",
+      "bytes": 7929,
+      "sha256": "7e94d41a974dfb0f41b7c44acff1ec31be3223dcd2b56c593c5737d02be68909"
+    },
+    {
+      "path": "output/lumo-ui-kit/examples/shared/preview.ts",
+      "action": "modify",
+      "baseline_sha256": "22abf922d1be7269d25f63670e1b81f71e4a3293682a835b1b82c4c1190d5576",
+      "baseline_bytes": 11011,
+      "patch": "files/output/lumo-ui-kit/examples/shared/preview.ts",
+      "bytes": 12687,
+      "sha256": "d33fe80de63b4b65c084a1964839ddc27e060b5164e67cf960400a6b983cb815"
+    },
+    {
+      "path": "output/lumo-ui-kit/index.html",
+      "action": "modify",
+      "baseline_sha256": "cbb5416be5d07a67d3df3f554e46b45c091d6a48ee3eafb320eb7980e0c62128",
+      "baseline_bytes": 25063,
+      "patch": "files/output/lumo-ui-kit/index.html",
+      "bytes": 25714,
+      "sha256": "c0e13983210994541c790b42572530adf083cbd8577a3b91c5a69f7e6a0ecb37"
+    },
+    {
+      "path": "output/lumo-ui-kit/site/main.ts",
+      "action": "modify",
+      "baseline_sha256": "5eb029707bb4eb9b3ba3f0d7c71c995584671e89a194019e0da98c17dca1d80b",
+      "baseline_bytes": 6998,
+      "patch": "files/output/lumo-ui-kit/site/main.ts",
+      "bytes": 7976,
+      "sha256": "e2612c64803f4efb3dab84915f121249560467632504e1e622a8ca65c9491b05"
+    },
+    {
+      "path": "output/lumo-ui-kit/site/styles.css",
+      "action": "modify",
+      "baseline_sha256": "3be2527c636c8df525da5cb510415a04b910c3be4d9b5dd4e17e279f128793d2",
+      "baseline_bytes": 25888,
+      "patch": "files/output/lumo-ui-kit/site/styles.css",
+      "bytes": 27271,
+      "sha256": "90aae0c847beb0a16b49d21fcea2556d4258e50bef6337b059b55d767b24b3a1"
+    },
+    {
+      "path": "output/lumo-ui-kit/CHANGELOG.md",
+      "action": "modify",
+      "baseline_sha256": "3a660666f722028c921388b8daf104d796ed43b56f3cdf223aa6594ed754b8c0",
+      "baseline_bytes": 5815,
+      "patch": "files/output/lumo-ui-kit/CHANGELOG.md",
+      "bytes": 7788,
+      "sha256": "f36aa85778083abfd36b8fe5d39841a68f260fedff87d028882c318037c62162"
+    },
+    {
+      "path": "output/lumo-ui-kit/README.md",
+      "action": "modify",
+      "baseline_sha256": "1088a1c0602dcf783e8ae36e2fa1d34dafa170eda333efa705cc37e85861b20d",
+      "baseline_bytes": 12280,
+      "patch": "files/output/lumo-ui-kit/README.md",
+      "bytes": 12616,
+      "sha256": "b9f481f3bf3bcccdde9d601a5b05ef506b50abd24d84576cda8d6ca22126f974"
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/design-system/foundations.md",
+      "action": "modify",
+      "baseline_sha256": "247f106d03d505fec67e969bc28630594e7cd166c8e844647da8d3fda88b2382",
+      "baseline_bytes": 6573,
+      "patch": "files/output/lumo-ui-kit/docs/design-system/foundations.md",
+      "bytes": 7363,
+      "sha256": "6d1e57010b202fdc9beb100f7600afe01370ea7cae8e7d5809c42f739fc80a4e"
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/design-system/theme-spec.md",
+      "action": "modify",
+      "baseline_sha256": "9d8f642cfa0435357eaffb54264645f38a8c4446123fc95434e2a04739373107",
+      "baseline_bytes": 5889,
+      "patch": "files/output/lumo-ui-kit/docs/design-system/theme-spec.md",
+      "bytes": 8678,
+      "sha256": "46fab8e434e5a865f27693c9adda53246c5acd74d24b3bbc8a5fb273e7493332"
+    },
+    {
+      "path": "output/lumo-ui-kit/package.json",
+      "action": "modify",
+      "baseline_sha256": "e422203aca39b06f50ba6480be94dc5469e4dc45e3fa262fac0595ec239fc400",
+      "baseline_bytes": 2009,
+      "patch": "files/output/lumo-ui-kit/package.json",
+      "bytes": 2081,
+      "sha256": "703443195be92e7750c911329b0c5e789556fbd32d1b08ec9201f7bd1e5c3d43"
+    },
+    {
+      "path": "output/lumo-ui-kit/scripts/check_local.py",
+      "action": "modify",
+      "baseline_sha256": "ff48dfc9bcf0cf605df97313365f5922ed1938f3e45918837e5d3e15e11f2aba",
+      "baseline_bytes": 7320,
+      "patch": "files/output/lumo-ui-kit/scripts/check_local.py",
+      "bytes": 10336,
+      "sha256": "c127d18483edaf61d22169515564675ab509d08e1c14753f49b41a639937ad8a"
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/unit/tokens.test.ts",
+      "action": "modify",
+      "baseline_sha256": "b469549629ba5b678fe562e7694f302e35c4b789eb964d787bba626a635e98de",
+      "baseline_bytes": 3037,
+      "patch": "files/output/lumo-ui-kit/tests/unit/tokens.test.ts",
+      "bytes": 4832,
+      "sha256": "5756e89434e6a7fe22b58f0cbe5c039bab8d01b8cb71a949507812ce4e54e044"
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/verify-r2.mjs",
+      "action": "add",
+      "baseline_sha256": null,
+      "baseline_bytes": 0,
+      "patch": "files/output/lumo-ui-kit/tests/verify-r2.mjs",
+      "bytes": 18400,
+      "sha256": "93f42d90229d6510df327f8d6d1cd06a29d1a51be6f0a695b7e44cca62f55edc"
+    },
+    {
+      "path": "prompts/design-system.md",
+      "action": "modify",
+      "baseline_sha256": "7c103c9f3a7212dd888cb84aa908de6016f03723ff29d4ae40ca68bb3b8e45f1",
+      "baseline_bytes": 2275,
+      "patch": "files/prompts/design-system.md",
+      "bytes": 3071,
+      "sha256": "7436082d04a8241c4d2da3cfa96e3c6960137e1636d83400ffa66ebce3ac89ac"
+    },
+    {
+      "path": "prompts/visual-qa.md",
+      "action": "modify",
+      "baseline_sha256": "98398bb745d29f7a036ef2a6c83f061e0fedccd121d7a011076d5477717d62c7",
+      "baseline_bytes": 2022,
+      "patch": "files/prompts/visual-qa.md",
+      "bytes": 2373,
+      "sha256": "6348e05a34480f2496c49c1543f26a4a2dff9883d044e0d2ec7ce4c07d045df3"
+    },
+    {
+      "path": "scripts/check_tokens.py",
+      "action": "modify",
+      "baseline_sha256": "1c2270df26f8e0981a89665fd5cd4b0189f302669ea247601df5c1b5f190e228",
+      "baseline_bytes": 6601,
+      "patch": "files/scripts/check_tokens.py",
+      "bytes": 8678,
+      "sha256": "3b4a9d1d0700689518b91ffeb30b4eefc9ddfa86c5cc2a5b4270d1df7bcffb23"
+    },
+    {
+      "path": "templates/theme-spec.md",
+      "action": "modify",
+      "baseline_sha256": "c0c3e1c83eaeb1c43ddb072c272dbe00fb123db800683cd2147e0fdfa5e8285a",
+      "baseline_bytes": 784,
+      "patch": "files/templates/theme-spec.md",
+      "bytes": 1872,
+      "sha256": "db7db429d59415314ade1b82bbf6bad623cea9789b54ab9c0eef32d100804403"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-button.ts",
+      "action": "modify",
+      "baseline_sha256": "7aed3a08923cd5f1b081876d980baf05c36da2e4cb45c0c14a3a38122351d632",
+      "baseline_bytes": 6757,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-button.ts",
+      "bytes": 6765,
+      "sha256": "fd298b2d509e8011a84c8b2d81da211ad4bfdfd2bd194bbf66f56d31755105fe"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-icon-button.ts",
+      "action": "modify",
+      "baseline_sha256": "b9af30b07b3a8a9bba3845eaf856c6f98566d50d3e2177526b11222e86070581",
+      "baseline_bytes": 4704,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-icon-button.ts",
+      "bytes": 4712,
+      "sha256": "8629f8675df27dae4bb9cb3f6e8aef00151bada54e7ad1820c759aa0d8340432"
+    },
+    {
+      "path": "output/lumo-ui-kit/src/components/uk-schedule-timeline.ts",
+      "action": "modify",
+      "baseline_sha256": "4c1aa5e9bb1bbefbdf6310c3e6e76d1e4328852d979a48a8d50e6bb3622142a0",
+      "baseline_bytes": 14773,
+      "patch": "files/output/lumo-ui-kit/src/components/uk-schedule-timeline.ts",
+      "bytes": 14781,
+      "sha256": "ab79867c432084656f620e73c844f60743eec40e5fd6d4cf4d7857ba112b8138"
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/visual/run-screenshots.mjs",
+      "action": "modify",
+      "baseline_sha256": "03dbbc3c29ae32a03b5d32cebde38e5c601021af10d60027e38bc302ffcf2d67",
+      "baseline_bytes": 6337,
+      "patch": "files/output/lumo-ui-kit/tests/visual/run-screenshots.mjs",
+      "bytes": 7395,
+      "sha256": "85fb16af6092f7832deebea865cb13c8401f6bc9a86f91664f276bdba7e74c53"
+    },
+    {
+      "path": "output/lumo-ui-kit/tests/a11y/run-axe.mjs",
+      "action": "modify",
+      "baseline_sha256": "c7bac0cd8608cd3f186aca9e05b2ba8705a48c149e1f1d319318464127d654b9",
+      "baseline_bytes": 5029,
+      "patch": "files/output/lumo-ui-kit/tests/a11y/run-axe.mjs",
+      "bytes": 5766,
+      "sha256": "79a0e8bbb401727e48b3370ab2cfcc5868aab12a0caab605629e892ee411680e"
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/qa/visual-qa.md",
+      "action": "modify",
+      "baseline_sha256": "9b25ed501a087f70bfdef510aa9d2a431db24b1c1b3453107c80f5e57c84b29b",
+      "baseline_bytes": 12386,
+      "patch": "files/output/lumo-ui-kit/docs/qa/visual-qa.md",
+      "bytes": 17292,
+      "sha256": "5c2a35719db45b5b1e63c40d4617d914a771e3a27c8202a43c139a7f3dcb0cac"
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/qa/accessibility-report.md",
+      "action": "modify",
+      "baseline_sha256": "0648f40d4df8afabb750c9ecc9317905bfea0445f121ca92b62c05b16afdd288",
+      "baseline_bytes": 8459,
+      "patch": "files/output/lumo-ui-kit/docs/qa/accessibility-report.md",
+      "bytes": 10466,
+      "sha256": "6e0847703cc1b6a0bc326da1b6f92941bb2d94fa029559771881b65af7cb70b0"
+    },
+    {
+      "path": "output/lumo-ui-kit/docs/reviews/independent-review.md",
+      "action": "modify",
+      "baseline_sha256": "e998ee15560d98bf553ede17ffaded921b781e65880e08570f969e510118df0e",
+      "baseline_bytes": 7693,
+      "patch": "files/output/lumo-ui-kit/docs/reviews/independent-review.md",
+      "bytes": 13086,
+      "sha256": "17025526155354d06abb2137db1be9d183089b3bbbabb9035c5d34a4d9cfc52a"
+    }
+  ],
+  "apply_order": [
+    "output/lumo-ui-kit/tokens/design-tokens.json",
+    "output/lumo-ui-kit/tokens/themes/lavender.json",
+    "output/lumo-ui-kit/tokens/themes/playful.json",
+    "output/lumo-ui-kit/tokens/themes/saas-blue.json",
+    "output/lumo-ui-kit/src/foundations/theme.css",
+    "output/lumo-ui-kit/src/utils/theme.ts",
+    "output/lumo-ui-kit/examples/shared/notifications.ts",
+    "output/lumo-ui-kit/src/components/uk-avatar.ts",
+    "output/lumo-ui-kit/src/components/uk-badge.ts",
+    "output/lumo-ui-kit/src/components/uk-course-card.ts",
+    "output/lumo-ui-kit/src/components/uk-tooltip.ts",
+    "output/lumo-ui-kit/src/components/uk-upgrade-card.ts",
+    "output/lumo-ui-kit/examples/course-activity/index.html",
+    "output/lumo-ui-kit/examples/course-activity/main.ts",
+    "output/lumo-ui-kit/examples/course-activity/styles.css",
+    "output/lumo-ui-kit/examples/learning-home/index.html",
+    "output/lumo-ui-kit/examples/learning-home/main.ts",
+    "output/lumo-ui-kit/examples/learning-home/styles.css",
+    "output/lumo-ui-kit/examples/learning-plan/index.html",
+    "output/lumo-ui-kit/examples/learning-plan/main.ts",
+    "output/lumo-ui-kit/examples/learning-plan/styles.css",
+    "output/lumo-ui-kit/examples/project-dashboard/index.html",
+    "output/lumo-ui-kit/examples/project-dashboard/main.ts",
+    "output/lumo-ui-kit/examples/shared/base.css",
+    "output/lumo-ui-kit/examples/shared/preview.ts",
+    "output/lumo-ui-kit/index.html",
+    "output/lumo-ui-kit/site/main.ts",
+    "output/lumo-ui-kit/site/styles.css",
+    "output/lumo-ui-kit/CHANGELOG.md",
+    "output/lumo-ui-kit/README.md",
+    "output/lumo-ui-kit/docs/design-system/foundations.md",
+    "output/lumo-ui-kit/docs/design-system/theme-spec.md",
+    "output/lumo-ui-kit/package.json",
+    "output/lumo-ui-kit/scripts/check_local.py",
+    "output/lumo-ui-kit/tests/unit/tokens.test.ts",
+    "output/lumo-ui-kit/tests/verify-r2.mjs",
+    "prompts/design-system.md",
+    "prompts/visual-qa.md",
+    "scripts/check_tokens.py",
+    "templates/theme-spec.md",
+    "output/lumo-ui-kit/src/components/uk-button.ts",
+    "output/lumo-ui-kit/src/components/uk-icon-button.ts",
+    "output/lumo-ui-kit/src/components/uk-schedule-timeline.ts",
+    "output/lumo-ui-kit/tests/visual/run-screenshots.mjs",
+    "output/lumo-ui-kit/tests/a11y/run-axe.mjs",
+    "output/lumo-ui-kit/docs/qa/visual-qa.md",
+    "output/lumo-ui-kit/docs/qa/accessibility-report.md",
+    "output/lumo-ui-kit/docs/reviews/independent-review.md"
+  ],
+  "rollback": {
+    "strategy": "apply.py 在写入前把受影响目标复制到 <root>/.patch-backups/lumo-ui-kit-patch-r2/<UTC 时间戳>/files/ 并写 backup.json；写入失败自动回滚；可运行 python apply.py --rollback latest 手动回滚，恢复后逐一校验 baseline sha256。",
+    "backup_root": ".patch-backups/lumo-ui-kit-patch-r2",
+    "added_files_removed_on_rollback": [
+      "output/lumo-ui-kit/examples/shared/notifications.ts",
+      "output/lumo-ui-kit/tests/verify-r2.mjs"
+    ]
+  },
+  "requirements": {
+    "R2-1 主页组件演示区间距失衡（列流布局消除空洞 + 20px token 间距）": [
+      "output/lumo-ui-kit/site/styles.css"
+    ],
+    "R2-2 看板右上角通知 A+B（tooltip 视口夹紧 + 通知面板：未读/全部已读/删除/新增/Esc/外部关闭/焦点返回，全示例铃铛一致）": [
+      "output/lumo-ui-kit/examples/course-activity/index.html",
+      "output/lumo-ui-kit/examples/course-activity/main.ts",
+      "output/lumo-ui-kit/examples/learning-home/index.html",
+      "output/lumo-ui-kit/examples/learning-home/main.ts",
+      "output/lumo-ui-kit/examples/learning-plan/index.html",
+      "output/lumo-ui-kit/examples/learning-plan/main.ts",
+      "output/lumo-ui-kit/examples/project-dashboard/index.html",
+      "output/lumo-ui-kit/examples/project-dashboard/main.ts",
+      "output/lumo-ui-kit/examples/shared/base.css",
+      "output/lumo-ui-kit/src/components/uk-tooltip.ts",
+      "output/lumo-ui-kit/examples/shared/notifications.ts"
+    ],
+    "R2-3 课程首页下方四张卡片贴边（补 20px token 间距）": [
+      "output/lumo-ui-kit/examples/learning-home/index.html",
+      "output/lumo-ui-kit/examples/learning-home/styles.css"
+    ],
+    "R2-4 课程活动右栏间隙过大（进度卡拉伸对齐 + 20px 间距）": [
+      "output/lumo-ui-kit/examples/course-activity/styles.css"
+    ],
+    "R2-5 明暗模式（三主题 × 明暗 6 套 Token、亮/暗/跟随系统三态、持久化、文档站与预览器切换）": [
+      "output/lumo-ui-kit/examples/shared/preview.ts",
+      "output/lumo-ui-kit/index.html",
+      "output/lumo-ui-kit/site/main.ts",
+      "output/lumo-ui-kit/src/foundations/theme.css",
+      "output/lumo-ui-kit/src/utils/theme.ts",
+      "output/lumo-ui-kit/tests/unit/tokens.test.ts",
+      "output/lumo-ui-kit/tokens/design-tokens.json",
+      "output/lumo-ui-kit/tokens/themes/lavender.json",
+      "output/lumo-ui-kit/tokens/themes/playful.json",
+      "output/lumo-ui-kit/tokens/themes/saas-blue.json",
+      "output/lumo-ui-kit/tests/verify-r2.mjs"
+    ],
+    "R2-6 类推修复（--uk-on-dark、header-dark-bg 误用、暗色阴影/半透明/底纹、4 倍间距 token、文档站演示卡间距与悬浮阴影）": [
+      "output/lumo-ui-kit/CHANGELOG.md",
+      "output/lumo-ui-kit/docs/design-system/foundations.md",
+      "output/lumo-ui-kit/docs/design-system/theme-spec.md",
+      "output/lumo-ui-kit/examples/learning-home/styles.css",
+      "output/lumo-ui-kit/examples/learning-plan/styles.css",
+      "output/lumo-ui-kit/README.md",
+      "output/lumo-ui-kit/site/styles.css",
+      "output/lumo-ui-kit/src/components/uk-avatar.ts",
+      "output/lumo-ui-kit/src/components/uk-badge.ts",
+      "output/lumo-ui-kit/src/components/uk-course-card.ts",
+      "output/lumo-ui-kit/src/components/uk-upgrade-card.ts",
+      "output/lumo-ui-kit/src/foundations/theme.css"
+    ],
+    "R2-7 工作区规则回写（明暗与 4 倍间距规则、6 套 Token 校验）": [
+      "output/lumo-ui-kit/scripts/check_local.py",
+      "output/lumo-ui-kit/tests/unit/tokens.test.ts",
+      "templates/theme-spec.md",
+      "prompts/design-system.md",
+      "prompts/visual-qa.md",
+      "scripts/check_tokens.py"
+    ],
+    "R2-8 补丁包自包含（manifest / apply.py / verify.py / README / rollback / RMP 产物 / 证据）": [
+      "manifest.json",
+      "apply.py",
+      "verify.py",
+      "README.md",
+      "rollback.md",
+      "rmp/",
+      "evidence/"
+    ]
+  },
+  "checks": [
+    "build: npm run build",
+    "unit: npm run test:unit",
+    "local: python scripts/check_local.py",
+    "browser: node tests/browser/run-tests.mjs",
+    "r2: node tests/verify-r2.mjs (spacing 20px / notifications 1280-1024-760 / 6 combos AA / mode toggle / tooltip clamp)",
+    "full: axe + dock-overlap + screenshots"
+  ],
+  "rmp": {
+    "p0": "rmp/p0.json",
+    "prompt": "rmp/prompt.json",
+    "criteria": "rmp/criteria.json",
+    "output_spec": "rmp/output-spec.json",
+    "runcard": "rmp/runcard.md",
+    "ledger": "rmp/ledger.jsonl",
+    "requirements_baseline": "rmp/requirements-baseline.md"
+  }
+}

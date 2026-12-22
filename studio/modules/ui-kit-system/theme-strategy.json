@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "name": "ui-kit-theme-strategy",
+  "default_theme": "lavender",
+  "principle": "组件与 Token 同源；主题只覆盖语义层（颜色、阴影、动效气质、插画倾向），不复制组件实现。",
+  "themes": [
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "use_when": [
+        "学习平台",
+        "项目协作面板",
+        "需要安静友好氛围的桌面端"
+      ],
+      "visual": {
+        "radius_scale": "soft",
+        "shadow_scale": "soft",
+        "density": "comfortable",
+        "illustration": "细线插画 + 紫蓝点缀"
+      },
+      "motion_tone": "轻柔、短促、低弹性",
+      "seed_overrides": {
+        "background": "#EEEAFB",
+        "primary": "#5B4AD6",
+        "border-strong": "#8F87AD"
+      },
+      "do": [
+        "白色大圆角卡片叠在浅紫底上",
+        "紫色主按钮与胶囊标签",
+        "粉/薄荷绿仅用于状态与分类"
+      ],
+      "dont": [
+        "不要把所有卡片都做成紫色",
+        "不要用高饱和色大面积铺底"
+      ]
+    },
+    {
+      "id": "playful",
+      "name": "Playful",
+      "use_when": [
+        "学习计划",
+        "激励与成长型产品",
+        "需要更强个性与节奏感"
+      ],
+      "visual": {
+        "radius_scale": "round",
+        "shadow_scale": "medium",
+        "density": "comfortable",
+        "illustration": "贴纸、连接线、手绘符号、3D 渐变块"
+      },
+      "motion_tone": "更有弹性、允许 stagger 与轻量 spring",
+      "seed_overrides": {
+        "background": "#F6F1FF",
+        "primary": "#5B4BE8",
+        "border-strong": "#8A82A8"
+      },
+      "do": [
+        "黑色顶栏与白色内容区形成对比",
+        "用贴纸/连接线组织学习路径",
+        "功能色块区分课程/任务/事件类型"
+      ],
+      "dont": [
+        "不要让所有元素同时弹跳",
+        "不要让装饰遮挡主操作"
+      ]
+    },
+    {
+      "id": "saas-blue",
+      "name": "SaaS Blue",
+      "use_when": [
+        "课程运营后台",
+        "团队效率 SaaS",
+        "需要清晰数据排期与专业感"
+      ],
+      "visual": {
+        "radius_scale": "soft",
+        "shadow_scale": "subtle",
+        "density": "compact",
+        "illustration": "扁平图标 + 渐变课程卡"
+      },
+      "motion_tone": "克制、线性、快速",
+      "seed_overrides": {
+        "background": "#F4F7FC",
+        "primary": "#1A5FE0",
+        "border-strong": "#7C8FAD"
+      },
+      "do": [
+        "蓝白为主，渐变只用于强调卡",
+        "进度环/时间网格使用统一线宽",
+        "信息密度高于 Lavender 主题"
+      ],
+      "dont": [
+        "不要用过多装饰插画",
+        "不要让渐变影响文字对比度"
+      ]
+    }
+  ],
+  "switch_behavior": "切换主题只更新语义 CSS Custom Properties；不重建组件；过渡 200ms，reduced-motion 下瞬时切换。",
+  "contrast_policy": "所有主题的文本/背景组合必须通过 WCAG 2.2 AA；种子色只是起点，最终 Token 必须用脚本校验。"
+}

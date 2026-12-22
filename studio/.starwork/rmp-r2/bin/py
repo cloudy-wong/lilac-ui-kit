@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+# 统一 Python 入口（POSIX sh）。所有候选来自环境变量或标准位置，不含写死路径。
+#
+# 解析顺序：
+#   1. $RMP_PYTHON                 显式指定，优先级最高
+#   2. $DSH_PYTHON                 宿主注入时使用
+#   3. $DSH_HOME 或 $HOME/.dsh 下的 dsh-runtimes/*/dependencies/python/*
+#   4. PATH 上的 python3 / python
+#
+# 平台：
+#   Linux / macOS / Windows(MSYS bash)  ./bin/py
+#   Termux                              sh bin/py    （Android 没有 /usr/bin/env）
+#   Windows cmd / PowerShell            bin\py.cmd
+
+set -u
+
+# 1–2 环境变量
+for candidate in "${RMP_PYTHON:-}" "${DSH_PYTHON:-}"; do
+  [ -n "$candidate" ] || continue
+  if [ -x "$candidate" ]; then exec "$candidate" "$@"; fi
+done
+
+# 3 DSH 内置运行时：从 DSH_HOME / HOME 推导
+for root in "${DSH_HOME:-}" "${HOME:-}/.dsh"; do
+  [ -n "$root" ] || continue
+  [ -d "$root" ] || continue
+  for candidate in \
+    "$root"/dsh-runtimes/*/dependencies/python/python.exe \
+    "$root"/dsh-runtimes/*/dependencies/python/python \
+    "$root"/dsh-runtimes/*/dependencies/python/bin/python3 \
+    "$root"/dsh-runtimes/*/dependencies/python/bin/python
+  do
+    if [ -x "$candidate" ]; then exec "$candidate" "$@"; fi
+  done
+done
+
+# 4 PATH
+for candidate in python3 python; do
+  if command -v "$candidate" >/dev/null 2>&1; then exec "$candidate" "$@"; fi
+done
+
+printf '%s\n' "找不到 Python。请设置 RMP_PYTHON=/path/to/python 后重试。" >&2
+exit 127

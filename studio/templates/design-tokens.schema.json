@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui-kit-studio/design-tokens.schema.json",
+  "title": "UI Kit Studio Design Tokens",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "color",
+    "typography",
+    "spacing",
+    "radius",
+    "shadow",
+    "grid",
+    "icon",
+    "motion"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "semantic"
+      ],
+      "properties": {
+        "palette": {
+          "type": "object"
+        },
+        "semantic": {
+          "type": "object",
+          "required": [
+            "background",
+            "surface",
+            "surface-alt",
+            "text",
+            "text-muted",
+            "primary",
+            "on-primary",
+            "border",
+            "border-strong",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": [
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "lineHeight"
+      ],
+      "properties": {
+        "fontFamily": {
+          "type": "object"
+        },
+        "fontSize": {
+          "type": "object"
+        },
+        "fontWeight": {
+          "type": "object"
+        },
+        "lineHeight": {
+          "type": "object"
+        },
+        "letterSpacing": {
+          "type": "object"
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "minProperties": 4
+    },
+    "radius": {
+      "type": "object",
+      "required": [
+        "sm",
+        "md",
+        "lg",
+        "pill"
+      ]
+    },
+    "shadow": {
+      "type": "object",
+      "required": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "motion": {
+      "type": "object",
+      "required": [
+        "duration",
+        "easing"
+      ]
+    },
+    "themes": {
+      "type": "object",
+      "properties": {
+        "lavender": {
+          "$ref": "#/$defs/theme"
+        },
+        "playful": {
+          "$ref": "#/$defs/theme"
+        },
+        "saas-blue": {
+          "$ref": "#/$defs/theme"
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": [
+        "container",
+        "columns",
+        "breakpoints"
+      ]
+    },
+    "icon": {
+      "type": "object",
+      "required": [
+        "size",
+        "strokeWidth"
+      ]
+    }
+  },
+  "$defs": {
+    "theme": {
+      "type": "object",
+      "required": [
+        "color"
+      ],
+      "properties": {
+        "color": {
+          "type": "object",
+          "required": [
+            "semantic"
+          ],
+          "properties": {
+            "semantic": {
+              "type": "object",
+              "required": [
+                "background",
+                "surface",
+                "surface-alt",
+                "text",
+                "text-muted",
+                "primary",
+                "on-primary",
+                "border",
+                "border-strong",
+                "success",
+                "warning",
+                "danger",
+                "info"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

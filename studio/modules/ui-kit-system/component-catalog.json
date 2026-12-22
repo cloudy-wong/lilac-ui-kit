@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0",
+  "name": "ui-kit-component-catalog",
+  "description": "UI Kit Studio 组件目录契约：组件实现必须覆盖所列状态、动效与无障碍要求。",
+  "tiers": {
+    "foundations": [
+      "color",
+      "typography",
+      "spacing",
+      "radius",
+      "elevation",
+      "grid",
+      "iconography",
+      "illustration-guidance",
+      "motion",
+      "accessibility"
+    ],
+    "primitives": [
+      {
+        "id": "uk-button",
+        "name": "Button",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "loading",
+          "selected"
+        ],
+        "motion": "hover-lift 120ms; press-scale 90ms; loading-crossfade 160ms",
+        "accessibility": "native button semantics; visible focus; Enter/Space; 44px target",
+        "notes": "支持 variant/size/tone/loading/icon-only；禁止只用颜色表达状态。"
+      },
+      {
+        "id": "uk-icon-button",
+        "name": "Icon Button",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "selected"
+        ],
+        "motion": "hover-tint 120ms; press-scale 90ms",
+        "accessibility": "必须有可访问名称；Tooltip 不得作为唯一标签",
+        "notes": "用于紧凑工具条与侧栏。"
+      },
+      {
+        "id": "uk-input",
+        "name": "Input",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "filled",
+          "invalid",
+          "readonly"
+        ],
+        "motion": "focus-ring 160ms; error-shake 180ms once",
+        "accessibility": "label 关联；aria-invalid；错误文本 aria-describedby",
+        "notes": "支持 prefix/suffix/clear。"
+      },
+      {
+        "id": "uk-textarea",
+        "name": "Textarea",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "filled",
+          "invalid",
+          "readonly"
+        ],
+        "motion": "focus-ring 160ms; auto-grow 120ms",
+        "accessibility": "label 关联；字符计数语义",
+        "notes": "自动增高不得导致布局跳动。"
+      },
+      {
+        "id": "uk-select",
+        "name": "Select",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "open",
+          "invalid"
+        ],
+        "motion": "menu-enter 160ms; option-highlight 80ms",
+        "accessibility": "listbox 键盘模型；typeahead；Esc 关闭",
+        "notes": "优先原生行为，可渐进增强。"
+      },
+      {
+        "id": "uk-checkbox",
+        "name": "Checkbox",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "checked",
+          "indeterminate",
+          "invalid"
+        ],
+        "motion": "check-draw 140ms; press-scale 90ms",
+        "accessibility": "原生 checkbox；Space 切换；indeterminate 语义",
+        "notes": "支持 group 与描述文本。"
+      },
+      {
+        "id": "uk-radio",
+        "name": "Radio",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "checked",
+          "invalid"
+        ],
+        "motion": "dot-scale 140ms",
+        "accessibility": "radiogroup 方向键；原生 radio",
+        "notes": "组内单一选中。"
+      },
+      {
+        "id": "uk-switch",
+        "name": "Switch",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "checked"
+        ],
+        "motion": "thumb-slide 160ms; track-tint 160ms",
+        "accessibility": "role=switch；aria-checked；Space/Enter",
+        "notes": "切换立即生效时使用。"
+      },
+      {
+        "id": "uk-badge",
+        "name": "Badge",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "info",
+          "success",
+          "warning",
+          "danger",
+          "neutral"
+        ],
+        "motion": "enter 120ms; pulse 1200ms 仅用于 live 状态",
+        "accessibility": "文本对比度；不单独依赖颜色",
+        "notes": "支持 dot 与 dismissible。"
+      },
+      {
+        "id": "uk-avatar",
+        "name": "Avatar",
+        "tier": "primitive",
+        "required_states": [
+          "image",
+          "initials",
+          "fallback",
+          "group"
+        ],
+        "motion": "image-fade 160ms",
+        "accessibility": "alt 或 aria-label；装饰头像 aria-hidden",
+        "notes": "头像堆叠显示 +N。"
+      },
+      {
+        "id": "uk-progress",
+        "name": "Progress",
+        "tier": "primitive",
+        "required_states": [
+          "determinate",
+          "indeterminate",
+          "success",
+          "warning"
+        ],
+        "motion": "value-change 240ms; indeterminate 1400ms loop",
+        "accessibility": "role=progressbar；aria-valuenow/min/max；reduced-motion 静态",
+        "notes": "数值变化不得触发布局重排。"
+      },
+      {
+        "id": "uk-progress-ring",
+        "name": "Progress Ring",
+        "tier": "primitive",
+        "required_states": [
+          "determinate",
+          "indeterminate",
+          "complete"
+        ],
+        "motion": "stroke-dashoffset 320ms; complete-pulse 240ms",
+        "accessibility": "同 progressbar 语义；可读百分比",
+        "notes": "用于学习进度与完成率。"
+      },
+      {
+        "id": "uk-tooltip",
+        "name": "Tooltip",
+        "tier": "primitive",
+        "required_states": [
+          "hidden",
+          "visible"
+        ],
+        "motion": "enter 120ms; exit 90ms",
+        "accessibility": "hover/focus 均可触发；Esc 关闭；不承载关键信息",
+        "notes": "延迟 300ms，触屏不依赖 hover。"
+      },
+      {
+        "id": "uk-dropdown",
+        "name": "Dropdown",
+        "tier": "primitive",
+        "required_states": [
+          "closed",
+          "open",
+          "focus-within"
+        ],
+        "motion": "menu-enter 140ms; item-highlight 80ms",
+        "accessibility": "menu 键盘模型；焦点归还触发元素",
+        "notes": "支持危险操作分组。"
+      },
+      {
+        "id": "uk-tabs",
+        "name": "Tabs",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "hover",
+          "selected",
+          "disabled"
+        ],
+        "motion": "indicator-slide 200ms; panel-fade 160ms",
+        "accessibility": "tablist/tab/tabpanel；左右方向键",
+        "notes": "选中指示器使用 transform。"
+      },
+      {
+        "id": "uk-segmented-control",
+        "name": "Segmented Control",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "selected",
+          "disabled"
+        ],
+        "motion": "thumb-slide 180ms",
+        "accessibility": "radiogroup 语义；方向键",
+        "notes": "用于视图切换与筛选。"
+      },
+      {
+        "id": "uk-breadcrumb",
+        "name": "Breadcrumb",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "current"
+        ],
+        "motion": "link-underline 120ms",
+        "accessibility": "nav aria-label；当前页 aria-current",
+        "notes": "长路径折叠。"
+      },
+      {
+        "id": "uk-pagination",
+        "name": "Pagination",
+        "tier": "primitive",
+        "required_states": [
+          "default",
+          "current",
+          "disabled"
+        ],
+        "motion": "page-press 90ms",
+        "accessibility": "nav aria-label；当前页 aria-current",
+        "notes": "支持紧凑模式。"
+      },
+      {
+        "id": "uk-skeleton",
+        "name": "Skeleton",
+        "tier": "primitive",
+        "required_states": [
+          "static",
+          "shimmer"
+        ],
+        "motion": "shimmer 1400ms loop; reduced-motion 静态",
+        "accessibility": "aria-busy；对屏幕阅读器隐藏装饰",
+        "notes": "不得无限闪烁。"
+      },
+      {
+        "id": "uk-toast",
+        "name": "Toast",
+        "tier": "primitive",
+        "required_states": [
+          "info",
+          "success",
+          "warning",
+          "danger",
+          "dismissed"
+        ],
+        "motion": "enter 200ms; exit 140ms; auto-dismiss pause on hover/focus",
+        "accessibility": "role=status/alert；可关闭；焦点不强制抢走",
+        "notes": "堆叠上限 3。"
+      },
+      {
+        "id": "uk-modal",
+        "name": "Modal",
+        "tier": "primitive",
+        "required_states": [
+          "closed",
+          "open",
+          "closing"
+        ],
+        "motion": "overlay-fade 160ms; panel-enter 200ms; exit 140ms",
+        "accessibility": "role=dialog aria-modal；焦点陷阱；Esc 关闭；归还焦点",
+        "notes": "移动端可退化为 drawer。"
+      },
+      {
+        "id": "uk-drawer",
+        "name": "Drawer",
+        "tier": "primitive",
+        "required_states": [
+          "closed",
+          "open",
+          "closing"
+        ],
+        "motion": "slide-enter 220ms; overlay-fade 160ms",
+        "accessibility": "同 dialog；焦点管理",
+        "notes": "支持 left/right/bottom。"
+      }
+    ],
+    "composites": [
+      {
+        "id": "uk-app-shell",
+        "name": "App Shell",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "collapsed-sidebar",
+          "mobile"
+        ],
+        "motion": "sidebar-collapse 200ms; content-fade 160ms",
+        "accessibility": "landmark 语义；跳转到主内容链接",
+        "notes": "承载 sidebar/topbar/main。"
+      },
+      {
+        "id": "uk-sidebar",
+        "name": "Sidebar",
+        "tier": "composite",
+        "required_states": [
+          "expanded",
+          "collapsed",
+          "mobile-open"
+        ],
+        "motion": "collapse 200ms; active-indicator 160ms",
+        "accessibility": "nav aria-label；当前项 aria-current",
+        "notes": "图标栏 + 可展开导航。"
+      },
+      {
+        "id": "uk-topbar",
+        "name": "Topbar",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "searching",
+          "menu-open"
+        ],
+        "motion": "search-expand 180ms",
+        "accessibility": "banner/header 语义；搜索可键盘操作",
+        "notes": "含搜索、通知、头像菜单。"
+      },
+      {
+        "id": "uk-card",
+        "name": "Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "interactive",
+          "selected",
+          "loading"
+        ],
+        "motion": "hover-lift 140ms; selected-ring 160ms",
+        "accessibility": "交互卡片使用 button/a；静态卡片不伪造焦点",
+        "notes": "圆角、阴影与内边距由 token 驱动。"
+      },
+      {
+        "id": "uk-stat-card",
+        "name": "Stat Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "loading",
+          "trend-up",
+          "trend-down"
+        ],
+        "motion": "number-count 320ms; trend-fade 160ms",
+        "accessibility": "数字可读；趋势不只靠颜色",
+        "notes": "用于总数/完成/待办。"
+      },
+      {
+        "id": "uk-progress-card",
+        "name": "Progress Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "complete",
+          "overdue"
+        ],
+        "motion": "bar-fill 280ms; complete-check 200ms",
+        "accessibility": "进度条语义；文本等价信息",
+        "notes": "含课程名、进度、操作。"
+      },
+      {
+        "id": "uk-course-card",
+        "name": "Course Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "hover",
+          "enrolled",
+          "locked",
+          "completed"
+        ],
+        "motion": "hover-lift 140ms; enroll-success 220ms",
+        "accessibility": "整卡可点击时提供单一可访问名称",
+        "notes": "含封面、标签、时长、价格/CTA。"
+      },
+      {
+        "id": "uk-task-item",
+        "name": "Task Item",
+        "tier": "composite",
+        "required_states": [
+          "pending",
+          "in-progress",
+          "done",
+          "overdue"
+        ],
+        "motion": "check-draw 160ms; row-fade 180ms",
+        "accessibility": "checkbox 语义；完成状态可读",
+        "notes": "含标题、时长、进度、截止日。"
+      },
+      {
+        "id": "uk-notification-item",
+        "name": "Notification Item",
+        "tier": "composite",
+        "required_states": [
+          "unread",
+          "read",
+          "dismissed"
+        ],
+        "motion": "unread-dot-fade 160ms; dismiss-collapse 180ms",
+        "accessibility": "未读状态文本/aria-label；可键盘关闭",
+        "notes": "支持分组与清空。"
+      },
+      {
+        "id": "uk-week-strip",
+        "name": "Week Strip",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "selected",
+          "today",
+          "disabled"
+        ],
+        "motion": "selection-slide 180ms",
+        "accessibility": "radiogroup 或 tablist 语义；方向键",
+        "notes": "日期、星期、选中态。"
+      },
+      {
+        "id": "uk-schedule-timeline",
+        "name": "Schedule Timeline",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "now-line",
+          "empty",
+          "loading"
+        ],
+        "motion": "now-line-pulse 1600ms 可选; block-enter 180ms",
+        "accessibility": "时间网格可读；事件有文本替代",
+        "notes": "支持日/周视图与冲突布局。"
+      },
+      {
+        "id": "uk-event-card",
+        "name": "Event Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "live",
+          "done",
+          "cancelled"
+        ],
+        "motion": "live-dot 1200ms; enter 160ms",
+        "accessibility": "时间、地点、操作可读",
+        "notes": "含 Webinar/Lesson/Task 类型。"
+      },
+      {
+        "id": "uk-assignment-card",
+        "name": "Assignment Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "high-priority",
+          "submitted",
+          "overdue"
+        ],
+        "motion": "hover-lift 140ms; submit-success 220ms",
+        "accessibility": "优先级不只靠颜色",
+        "notes": "含标签、标题、截止、负责人。"
+      },
+      {
+        "id": "uk-meeting-card",
+        "name": "Meeting Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "soon",
+          "past",
+          "cancelled"
+        ],
+        "motion": "enter 160ms; soon-pulse 1200ms",
+        "accessibility": "时间与操作可读",
+        "notes": "含参会人、时间、操作按钮。"
+      },
+      {
+        "id": "uk-upgrade-card",
+        "name": "Upgrade Card",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "featured"
+        ],
+        "motion": "illustration-float 3200ms 可选; hover-lift 140ms",
+        "accessibility": "CTA 可聚焦；装饰插画 aria-hidden",
+        "notes": "用于套餐升级与空状态引导。"
+      },
+      {
+        "id": "uk-data-table",
+        "name": "Data Table",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "loading",
+          "empty",
+          "sorted",
+          "selected"
+        ],
+        "motion": "row-enter 120ms; sort-indicator 120ms",
+        "accessibility": "table 语义；排序 aria-sort；行选择可键盘",
+        "notes": "支持紧凑/舒适密度。"
+      },
+      {
+        "id": "uk-filter-bar",
+        "name": "Filter Bar",
+        "tier": "composite",
+        "required_states": [
+          "default",
+          "active",
+          "expanded",
+          "loading"
+        ],
+        "motion": "chip-enter 140ms; panel-expand 180ms",
+        "accessibility": "筛选组有标签；清除筛选可键盘操作",
+        "notes": "含搜索、下拉、标签。"
+      },
+      {
+        "id": "uk-empty-state",
+        "name": "Empty State",
+        "tier": "composite",
+        "required_states": [
+          "no-data",
+          "no-results",
+          "error",
+          "permission"
+        ],
+        "motion": "illustration-fade 200ms; cta-fade 160ms",
+        "accessibility": "标题与说明可读；插画装饰隐藏",
+        "notes": "含主/次操作。"
+      }
+    ]
+  }
+}

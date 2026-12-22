@@ -1,0 +1,14 @@
+[PASS] files.required — 必需文件齐全（25 个）
+[PASS] tokens.sync — tokens.css 与 tokens.json 一致（12646 字节）
+[PASS] tokens.theme_coverage — 3 主题 × 2 模式均覆盖 38 个必需语义令牌
+[PASS] tokens.contrast_wcag — WCAG 对比度：186 组关键配色全部达标（文字 ≥ 4.5:1，控件边框 ≥ 3:1）
+[PASS] css.hardcoded_colors — 组件样式与内联样式中无写死颜色（仅 tokens.css 允许原始色值）
+[PASS] css.token_refs — 令牌引用全部有效（定义 173 个，局部可调变量 13 个）
+[PASS] css.class_usage — HTML 使用的 .uik-* 类均已在 CSS 中定义
+[PASS] html.links — 9 个页面相对链接 / 资源均可达，无外部网络依赖
+[PASS] html.icons — 图标 47 个，页面引用 253 处全部有效
+[PASS] html.a11y — 9 个页面通过基础可访问性检查（lang / viewport / 按钮名称 / 表单标签 / 唯一 id）
+[PASS] html.safe_script — 无内联事件属性与 eval
+[PASS] size.budget — 核心运行时（tokens + css + js）共 97.7 KB / 预算 250 KB
+
+SUMMARY: 12 passed, 0 failed

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "id": "playful",
+  "name": "Playful",
+  "default": false,
+  "intent": "更明亮的浅紫、黑色顶栏、贴纸与连接线、高饱和功能色，用于学习计划时间线与激励场景。",
+  "color": {
+    "semantic": {
+      "background": "#F6F1FF",
+      "surface": "#FFFFFF",
+      "surface-alt": "#FBF8FF",
+      "text": "#14121F",
+      "text-muted": "#5D5776",
+      "primary": "#5546E0",
+      "on-primary": "#FFFFFF",
+      "border": "#E8E1FA",
+      "border-strong": "#776F96",
+      "success": "#157A52",
+      "warning": "#8A5100",
+      "danger": "#B9382B",
+      "info": "#2F5FD0"
+    }
+  },
+  "accents": {
+    "pink": "#FF7AD9",
+    "mint": "#7BE0C3",
+    "peach": "#FFA56B",
+    "yellow": "#FFD166",
+    "blue": "#7FB2FF",
+    "violet": "#8A6CFF",
+    "coral": "#FF8A73",
+    "cyan": "#67D8EA"
+  },
+  "shape": {
+    "card_radius": 30,
+    "control_radius": 16
+  },
+  "density": "comfortable",
+  "motion_tone": "bouncy"
+}

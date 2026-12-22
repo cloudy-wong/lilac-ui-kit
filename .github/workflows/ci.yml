@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lilac:
+    name: Lilac UI Kit · 令牌与质量检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验令牌生成物
+        run: python tools/build_tokens.py --check
+      - name: 运行 12 项质量检查
+        run: python tools/check.py
+
+  studio:
+    name: UI Kit Studio · 自检 / 内置测试 / 领域检查
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 工作区自检
+        run: python bin/sw selfcheck
+      - name: 内置测试（需要 openssl）
+        run: python bin/sw tests
+      - name: 领域检查（契约 / Token / UX / 动效）
+        run: python scripts/run_checks.py --json
+
+  lumo:
+    name: Lumo UI Kit · 单元测试 / 构建 / 浏览器测试
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio/output/lumo-ui-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: studio/output/lumo-ui-kit/package-lock.json
+      - name: 安装依赖
+        run: npm ci
+      - name: 单元测试 + 构建 + 浏览器交互测试
+        run: npm test

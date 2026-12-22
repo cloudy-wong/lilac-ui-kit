@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN" data-uk-theme="saas-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumo 课程活动与排期示例：课程卡、学习进度环、周计划时间网格与活动数据表。" />
+  <title>课程活动 · Lumo</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <a class="uk-skip-link" href="#ca-main">跳到主要内容</a>
+  <uk-app-shell id="app" sidebar-width="224">
+    <uk-sidebar slot="sidebar" id="caSide" label="主导航" active="course-activity"
+      items='[{"id":"project-dashboard","label":"项目看板","icon":"grid","href":"../project-dashboard/index.html"},{"id":"learning-home","label":"课程首页","icon":"book","href":"../learning-home/index.html"},{"id":"learning-plan","label":"学习计划","icon":"calendar","href":"../learning-plan/index.html"},{"id":"course-activity","label":"课程活动","icon":"activity","href":"../course-activity/index.html"},{"id":"courses","label":"课程管理","icon":"layers","href":"#courses"},{"id":"learners","label":"学员进度","icon":"users","href":"#learners","badge":"12"},{"id":"settings","label":"设置","icon":"settings","href":"#settings"}]'>
+      <a slot="brand" class="brand" href="../../index.html" aria-label="Lumo 文档首页"><span class="brand-mark"><span data-icon="sparkles" data-size="21"></span></span><span>Lumo</span></a>
+      <div slot="footer" class="ca-profile"><uk-avatar name="周屿" size="sm" tone="2" status="online"></uk-avatar><div><strong>周屿</strong><span>课程运营 · 4 门课程</span></div></div>
+    </uk-sidebar>
+
+    <uk-topbar slot="topbar" title="课程活动" subtitle="2026 冬季学期 · 第 16 周" sticky>
+      <uk-input slot="search" id="caTopSearch" hide-label label="搜索活动、课程或负责人" placeholder="搜索活动、课程或负责人…" size="sm" clearable>
+        <span slot="prefix" class="icon-wrap" data-icon="search" data-size="17"></span>
+      </uk-input>
+      <uk-icon-button slot="actions" id="caNotif" label="通知，4 条未读" badge="4"><span data-icon="bell" data-size="20"></span></uk-icon-button>
+      <span slot="actions" class="top-avatar"><uk-avatar name="周屿" size="sm" tone="2" status="online"></uk-avatar></span>
+    </uk-topbar>
+
+    <div slot="mobile-nav" class="mobile-nav">
+      <a class="mobile-brand" href="../../index.html" aria-label="Lumo 文档首页"><span class="brand-mark"><span data-icon="sparkles" data-size="18"></span></span></a>
+      <a class="mobile-link" href="../project-dashboard/index.html">看板</a>
+      <a class="mobile-link" href="../learning-home/index.html">课程</a>
+      <a class="mobile-link" href="../learning-plan/index.html">计划</a>
+      <a class="mobile-link is-active" href="../course-activity/index.html" aria-current="page">活动</a>
+    </div>
+
+    <div class="page ca-page" id="ca-main" data-default-view>
+      <header class="ca-head">
+        <div>
+          <p class="uk-eyebrow ca-eyebrow">课程运营 · 12月22日 周二</p>
+          <h1 class="uk-h1">课程活动</h1>
+          <p class="uk-muted ca-sub">把课程、活动与排期放在同一张清晰的节奏表里。</p>
+        </div>
+        <div class="ca-head-actions">
+          <uk-button id="exportBtn" variant="secondary"><span slot="start" data-icon="download" data-size="16"></span>导出排期</uk-button>
+          <uk-button id="newActivityBtn" variant="primary"><span slot="start" data-icon="plus" data-size="17"></span>新建活动</uk-button>
+        </div>
+      </header>
+
+      <uk-filter-bar id="caFilter" placeholder="搜索活动、课程或负责人…" chips='[{"id":"live","label":"直播"},{"id":"workshop","label":"工作坊"},{"id":"lesson","label":"课程"},{"id":"task","label":"任务"}]' collapsible>
+        <uk-select id="courseFilter" label="按课程筛选" hide-label size="sm">
+          <option value="all" selected>全部课程</option>
+          <option value="product">产品设计冲刺</option>
+          <option value="data">数据故事</option>
+          <option value="research">用户研究实战</option>
+        </uk-select>
+      </uk-filter-bar>
+
+      <div class="ca-top-grid">
+        <div class="ca-courses" id="courseGrid">
+          <uk-course-card data-course-id="product" title="产品设计冲刺" category="进行中" duration="24 节 · 8 周" tone="violet" status="enrolled" progress="72" meta="已学 17 / 24 节 · 下周直播" aria-label="产品设计冲刺">
+            <span>从用户洞察到可测试原型，完成一次完整的产品设计冲刺。</span>
+            <uk-button slot="action" size="sm" variant="primary" data-course-action="产品设计冲刺">继续学习</uk-button>
+          </uk-course-card>
+          <uk-course-card data-course-id="data" title="数据故事" category="进行中" duration="18 节 · 6 周" tone="blue" status="enrolled" progress="45" meta="已学 8 / 18 节 · 周四点评">
+            <span>用可视化讲清数据背后的决策，让图表真正服务于观点。</span>
+            <uk-button slot="action" size="sm" variant="soft" data-course-action="数据故事">查看课程</uk-button>
+          </uk-course-card>
+          <uk-course-card data-course-id="research" title="用户研究实战" category="进行中" duration="12 节 · 4 周" tone="coral" status="enrolled" progress="20" meta="已学 2 / 12 节 · 周三演练">
+            <span>访谈、观察与洞察提炼，把模糊感受变成可验证的结论。</span>
+            <uk-button slot="action" size="sm" variant="soft" data-course-action="用户研究实战">继续学习</uk-button>
+          </uk-course-card>
+          <uk-course-card data-only="many" hidden data-course-id="story" title="叙事与表达" category="进行中" duration="10 节 · 4 周" tone="yellow" status="enrolled" progress="20" meta="已学 2 / 10 节">
+            <span>用三段式结构讲清项目背景、行动与结果。</span>
+            <uk-button slot="action" size="sm" variant="soft" data-course-action="叙事与表达">查看课程</uk-button>
+          </uk-course-card>
+          <uk-course-card data-only="many" hidden data-course-id="facilitation" title="工作坊引导" category="筹备中" duration="8 节 · 3 周" tone="mint" status="default" badge="即将开班" progress="0" meta="12月29日开课 · 已报名 36 人">
+            <span>从开场安全感到收束行动，设计一场有节奏的线上工作坊。</span>
+            <uk-button slot="action" size="sm" variant="soft" data-course-action="工作坊引导">查看大纲</uk-button>
+          </uk-course-card>
+          <uk-course-card data-only="long" hidden data-course-id="long" title="跨学科用户研究、信息架构与数据叙事综合实践专题课程（超长标题压力测试）" category="进行中" duration="40 节 · 16 周 · 预计还需 6 小时 40 分钟" tone="mint" status="enrolled" progress="62" meta="已学 25 / 40 节 · 超长内容状态示例">
+            <span>这是一个很长的课程说明，用于验证卡片在多行标题、长周期信息与较长描述同时出现时依然保持可读，不会撑破列宽或把操作按钮挤出可见区域。</span>
+            <uk-button slot="action" size="sm" variant="soft" data-course-action="跨学科综合实践">查看课程</uk-button>
+          </uk-course-card>
+          <uk-course-card data-only="many" hidden data-course-id="prototype" title="原型与可用性测试" category="筹备中" duration="7 节 · 3 周" tone="pink" status="default" badge="即将开班" progress="0" meta="1月5日开课 · 已报名 21 人">
+            <span>先测任务，再测喜好；用 5 位用户发现大多数可用性问题。</span>
+            <uk-button slot="action" size="sm" variant="soft" data-course-action="原型与可用性测试">查看大纲</uk-button>
+          </uk-course-card>
+        </div>
+
+        <div class="ca-top-side">
+          <uk-card class="ca-progress-card" padding="md" label="整体学习进度">
+            <div class="section-head"><div><p class="uk-eyebrow">OVERVIEW</p><h2 class="section-title">整体学习进度</h2></div><uk-badge tone="success" delta>本周 +6%</uk-badge></div>
+            <div class="ca-progress-main">
+              <uk-progress-ring value="72" max="100" size="md" tone="primary" sub="3 门进行中" label="整体学习完成率"></uk-progress-ring>
+              <div class="ca-legend">
+                <div class="legend-row"><span class="lg-dot violet" aria-hidden="true"></span><span class="lg-name">产品设计冲刺</span><strong>72%</strong></div>
+                <div class="legend-row"><span class="lg-dot blue" aria-hidden="true"></span><span class="lg-name">数据故事</span><strong>45%</strong></div>
+                <div class="legend-row"><span class="lg-dot coral" aria-hidden="true"></span><span class="lg-name">用户研究实战</span><strong>20%</strong></div>
+              </div>
+            </div>
+            <div class="ca-progress-foot"><span>本周新增完成 <strong>14</strong> 节</span><span class="dot-sep"></span><span>较上周 <strong class="good">+6%</strong></span></div>
+          </uk-card>
+        </div>
+      </div>
+
+      <div class="ca-lower-grid">
+        <uk-card class="ca-schedule-card" padding="md">
+          <uk-tabs id="caTabs" selected="0" label="课程活动视图">
+            <div data-tab-label="排期视图" data-tab-id="schedule">
+              <div class="ca-schedule-head">
+                <div><h2 class="section-title">本周排期</h2><p class="ca-range" id="caRangeText">12月21日 – 12月27日 · 共 9 场活动</p></div>
+                <div class="ca-tools">
+                  <uk-segmented-control id="viewToggle" value="week" label="排期视图">
+                    <button data-value="week" type="button">周</button>
+                    <button data-value="day" type="button">日</button>
+                  </uk-segmented-control>
+                  <uk-tooltip content="上一周"><uk-icon-button id="prevWeek" label="上一周" variant="outline" size="sm"><span data-icon="chevron-left" data-size="18"></span></uk-icon-button></uk-tooltip>
+                  <uk-tooltip content="下一周"><uk-icon-button id="nextWeek" label="下一周" variant="outline" size="sm"><span data-icon="chevron-right" data-size="18"></span></uk-icon-button></uk-tooltip>
+                </div>
+              </div>
+              <uk-week-strip id="caWeek" start="2026-12-21" selected="2026-12-22" today="2026-12-22" label="选择排期日期"></uk-week-strip>
+              <div class="timeline-wrap">
+                <uk-schedule-timeline id="caTimeline" view="week" start="2026-12-21" today="2026-12-22" selected-day="2026-12-22" now="13:20" start-hour="9" end-hour="18" label="本周课程活动排期" empty-text="没有符合筛选的活动，试试清除筛选。"></uk-schedule-timeline>
+              </div>
+              <div class="event-detail" id="eventDetail" hidden>
+                <span class="ed-ico" aria-hidden="true"><span data-icon="calendar" data-size="18"></span></span>
+                <div class="ed-copy"><strong id="edTitle"></strong><span id="edMeta"></span></div>
+                <div class="ed-actions"><uk-button id="edJoin" size="sm" variant="primary">加入日程</uk-button><uk-button id="edOpen" size="sm" variant="secondary">查看详情</uk-button></div>
+              </div>
+            </div>
+
+            <div data-tab-label="活动列表" data-tab-id="list">
+              <div class="table-head">
+                <div><h2 class="section-title">活动列表</h2><p class="ca-range">与上方筛选保持同步，可按活动名称或时间排序。</p></div>
+                <uk-badge tone="info" id="listCount">共 9 场</uk-badge>
+              </div>
+              <uk-data-table id="activityTable" caption="课程活动列表" density="compact" selectable empty-text="没有符合条件的活动，试试清除筛选。"></uk-data-table>
+              <div class="table-foot">
+                <span id="tableSummary">第 1–4 场，共 9 场</span>
+                <uk-pagination id="activityPager" page="1" total-pages="3" label="活动列表分页"></uk-pagination>
+              </div>
+            </div>
+          </uk-tabs>
+        </uk-card>
+
+        <aside class="ca-side" aria-label="即将开始与待处理">
+          <uk-meeting-card id="caMeeting" title="信息架构工作坊" time="今天 19:00–20:30" duration="90 分钟" location="线上 · 直播间 A" status="soon" attendees='["周屿","林夏","陈默","苏禾","顾言"]'>
+            <uk-button slot="action" id="meetingJoin" size="sm" variant="primary">加入日程</uk-button>
+          </uk-meeting-card>
+          <uk-assignment-card title="第 3 章测验：信息架构" course="产品设计冲刺" due="12月25日 23:59" priority="high" status="default" tone="测验" points="30 分钟 · 20 题">
+            <uk-button slot="action" size="sm" variant="soft" id="openAssignment">去完成</uk-button>
+          </uk-assignment-card>
+          <uk-upgrade-card compact tone="blue" eyebrow="LUMO TEAM" title="解锁团队学习洞察" description="查看跨课程完成率、周报与逾期提醒。" cta-label="了解团队版"></uk-upgrade-card>
+        </aside>
+      </div>
+    </div>
+
+    <div class="page ca-page" data-state-panel="loading" hidden aria-busy="true" aria-label="正在加载课程活动">
+      <div class="ca-sk-head"><uk-skeleton variant="title" width="220px" label="正在加载课程活动"></uk-skeleton><uk-skeleton variant="title" width="320px"></uk-skeleton></div>
+      <uk-skeleton variant="row" lines="2"></uk-skeleton>
+      <div class="ca-sk-top"><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="card"></uk-skeleton></div>
+      <div class="ca-sk-lower"><uk-skeleton variant="card"></uk-skeleton><uk-skeleton variant="card"></uk-skeleton></div>
+    </div>
+    <div class="page ca-page" data-state-panel="empty" hidden>
+      <div class="state-panel-wrap"><uk-empty-state variant="no-data" title="本周还没有活动" description="先安排第一场课程活动吧，直播、工作坊或测验都可以放进同一张排期表。" primary-label="新建活动" secondary-label="查看课程库"></uk-empty-state></div>
+    </div>
+    <div class="page ca-page" data-state-panel="error" hidden>
+      <div class="state-panel-wrap"><uk-empty-state variant="error" title="数据没有加载出来" description="可能是网络短暂波动，你的课程与活动排期都还在。" primary-label="重新加载" secondary-label="返回工作台"></uk-empty-state></div>
+    </div>
+    <div class="page ca-page" data-state-panel="no-permission" hidden>
+      <div class="state-panel-wrap"><uk-empty-state variant="permission" title="你没有查看运营数据的权限" description="课程活动排期仅对课程运营与项目负责人开放，可以返回工作台或联系管理员。" primary-label="返回工作台" secondary-label="申请权限"></uk-empty-state></div>
+    </div>
+  </uk-app-shell>
+
+  <uk-modal id="activityModal" title="新建课程活动" size="md" close-label="关闭新建活动对话框">
+    <form class="form-grid" id="activityForm" novalidate>
+      <uk-input id="activityTitle" label="活动标题" placeholder="例如：直播：访谈问题怎么问" helper="用一句话说明这场活动能帮学员解决什么" maxlength="60" required clearable></uk-input>
+      <div class="form-grid two">
+        <uk-select id="activityCourse" label="所属课程">
+          <option value="product" selected>产品设计冲刺</option>
+          <option value="data">数据故事</option>
+          <option value="research">用户研究实战</option>
+        </uk-select>
+        <uk-select id="activityType" label="活动类型">
+          <option value="live" selected>直播</option>
+          <option value="workshop">工作坊</option>
+          <option value="lesson">课程</option>
+          <option value="task">任务 / 测验</option>
+        </uk-select>
+      </div>
+      <div class="form-grid three">
+        <uk-input id="activityDate" label="日期" type="date" value="2026-12-23" helper="默认安排在本周三"></uk-input>
+        <uk-input id="activityStart" label="开始时间" type="time" value="10:00" helper="24 小时制"></uk-input>
+        <uk-select id="activityDuration" label="时长">
+          <option value="45">45 分钟</option>
+          <option value="60" selected>60 分钟</option>
+          <option value="90">90 分钟</option>
+          <option value="120">120 分钟</option>
+        </uk-select>
+      </div>
+      <uk-input id="activityLocation" label="地点 / 形式" placeholder="例如：线上 · 直播间 A" value="线上 · 直播间 A" maxlength="40" clearable></uk-input>
+      <p class="form-note">保存后会立即出现在本周排期网格与活动列表中，并同步更新活动数量。</p>
+    </form>
+    <uk-button slot="footer" variant="ghost" id="cancelActivity">取消</uk-button>
+    <uk-button slot="footer" variant="primary" id="saveActivity">创建活动</uk-button>
+  </uk-modal>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

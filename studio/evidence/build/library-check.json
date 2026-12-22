@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "total_bytes": 1264152,
+  "limit_bytes": 10737418240,
+  "over_limit": false,
+  "scope": "entire-root",
+  "entries": 1,
+  "issues": []
+}

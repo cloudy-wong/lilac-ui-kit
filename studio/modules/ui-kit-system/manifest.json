@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "id": "ui-kit-system",
+  "version": "1.0.0",
+  "kind": "ui-kit-system",
+  "description": "UI Kit Studio 领域模块",
+  "files": {
+    "component-catalog.json": "1ae9cb9a0a44d759502fa8c5a860de0bcc0724b150f4de656ce9f7fb3934beec",
+    "output-layout.md": "05375840f0a40058260effa7fe0777dedcfeede61b77505868f355934ed2a9ee",
+    "playbook.md": "d16b9e9e015662b0c7584b42b7524d7d2bac7b72c883822894463505f5fc0780",
+    "quality-gates.json": "df6030f7cfbf62461c8e2c0fc2d8909378fa514ba7f1b9edd703eaec272ada32",
+    "theme-strategy.json": "022ce3f75e0edbde96a2a4c56ef5415fdbd1924b2c1e2dc60cfe10a87defc897"
+  }
+}

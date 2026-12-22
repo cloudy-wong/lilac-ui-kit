@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "status": "pass",
+  "round": 4,
+  "score": 0.91,
+  "reviewer": "independent-agent-round4",
+  "reviewed_at": "2026-12-22T10:08:00+00:00",
+  "report": "evidence/build/external-review.md",
+  "round_report": "evidence/build/external-review-round4.md",
+  "open_high": 0,
+  "open_medium": 0,
+  "low_issues": [
+    "L1 selfcheck.json 早于终稿文档（文档定稿后已重跑）",
+    "L2 继承调整次数表述（已改为 bin/sw 四次）",
+    "L3 第四轮产物落盘（已处理）",
+    "L4 traceability 少数映射偏宽（R17/R19/R21/R28/R31/R33/R34，保留为低风险）",
+    "L5 RCA9-12 证据行号（已精确到第 9 行）",
+    "L6 process.json 中 pending 阶段字段语义（保留，语义正确）",
+    "L7 DELIVERY 对证据字段的表述略宽（已在正文注明）"
+  ],
+  "conditions": [],
+  "note": "第四轮最终复核通过（0.91）。第三轮条件全部落实；剩余为低级别文档精度项，不影响交付。人类闸门残余：需求签名回执与真实 usage 缺失，completion check 保持 rc=3。"
+}
