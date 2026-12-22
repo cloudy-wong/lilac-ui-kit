@@ -229,6 +229,16 @@ npm run test:all       # 一键运行单元、构建、浏览器、无障碍与�
 
 代码与文档以 [MIT License](LICENSE) 发布。图标与装饰图形均为项目内原创 SVG，不包含第三方品牌素材。
 
+<a name="stillac"></a>
+## 🪻 Stillac · 静紫
+
+Stillac 是 Lilac UI Kit 的前身：以紫色为主色，保持静态、无动效的交互风格。名字取 **Still**（静止、无动效）与 **Lilac**（紫丁香、紫色主题）的组合，让它在名字上就能与现在的 Lilac UI Kit 区分开。
+
+完整的代码与 Studio 工作流保留在独立引用中，不混入 main 的发布内容：
+
+- [Stillac 源码（legacy/studio-devkit 分支）](https://github.com/cloudy-wong/lilac-ui-kit/tree/legacy/studio-devkit)
+- [Stillac 归档快照（archive/studio-devkit 标签）](https://github.com/cloudy-wong/lilac-ui-kit/tree/archive/studio-devkit)
+
 ---
 
 <p align="center"><sub>当前版本 1.0.0 · 用 Lilac UI Kit 搭建你的下一个学习与工作台界面</sub></p>
