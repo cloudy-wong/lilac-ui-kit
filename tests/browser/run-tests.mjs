@@ -569,6 +569,102 @@ await test('axe-core: no serious/critical violations across pages, themes and di
   return summary.join(' ');
 });
 
+await test('R3: week strip today dot keeps clearance from the month label', async () => {
+  const { ctx, page } = await newPage();
+  await goto(page, '/examples/project-dashboard/index.html');
+  const m = await page.evaluate(() => {
+    const strip = document.querySelector('#weekStrip');
+    const root = strip.shadowRoot;
+    const days = [...root.querySelectorAll('.day')];
+    const day = days.find((d) => d.querySelector('.dot[data-today="true"]'));
+    const dot = day.querySelector('.dot').getBoundingClientRect();
+    const month = day.querySelector('.m').getBoundingClientRect();
+    const cs = getComputedStyle(day.querySelector('.dot'));
+    const dayCs = getComputedStyle(day);
+    const cell = day.getBoundingClientRect();
+    const todayDotVisible = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent';
+    // 选中态圆点必须与主色底形成对比（白/浅色前景），不能被主色吞掉
+    const selectedDot = getComputedStyle(day.querySelector('.dot')).backgroundColor;
+    return {
+      gap: dot.top - month.bottom,
+      dotBottomToDay: cell.bottom - dot.bottom,
+      todayDotVisible,
+      selectedDot,
+      dayBg: dayCs.backgroundColor,
+      cellHeights: [...new Set(days.map((d) => Math.round(d.getBoundingClientRect().height)))]
+    };
+  });
+  await ctx.close();
+  assert(m.gap >= 4, `today dot overlaps or touches the month label (gap=${m.gap}px, need >=4px)`);
+  assert(m.dotBottomToDay >= 4, `today dot is not anchored inside the day cell (${m.dotBottomToDay}px)`);
+  assert(m.todayDotVisible, 'the today marker dot is not rendered visibly');
+  assert(m.selectedDot !== m.dayBg, `selected day dot (${m.selectedDot}) is indistinguishable from the day background (${m.dayBg})`);
+  assert(m.cellHeights.length === 1, `the seven day cells must share one height, got ${m.cellHeights.join('/')}`);
+  return `dot↔month gap ${m.gap}px; dot↔cell bottom ${m.dotBottomToDay}px; selected dot ${m.selectedDot} on ${m.dayBg}; cell height ${m.cellHeights[0]}px`;
+});
+
+await test('R3: focus card action button keeps spacing from the progress track', async () => {
+  const { ctx, page } = await newPage();
+  await goto(page, '/examples/learning-home/index.html');
+  const m = await page.evaluate(() => {
+    const card = document.querySelector('.focus-card');
+    const btn = card.querySelector('#startFocusBtn').getBoundingClientRect();
+    const track = card.querySelector('lilac-progress').shadowRoot.querySelector('.bar').getBoundingClientRect();
+    // 插槽内相邻段落的间距必须一致
+    const kids = [...card.children].filter((el) => el.getBoundingClientRect().height > 0);
+    const gaps = [];
+    for (let i = 1; i < kids.length; i += 1) {
+      gaps.push(Math.round(kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom));
+    }
+    return { gap: btn.top - track.bottom, gaps, btnWidth: btn.width };
+  });
+  await ctx.close();
+  assert(m.gap >= 8, `focus button touches the progress track (gap=${m.gap}px, need >=8px)`);
+  assert(Number.isInteger(m.gap) && m.gap % 4 === 0, `focus spacing must stay on the 4px token ladder (gap=${m.gap}px)`);
+  assert(m.gaps.every((g) => g === m.gaps[0]), `focus card paragraphs must share one gap, got ${m.gaps.join('/')}`);
+  assert(m.btnWidth > 0 && m.btnWidth < 200, `focus button width looks wrong (${m.btnWidth}px)`);
+  return `button↔track gap ${m.gap}px; paragraph gaps ${m.gaps.join('/')}px; button width ${m.btnWidth}px`;
+});
+
+await test('R3: topbar search width stays narrow on every example page', async () => {
+  const pages = [
+    { path: '/examples/learning-home/index.html', sel: '#homeSearch' },
+    { path: '/examples/project-dashboard/index.html', sel: '#globalSearch' },
+    { path: '/examples/course-activity/index.html', sel: '#caTopSearch' }
+  ];
+  const summary = [];
+  for (const p of pages) {
+    for (const viewport of [{ width: 1440, height: 960 }, { width: 360, height: 800 }]) {
+      const { ctx, page } = await newPage(viewport);
+      await goto(page, p.path);
+      const m = await page.evaluate((sel) => {
+        const input = document.querySelector(sel).getBoundingClientRect();
+        const header = document.querySelector('lilac-topbar').shadowRoot.querySelector('header').getBoundingClientRect();
+        const actions = document.querySelector('lilac-topbar').shadowRoot.querySelector('.actions').getBoundingClientRect();
+        const doc = document.documentElement;
+        return {
+          width: input.width,
+          right: input.right,
+          actionsLeft: actions.left,
+          headerBottom: header.bottom,
+          overflow: doc.scrollWidth - doc.clientWidth
+        };
+      }, p.sel);
+      await ctx.close();
+      if (viewport.width >= 860) {
+        assert(m.width <= 320, `${p.path}@${viewport.width}: search too wide (${m.width}px, need <=320px)`);
+        assert(m.right <= m.actionsLeft, `${p.path}@${viewport.width}: search overlaps the actions area`);
+      } else {
+        // ≤860px 时搜索框整行铺满并换行到 actions 上方，属预期布局，仅校验不溢出。
+        assert(m.width <= viewport.width, `${p.path}@${viewport.width}: search wider than viewport (${m.width}px)`);
+      }
+      assert(m.overflow <= 0, `${p.path}@${viewport.width}: horizontal overflow (${m.overflow}px)`);
+      summary.push(`${p.path.split('/').pop().replace('/index.html', '')}@${viewport.width}:${Math.round(m.width)}px`);
+    }
+  }
+  return summary.join(' ');
+});
+
 await test('build artifacts exist for ESM library and type declarations', async () => {
   const files = ['dist/index.html', 'dist/lib/lilac-ui-kit.js', 'dist/types/index.d.ts', 'dist/examples/project-dashboard/index.html'];
   for (const f of files) assert(existsSync(resolve(ROOT, f)), `missing ${f}`);

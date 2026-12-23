@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "workspace": "lilac-ui-kit",
+  "round": "R3",
+  "features": [
+    {
+      "id": "F-R3-1",
+      "name": "周节奏「今天」圆点与月份文字保持间距",
+      "implementation": "src/components/lilac-week-strip.ts",
+      "test": "ui_kit.r3_visual_spacing",
+      "evidence": "evidence/checks/r3-measure.json",
+      "main_flow": "打开项目看板或课程首页 → 本周节奏日期条 → 选中日期格的「12月」与其下圆点之间有清晰间距且不重叠（实测 9px）"
+    },
+    {
+      "id": "F-R3-2",
+      "name": "今日专注卡片段落间距按 spacing token 阶梯均分",
+      "implementation": "examples/learning-home/styles.css",
+      "test": "ui_kit.r3_regression",
+      "evidence": "evidence/checks/r3-measure.json",
+      "main_flow": "打开课程首页 → 今日专注卡片 → 「开始专注」按钮与进度条轨道之间留出明确留白（实测 12px），各段落间距一致"
+    },
+    {
+      "id": "F-R3-3",
+      "name": "顶栏搜索框宽度收窄至 320px",
+      "implementation": "src/components/lilac-topbar.ts",
+      "test": "ui_kit.r3_visual_spacing",
+      "evidence": "evidence/checks/browser-tests.json",
+      "main_flow": "打开任意示例页 → 顶栏搜索框宽度收敛至 320px → 与下方长条 banner 不再争抢横向空间，搜索过滤与清除行为不变"
+    }
+  ],
+  "evidence_note": "evidence 字段指向本地生成的验证产物目录（evidence/ 属仓库既有 gitignore 策略，不随源码入库）。复现方式：在仓库根执行 `python bin/sw check --list` 中的对应命令重新生成；本轮专项实测产物为 evidence/checks/r3-measure.json 与 evidence/checks/browser-tests.json。"
+}

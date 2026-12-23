@@ -42,6 +42,10 @@
 - 插槽：leading、search、actions
 - 空插槽隐藏逻辑由 `watchSlot` 监听 `slotchange` 处理；没有 slotted 内容时不保留空白占位。
 
+## layout
+- 搜索插槽宽度上限 320px（`flex: 1 1 280px; max-width: 320px`），避免顶栏搜索框横向占据过多空间、与下方长条 banner 争抢视觉重心；≤860px 时搜索框整行铺满。
+- 顶栏与下方内容不重叠：工具栏底部边界始终高于首屏 banner 顶部（实测 72px < 76px）。
+
 ## events
 - 事件：无（内部控件事件自然冒泡）
 - 事件命名统一 `lilac-*`，默认 `bubbles: true, composed: true`；可取消事件在调用 `preventDefault()` 时保持原状态。

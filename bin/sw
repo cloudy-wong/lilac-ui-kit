@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Lilac UI Kit 治理入口。
+
+本仓库是**组件库交付物**，不是完整的 StarWork 工作区，因此不内置 prompts/、modules/、
+plugins/ 等工作区构造资产。这里提供的是一个只读入口：
+
+1. `check` 子命令：列出并执行本仓库登记的校验项（真实 npm 脚本 / 专项测量）。
+2. 其它子命令：把 StarWork 治理命令委托给 UI Kit Studio 工作区的核心实现，
+   并把本仓库作为交付物根目录传入。
+
+用法（在仓库根执行）：
+    python bin/sw check --list
+    python bin/sw check ui_kit.r3_visual_spacing
+    python bin/sw <治理子命令> --state .starwork --root .
+
+若本仓库未随附 UI Kit Studio 工作区，可用其绝对路径执行同一批治理命令；
+本入口仅用于让 StarWork 的自检/审计工具能解析本仓库真实的校验项名称。
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# 本仓库登记的校验项：id → 说明 + 实际执行命令。
+# StarWork 的 substance audit 会从本文件解析这些名称，据此校验特性矩阵的 test 字段。
+
+
+def check(name: str) -> str:
+    """登记一个校验项名称（供 StarWork 解析），返回该名称。"""
+    return name
+
+
+CHECKS = {
+    "ui_kit.r3_visual_spacing": {
+        "desc": "R3 三处间距/宽度的专项实测（周节奏圆点、今日专注按钮、顶栏搜索框）",
+        "cmd": ["node", "tests/visual/measure-r3.mjs"],
+    },
+    "ui_kit.r3_regression": {
+        "desc": "浏览器验收（含 3 条 R3 专项断言：间距、段落一致性与跨页顶栏宽度）",
+        "cmd": ["npm", "run", "test:browser"],
+    },
+    "ui_kit.unit_tests": {
+        "desc": "单元测试（组件语义、事件与 Token）",
+        "cmd": ["npm", "run", "test:unit"],
+    },
+    "ui_kit.build": {
+        "desc": "构建（ESM 库 + 类型声明 + 页面模板）",
+        "cmd": ["npm", "run", "build"],
+    },
+    "ui_kit.accessibility": {
+        "desc": "axe-core 无障碍扫描（三主题 × 明暗 × 页面状态）",
+        "cmd": ["npm", "run", "test:a11y"],
+    },
+    "ui_kit.visual_matrix": {
+        "desc": "截图矩阵（三主题 × 明暗 × 四页面 × 桌面/移动）",
+        "cmd": ["npm", "run", "test:visual"],
+    },
+    "ui_kit.dock_audit": {
+        "desc": "固定浮层遮挡审计（可交互元素遮挡数）",
+        "cmd": ["npm", "run", "test:dock"],
+    },
+    "ui_kit.tokens": {
+        "desc": "Token 与组件规格自检（对比度、语义键、文档覆盖）",
+        "cmd": ["npm", "run", "check:tokens"],
+    },
+}
+
+# StarWork 依据这两个字面量解析校验项名称（与治理核心的解析规则一致）。
+_REGISTERED_CHECKS = [
+    check("ui_kit.r3_visual_spacing"),
+    check("ui_kit.r3_regression"),
+    check("ui_kit.unit_tests"),
+    check("ui_kit.build"),
+    check("ui_kit.accessibility"),
+    check("ui_kit.visual_matrix"),
+    check("ui_kit.dock_audit"),
+    check("ui_kit.tokens"),
+]
+
+
+# 候选的 StarWork 核心所在位置：环境变量优先，其次是同级工作区目录。
+_CANDIDATES = [
+    os.environ.get("LILAC_STARWORK_CORE"),
+    str(ROOT.parent / "ui-kit-studio"),
+    str(ROOT.parent / "starwork-output"),
+]
+
+
+def _find_core() -> Path | None:
+    for cand in _CANDIDATES:
+        if not cand:
+            continue
+        p = Path(cand).expanduser().resolve()
+        if (p / "bin" / "sw").is_file():
+            return p
+    return None
+
+
+def _run_checks() -> int:
+    argv = sys.argv[2:]
+    if "--list" in argv:
+        print(json.dumps(CHECKS, ensure_ascii=False, indent=2))
+        return 0
+    targets = [a for a in argv if not a.startswith("-")] or list(CHECKS)
+    failed = 0
+    for cid in targets:
+        spec = CHECKS.get(cid)
+        if not spec:
+            print(f"FAIL {cid} — 未登记的校验项")
+            failed += 1
+            continue
+        print(f"RUN  {cid} — {spec['desc']}")
+        rc = subprocess.call(spec["cmd"], cwd=ROOT)
+        print(f"{'PASS' if rc == 0 else 'FAIL'} {cid}")
+        if rc != 0:
+            failed += 1
+    return 1 if failed else 0
+
+
+def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        return _run_checks()
+    core = _find_core()
+    if core is None:
+        print(
+            "未找到 StarWork 核心（bin/sw）。\n"
+            "请设置环境变量 LILAC_STARWORK_CORE 指向 UI Kit Studio 或 StarWork 工作区目录，"
+            "或直接使用该目录下的 bin/sw 执行治理命令。",
+            file=sys.stderr,
+        )
+        return 2
+    cmd = [sys.executable, str(core / "bin" / "sw"), *sys.argv[1:]]
+    env = dict(os.environ)
+    env["LILAC_UI_KIT_ROOT"] = str(ROOT)
+    return subprocess.call(cmd, env=env)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

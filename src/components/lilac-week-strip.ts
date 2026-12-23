@@ -35,8 +35,11 @@ export class LilacWeekStrip extends LilacElement {
       .n { font-family: var(--lilac-font-display); font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: inherit; }
       .m { font-size: 10px; font-weight: 600; color: var(--lilac-color-text-muted); }
       .day[aria-checked="true"] .w, .day[aria-checked="true"] .m { color: var(--lilac-color-on-primary); }
-      .dot { position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--lilac-accent-coral); transform: translateX(-50%); }
-      .day[aria-checked="true"] .dot { background: var(--lilac-color-on-primary); }
+      /* 「今天」圆点参与流内排版：与上方月份文字保持 token 间距，不绝对定位压住文字；
+         非今天格保留同尺寸占位，保证一周七天高度一致。 */
+      .dot { width: 5px; height: 5px; margin-top: var(--lilac-space-1); border-radius: 50%; background: transparent; flex: none; }
+      .dot[data-today="true"] { background: var(--lilac-accent-coral); }
+      .day[aria-checked="true"] .dot[data-today="true"] { background: var(--lilac-color-on-primary); }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
       @media (prefers-reduced-motion: reduce) { .day { transition: none; } .day:hover { transform: none; } }
     `;
@@ -80,7 +83,7 @@ export class LilacWeekStrip extends LilacElement {
     strip.innerHTML = this.days().map(({ date, label, weekday }) => {
       const d = parseISO(date) as Date;
       const isSelected = date === selected;
-      return `<button type="button" class="day" role="radio" part="day" data-date="${date}" aria-checked="${isSelected}" tabindex="${isSelected ? '0' : '-1'}" aria-label="${label}"><span class="w">${weekday}</span><span class="n">${d.getUTCDate()}</span><span class="m">${d.getUTCMonth() + 1}月</span>${date === today ? '<span class="dot" aria-hidden="true"></span>' : ''}</button>`;
+      return `<button type="button" class="day" role="radio" part="day" data-date="${date}" aria-checked="${isSelected}" tabindex="${isSelected ? '0' : '-1'}" aria-label="${label}"><span class="w">${weekday}</span><span class="n">${d.getUTCDate()}</span><span class="m">${d.getUTCMonth() + 1}月</span><span class="dot" data-today="${date === today}" aria-hidden="true"></span></button>`;
     }).join('');
   }
 

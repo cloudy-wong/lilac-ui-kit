@@ -15,7 +15,7 @@ export class LilacTopbar extends LilacElement {
       .title:empty { display: none; }
       .sub { font-size: var(--lilac-text-xs); color: var(--lilac-color-text-muted); white-space: nowrap; }
       .sub:empty { display: none; }
-      .search { flex: 1 1 280px; max-width: 440px; margin-left: auto; min-width: 0; }
+      .search { flex: 1 1 280px; max-width: 320px; margin-left: auto; min-width: 0; }
       .actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: 0; }
       .search[hidden] + .actions { margin-left: auto; }
       @media (max-width: 860px) {

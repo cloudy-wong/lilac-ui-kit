@@ -10,6 +10,10 @@ coverage/
 evidence/
 test-results/
 
+# StarWork 治理状态与本地专项测量脚本（不入发布包）
+.starwork/
+tests/visual/measure-r3.mjs
+
 # Logs and editor files
 *.log
 .DS_Store

@@ -64,12 +64,12 @@
 
 .recommend-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: var(--lilac-space-5); align-items: stretch; margin-top: var(--lilac-space-5); }
 .recommend-grid > * { height: 100%; }
-.focus-card { display: flex; flex-direction: column; gap: 10px; }
 .focus-card::part(card) { background: linear-gradient(140deg, var(--lilac-color-surface-alt), var(--lilac-color-surface)); }
 .focus-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .focus-time { font-size: var(--lilac-text-lg); font-weight: 700; color: var(--lilac-color-primary); letter-spacing: -0.02em; }
 .focus-title { font-family: var(--lilac-font-display); font-size: var(--lilac-text-xl); font-weight: 700; letter-spacing: -0.015em; }
-.focus-card .lilac-button, .focus-card lilac-button { margin-top: auto; align-self: flex-start; }
+/* 卡片内容插槽内的各段落按 spacing token 均分：「开始专注」按钮不再紧贴进度条轨道。 */
+.focus-card > * + * { margin-top: var(--lilac-space-3); }
 
 /* 右侧课程列表 */
 .course-aside { display: flex; flex-direction: column; gap: var(--lilac-space-5); min-width: 0; position: sticky; top: 86px; }
